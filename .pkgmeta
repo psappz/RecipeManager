@@ -1,11 +1,14 @@
 package-as: RecipeManager
 
+# The release notes of the current version only (rewritten for every release); the full history
+# stays in CHANGELOG.md, which ships with the addon.
 manual-changelog:
-  filename: CHANGELOG.md
+  filename: RELEASE_NOTES.md
   markup-type: markdown
 
 ignore:
   - README.md
+  - RELEASE_NOTES.md
   - .github
   - docs
   - tools
