@@ -2,6 +2,9 @@
 
 ## 1.5.5
 
+### Fixed
+- WoW Forever leaves a sold-out Limited Supply recipe out of the merchant list instead of showing it with 0. RecipeManager now treats a Limited Supply recipe of the vendor that is missing from the list as sold out, so stock, restock times and the merchant info work at vendors like Nergal.
+
 ### New
 - Restock times are measured in game: when a Limited Supply recipe sells out while you watch and later comes back, RecipeManager learns how long this vendor takes in WoW Forever and uses that instead of the Classic value ("measured" in the details).
 - Recipe details show by when a sold-out Limited Supply recipe should be back at the latest.

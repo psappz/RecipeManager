@@ -31,6 +31,39 @@ local function itemInfo(i)
     end
 end
 
+-- Limited Supply bookkeeping for one recipe: stock now, when it was last in stock / sold out, and
+-- the restock time learned from a sell-out we watched followed by its return
+local function limitedState(o, avail, now, prevAvail, prevLast)
+    if avail > 0 then
+        if o.boughtAt and o.lastSoldOut and o.lastSoldOut >= o.boughtAt then
+            local lo, hi = o.lastSoldOut - o.boughtAt, now - o.boughtAt
+            if hi - lo <= 1200 then o.restock = math.floor((lo + hi) / 2) end
+        end
+        o.boughtAt, o.soldOutSince = nil, nil
+        o.lastAvail = now
+    else
+        -- sold out while we were watching (bought by us or someone else): the restock clock starts now
+        if prevAvail and prevAvail > 0 and prevLast and now - prevLast < 300 then o.boughtAt = now end
+        o.soldOutSince = o.soldOutSince or now
+        o.lastSoldOut = now
+    end
+end
+
+-- Limited Supply recipes this vendor sells according to the data (npc -> { itemID, ... })
+local limitedByNpc
+local function knownLimited(npc)
+    if not limitedByNpc then
+        limitedByNpc = {}
+        for id, rec in pairs(RM.Data.recipes or {}) do
+            for n in pairs(rec.limited or {}) do
+                limitedByNpc[n] = limitedByNpc[n] or {}
+                table.insert(limitedByNpc[n], id)
+            end
+        end
+    end
+    return limitedByNpc[npc]
+end
+
 function M:Scan()
     local npc = npcIdFromGuid(UnitGUID("npc"))
     if not npc then return end
@@ -58,22 +91,7 @@ function M:Scan()
                 o.limited = avail ~= nil and avail >= 0
                 o.avail = avail
                 o.last = now
-                if o.limited then
-                    if avail > 0 then
-                        -- back in stock after a purchase we saw: learn this vendor's real restock time
-                        if o.boughtAt and o.lastSoldOut and o.lastSoldOut >= o.boughtAt then
-                            local lo, hi = o.lastSoldOut - o.boughtAt, now - o.boughtAt
-                            if hi - lo <= 1200 then o.restock = math.floor((lo + hi) / 2) end
-                        end
-                        o.boughtAt, o.soldOutSince = nil, nil
-                        o.lastAvail = now
-                    else
-                        -- sold out while we were watching (bought by us or someone else): the restock clock starts now
-                        if prevAvail and prevAvail > 0 and prevLast and now - prevLast < 300 then o.boughtAt = now end
-                        o.soldOutSince = o.soldOutSince or now
-                        o.lastSoldOut = now
-                    end
-                end
+                if o.limited then limitedState(o, avail, now, prevAvail, prevLast) end
                 obs[id] = o
                 -- bind on pickup and this character does not have the profession: useless to buy here
                 local info = RM.Data:RecipeInfo(id)
@@ -89,6 +107,28 @@ function M:Scan()
                     self.highlight[i] = "out"
                 end
             end
+        end
+    end
+    -- WoW Forever leaves a sold-out Limited Supply item out of the merchant list entirely (Classic shows
+    -- it with 0). A Limited Supply recipe of this vendor that is missing from the list is sold out.
+    local seen = {}
+    for i = 1, GetMerchantNumItems() do
+        local id = C_Item.GetItemInfoInstant(GetMerchantItemLink(i) or "")
+        if id then seen[id] = true end
+    end
+    local missing = {}
+    for _, id in ipairs(knownLimited(npc) or {}) do missing[id] = true end
+    for id, o in pairs(obs) do if o.limited then missing[id] = true end end
+    for id in pairs(missing) do
+        if not seen[id] and GetMerchantNumItems() > 0 then
+            local o = obs[id] or {}
+            local prevAvail, prevLast = o.avail, o.last
+            local rec = RM.Data.recipes and RM.Data.recipes[id]
+            o.skillLine = o.skillLine or (rec and rec.skillLine)
+            o.limited, o.avail, o.last = true, 0, now
+            limitedState(o, 0, now, prevAvail, prevLast)
+            obs[id] = o
+            foundRecipe = true
         end
     end
     if foundRecipe then
