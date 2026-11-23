@@ -371,8 +371,8 @@ end
 local function infoLines(npc)
     local lines = {}
     if stay and stay.npc == npc then
-        table.insert(lines, string.format(L["Time here: %s"], M.Duration(stay.last - stay.start))
-            .. GREY .. "  (" .. string.format(L["All visits: %s"], M.Duration(M:TimeAt(npc))) .. ")|r")
+        table.insert(lines, string.format(L["Time here: %s"], M.Duration(stay.last - stay.start)))
+        table.insert(lines, GREY .. string.format(L["All visits: %s"], M.Duration(M:TimeAt(npc))) .. "|r")
     end
     local obs = RM.realm.observations[npc]
     if not obs then return lines end
@@ -384,7 +384,11 @@ local function infoLines(npc)
         end
     end
     table.sort(watched, function(a, b) return (RM.UI.ItemName(a) or "") < (RM.UI.ItemName(b) or "") end)
-    for _, id in ipairs(watched) do
+    for n, id in ipairs(watched) do
+        if n > 2 then others = others + 1 end
+    end
+    for n, id in ipairs(watched) do
+        if n > 2 then break end
         local o = obs[id]
         local name = short((RM.UI.ItemName(id)) or ("#" .. id))
         local r, learned = RM.Data:RestockSeconds(id, npc)
@@ -394,11 +398,14 @@ local function infoLines(npc)
         else
             local by = M:RestockBy(npc, id)
             state = "|cffff6a3d" .. L["sold out"] .. "|r"
-            if by then state = state .. ", " .. (by > time() and string.format(L["back by about %s"], date("%H:%M", by)) or L["due now"]) end
+            if by then state = state .. ", " .. (by > time() and string.format(L["by %s"], date("%H:%M", by)) or L["due now"]) end
         end
         table.insert(lines, "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:11|t " .. name)
-        table.insert(lines, "   " .. state .. (r and (GREY .. " - " .. string.format(L["%d min"], math.floor(r / 60))
-            .. (learned and (" " .. L["measured"]) or "") .. "|r") or ""))
+        table.insert(lines, "   " .. state)
+        if r then
+            table.insert(lines, "   " .. GREY .. string.format(L["restock about %d min"], math.floor(r / 60))
+                .. (learned and (" (" .. L["measured"] .. ")") or "") .. "|r")
+        end
     end
     if others > 0 then
         table.insert(lines, GREY .. string.format(L["+%d more Limited Supply"], others) .. "|r")
@@ -411,28 +418,32 @@ local function showStay()
     local ok, err = pcall(function()
         local npc = M.lastNpc
         if not (MerchantFrame and MerchantFrame:IsShown() and npc and MerchantFrame.selectedTab ~= 2) then
-            if info then info:Hide() end
+            if info then info.frame:Hide() end
             return
         end
         local lines = infoLines(npc)
         if #lines == 0 then
-            if info then info:Hide() end
+            if info then info.frame:Hide() end
             return
         end
         if not info then
-            info = MerchantFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-            local anchor = _G["MerchantItem9"] or MerchantFrame
-            if anchor == MerchantFrame then
-                info:SetPoint("BOTTOMLEFT", MerchantFrame, "BOTTOMLEFT", 20, 40)
-            else
-                info:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 2, -8)
-            end
-            info:SetWidth(170)
+            -- own frame above the window's skin (skins put a backdrop frame over the window's own texts);
+            -- free space at the bottom left, beside the buyback slot; the text grows upward
+            local f = CreateFrame("Frame", nil, MerchantFrame)
+            f:SetFrameLevel(MerchantFrame:GetFrameLevel() + 30)
+            f:SetPoint("BOTTOMLEFT", MerchantFrame, "BOTTOMLEFT", 14, 30)
+            f:SetSize(150, 80)
+            f:EnableMouse(false)
+            info = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            info:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 0, 0)
+            info:SetWidth(150)
             info:SetJustifyH("LEFT")
-            info:SetJustifyV("TOP")
-            info:SetSpacing(2)
+            info:SetJustifyV("BOTTOM")
+            info:SetSpacing(1)
+            info.frame = f
         end
         info:SetText(table.concat(lines, "\n"))
+        info.frame:Show()
         info:Show()
     end)
     if not ok and not M.infoError then
