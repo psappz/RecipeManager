@@ -92,6 +92,7 @@ function M:Scan()
         end
     end
     if foundRecipe then
+        M:StayBegin(npc)
         RM.realm.observations[npc] = obs
         if RM.Sales then RM.Sales:ShareStock(npc, obs) end
         local _, _, _, map, x, y = RM:PlayerWorldPos()
@@ -296,6 +297,7 @@ local function campTick()
         table.insert(names, (RM.UI.ItemName(id)) .. (by and (" (" .. string.format(L["back by about %s"], date("%H:%M", by)) .. ")") or ""))
     end
     local text = string.format(L["Open %s again: %s"], camp.name or "?", table.concat(names, ", "))
+    text = text .. "  -  " .. string.format(L["waiting %s"], M.Duration(M:TimeAt(camp.npc)))
     RaidNotice_AddMessage(RaidWarningFrame, text, ChatTypeInfo["RAID_WARNING"])
     RM:Print(text)
     if RM.settings.sound and SOUNDKIT and SOUNDKIT.TELL_MESSAGE then PlaySound(SOUNDKIT.TELL_MESSAGE) end
@@ -322,3 +324,54 @@ RM:On("MERCHANT_CLOSED", function()
     camp = { npc = npc, items = items, c = c, x = x, y = y, name = v and v.name or M.lastNpcName }
     campTicker = C_Timer.NewTicker(90, campTick)
 end)
+
+-- Time spent at a recipe vendor: from opening the vendor until you move more than 30 m away
+-- (window open and waiting nearby both count). Kept per vendor; reported when you leave.
+local stay, stayTicker
+
+function M.Duration(sec)
+    sec = math.floor(sec or 0)
+    local h, m = math.floor(sec / 3600), math.floor((sec % 3600) / 60)
+    if h > 0 then return string.format(L["%d h"], h) .. " " .. string.format(L["%d min"], m) end
+    return string.format(L["%d min"], math.max(m, sec > 0 and 1 or 0))
+end
+
+function M:TimeAt(npc)
+    local t = RM.realm.vendorTime and RM.realm.vendorTime[npc] or 0
+    if stay and stay.npc == npc then t = t + (stay.last - stay.start) end
+    return t
+end
+
+local function stayEnd()
+    if stayTicker then stayTicker:Cancel() end
+    stayTicker = nil
+    local st = stay
+    stay = nil
+    if not st then return end
+    local spent = st.last - st.start
+    RM.realm.vendorTime = RM.realm.vendorTime or {}
+    RM.realm.vendorTime[st.npc] = (RM.realm.vendorTime[st.npc] or 0) + spent
+    if spent >= 60 then
+        RM:Print(string.format(L["Time at %s: %s (all visits: %s)"], st.name or "?", M.Duration(spent), M.Duration(RM.realm.vendorTime[st.npc])))
+    end
+end
+
+local function stayTick()
+    if not stay then return stayEnd() end
+    local c, x, y = RM:PlayerWorldPos()
+    local d = RM:Distance(stay.c, stay.x, stay.y, c, x, y)
+    if not d or d > 30 then return stayEnd() end
+    stay.last = time()
+end
+
+function M:StayBegin(npc)
+    if stay and stay.npc == npc then stay.last = time() return end
+    stayEnd()
+    local c, x, y = RM:PlayerWorldPos()
+    if not c then return end
+    local now = time()
+    local v = RM.Data.vendors[npc]
+    stay = { npc = npc, name = (v and v.name) or UnitName("npc"), c = c, x = x, y = y, start = now, last = now }
+    stayTicker = C_Timer.NewTicker(10, stayTick)
+end
+RM:On("PLAYER_LOGOUT", function() if stay then stay.last = time() stayEnd() end end)

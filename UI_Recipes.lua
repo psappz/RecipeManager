@@ -545,6 +545,8 @@ local function renderDetail(page)
         end
         local by = RM.Merchant and RM.Merchant:RestockBy(npc, id)
         if by and by > time() then txt = txt .. " - " .. string.format(L["back by about %s"], date("%H:%M", by)) end
+        local spent = npc and RM.Merchant and RM.Merchant:TimeAt(npc) or 0
+        if spent >= 60 then txt = txt .. " - " .. string.format(L["time at this vendor %s"], RM.Merchant.Duration(spent)) end
         if o and o.lastAvail then txt = txt .. " - " .. string.format(L["last seen in stock %s ago"], UI.Age(o.lastAvail)) end
         table.insert(c2, txt)
     end
