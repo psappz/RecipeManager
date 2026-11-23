@@ -109,12 +109,28 @@ function MP:Build(host)
     p.title:SetWordWrap(false)
     p.info = W:Text(p, "GameFontDisableSmall")
     p.info:SetPoint("TOPLEFT", 10, -26)
+    -- automatic purchase: on or off with price limit and quantity; click opens the settings
+    p.auto = CreateFrame("Button", nil, p)
+    p.auto:SetPoint("TOPLEFT", 10, -40)
+    p.auto:SetSize(330, 14)
+    p.auto.text = W:Text(p.auto, "GameFontHighlightSmall")
+    p.auto.text:SetPoint("LEFT")
+    p.auto:SetScript("OnClick", function() if RM.UI and RM.UI.Toggle then RM.UI:Toggle("settings") end end)
+    p.auto:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:AddLine(L["Automatic purchase"], 1, 0.82, 0)
+        GameTooltip:AddLine(L["AUTOBUY_HINT"], 1, 1, 1, true)
+        GameTooltip:AddLine(L["Click: open the settings"], 0.5, 0.8, 1, true)
+        GameTooltip:Show()
+    end)
+    p.auto:SetScript("OnLeave", function() GameTooltip:Hide() end)
 
     p.maxRows = 8
     p.table = W:Table(p, {
-        { "star", "", 18, "CENTER" }, { "name", L["Recipe"], 196, nil }, { "state", L["Status"], 138, nil },
+        { "star", "", 18, "CENTER" }, { "name", L["Recipe"], 168, nil }, { "state", L["Status"], 124, nil },
+        { "buy", L["Buy"], 42, "RIGHT", L["TIP_BUY_COLUMN"] },
     }, 20, p.maxRows, function(item) MP:Select(item.r.id) end)
-    p.table:SetPoint("TOPLEFT", 4, -44)
+    p.table:SetPoint("TOPLEFT", 4, -56)
     p.table:SetPoint("RIGHT", -4, 0)
 
     local d = W:Panel(p, 0.04, 0.035, 0.02, 1)
@@ -262,6 +278,14 @@ function MP:Refresh()
     p.info:SetText(string.format(L["Time here: %s"], RM.Merchant.Duration(here)) .. GREY .. "   "
         .. string.format(L["All visits: %s"], RM.Merchant.Duration(RM.Merchant:TimeAt(npc))) .. "|r")
 
+    local set = RM.settings
+    if set.autoBuy then
+        p.auto.text:SetText(L["Automatic purchase"] .. ": |cff7ad07a" .. L["on"] .. "|r" .. GREY .. "  -  "
+            .. string.format(L["up to %s each, %d per visit"], RM:Money((tonumber(set.autoBuyMax) or 0) * 10000), tonumber(set.autoBuyQty) or 1) .. "|r")
+    else
+        p.auto.text:SetText(L["Automatic purchase"] .. ": " .. GREY .. L["off"] .. "|r")
+    end
+
     -- keep the selection; otherwise the first row (watched Limited Supply first)
     local sel
     for _, r in ipairs(rows) do if r.id == self.selected then sel = r end end
@@ -273,7 +297,28 @@ function MP:Refresh()
     for _, r in ipairs(rows) do
         local state = stockText(npc, r.id, r.o) or (r.s.color .. r.s.text .. "|r")
         local _, color = RM.UI.ItemName(r.id)
+        -- what the automatic purchase takes when the recipe is in stock
+        local buy, buyTip = "", nil
+        if r.watched then
+            local n, why = RM.Merchant:BuyPlan(r.id, r.o.price)
+            local t = RM.Merchant:Target(r.id)
+            if n > 0 then
+                buy = "|cff7ad07a" .. n .. "x|r"
+                buyTip = t and string.format(L["%d of %d"], t.bought or 0, t.target) or L["per visit"]
+            else
+                buy = GREY .. "-|r"
+                buyTip = why
+            end
+        end
         table.insert(data, {
+            buy = buy,
+            onTooltip = function(tip)
+                tip:SetItemByID(r.id)
+                if r.watched then
+                    tip:AddLine(" ")
+                    tip:AddLine(L["Automatic purchase"] .. ": " .. (buy ~= "" and buy or "-") .. (buyTip and ("  " .. buyTip) or ""), 1, 0.82, 0, true)
+                end
+            end,
             star = r.watched and STAR or "",
             name = (color or "|cffffffff") .. r.name .. "|r",
             state = state,

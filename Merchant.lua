@@ -222,36 +222,44 @@ function M:SetTarget(id, n)
     RM.db.watchTarget[id] = t
 end
 
-function M:AutoBuy()
+-- How many of a watched recipe the automatic purchase takes at this visit (in total, before what was
+-- already bought now), and why none. slot: merchant index if the recipe is in the window right now.
+function M:BuyPlan(id, price, slot)
     local set = RM.settings or {}
     local maxPrice = (tonumber(set.autoBuyMax) or 0) * 10000
-    local maxQty = tonumber(set.autoBuyQty) or 1
+    if not set.autoBuy then return 0, L["automatic purchase is off"] end
+    local target = M:Target(id)
+    local limit, why = tonumber(set.autoBuyQty) or 1, nil
+    if target then
+        -- what was missing when this visit began (purchases of this visit are counted in both)
+        limit = target.target - (target.bought or 0) + (autoBought[id] or 0)
+        if limit <= 0 then return 0, string.format(L["target reached (%d)"], target.target) end
+    end
+    -- a bind-on-pickup recipe is learned once: at most one, and none if already known or in the bags
+    local info = RM.Data:RecipeInfo(id)
+    if info and info.bind == "BoP" then
+        local rec = RM.Data.recipes[id]
+        if (slot and self.bop[slot]) or (rec and not RM.Prof:Skill(rec.skillLine)) then
+            return 0, L["bind on pickup, profession missing"]
+        end
+        if (slot and M.KnownAt(slot)) or (RM.Prof.Knows and RM.Prof:Knows(id)) then return 0, L["already known"] end
+        if (GetItemCount and GetItemCount(id, true) or 0) > 0 then return 0, L["already in your bags"] end
+        limit = 1
+    end
+    if price and price > maxPrice then return 0, string.format(L["price above %s"], RM:Money(maxPrice)) end
+    return limit, why
+end
+
+function M:AutoBuy()
+    local set = RM.settings or {}
     local money = GetMoney()
     for _, e in ipairs(watchedSlots()) do
         local id, i, price = e.id, e.i, e.price
         local f = found[id] or { avail = e.avail, price = price }
         found[id] = f
         f.price = price
-        -- with a target for this recipe: what is still missing (over all visits), else the per-visit quantity
+        local limit, why = M:BuyPlan(id, price, i)
         local target = M:Target(id)
-        local limit, why = maxQty, nil
-        if target then
-            limit = target.target - (target.bought or 0)
-            if limit <= 0 then limit, why = 0, string.format(L["target reached (%d)"], target.target) end
-        end
-        -- a bind-on-pickup recipe is learned once: at most one, and none if already known or in the bags
-        local info = RM.Data:RecipeInfo(id)
-        if limit > 0 and info and info.bind == "BoP" then
-            local known = M.KnownAt(i) or (RM.Prof.Knows and RM.Prof:Knows(id))
-            if known then limit, why = 0, L["already known"]
-            elseif (GetItemCount and GetItemCount(id, true) or 0) > 0 then limit, why = 0, L["already in your bags"]
-            else limit = 1 end
-            if self.bop[i] then limit, why = 0, L["bind on pickup, profession missing"] end
-        end
-        if not set.autoBuy then limit, why = 0, L["automatic purchase is off"] end
-        if limit > 0 and not (price and price <= maxPrice) then
-            limit, why = 0, string.format(L["price above %s"], RM:Money(maxPrice))
-        end
         f.limit = limit
         -- all missing pieces at once (several players may wait for the same restock),
         -- capped by the stock and by the money for all of them together

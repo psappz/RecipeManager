@@ -16,6 +16,7 @@
 - Watched recipes found at a vendor (Limited Supply or always on sale): first the automatic purchase buys the quantity set in the settings, then a warning names each watched recipe found and how many were bought, or why none (purchase off, price above the limit, already known, in your bags, not enough money). The automatic purchase now also covers watched recipes that are always on sale.
 - Automatic purchase buys all pieces of a recipe at once (capped by stock, settings and the money for all of them together) instead of one per merchant update, so you are faster when others wait for the same restock.
 - Target per watched recipe in the vendor panel: how many you want in total over all visits. RecipeManager counts its purchases ("2 of 5") and stops at the target; 0 keeps the quantity per visit from the settings.
+- Vendor panel shows whether the automatic purchase is on (price limit and quantity per visit; click opens the settings) and, in the new column "Buy", how many of each watched recipe it takes as soon as the recipe is in stock, or why none (tooltip).
 - Reagents are known for every recipe now, even if none of your characters has the profession (bundled data from LibCrafts-1.0; what the profession window shows takes precedence). This also fills crafting costs, profit and Auctionator shopping lists.
 
 ## 1.5.4
