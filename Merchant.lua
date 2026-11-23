@@ -9,6 +9,7 @@ RM.Merchant = M
 
 local alarmed = {} -- [npc..":"..item] = time (one alarm per vendor visit)
 local autoBought = {} -- [item] = count bought automatically during this vendor visit
+local ownedAtVisit = {} -- [item] = count in bags and bank when this vendor visit began
 local rawBuy = BuyMerchantItem -- the game's own purchase, before the BoP guard below
 M.highlight = {}   -- [merchantIndex] = "stock" (Limited Supply in stock), "out" (sold out) or "bop"
 M.bop = {}         -- [merchantIndex] = { id, skill }: bind-on-pickup recipe of a profession this character lacks
@@ -234,6 +235,15 @@ function M:BuyPlan(id, price, slot)
         -- what was missing when this visit began (purchases of this visit are counted in both)
         limit = target.target - (target.bought or 0) + (autoBought[id] or 0)
         if limit <= 0 then return 0, string.format(L["target reached (%d)"], target.target) end
+    else
+        -- quantity per visit: what the character already has in bags and bank counts
+        -- (taken when the visit began, so this visit's own purchases are not counted twice)
+        if ownedAtVisit[id] == nil then ownedAtVisit[id] = GetItemCount and GetItemCount(id, true) or 0 end
+        local have = ownedAtVisit[id]
+        if have > 0 then
+            limit = limit - have
+            if limit <= 0 then return 0, string.format(L["already %d in bags and bank"], have) end
+        end
     end
     -- a bind-on-pickup recipe is learned once: at most one, and none if already known or in the bags
     local info = RM.Data:RecipeInfo(id)
@@ -374,6 +384,7 @@ end
 function M.ResetVisit()
     wipe(alarmed)
     wipe(autoBought)
+    wipe(ownedAtVisit)
     wipe(found)
     wipe(reported)
 end
