@@ -130,6 +130,24 @@ function MP:Build(host)
     d.title:SetPoint("RIGHT", d, "RIGHT", -8, 0)
     d.title:SetJustifyH("LEFT")
     d.title:SetWordWrap(false)
+    -- page through the watched recipes of this vendor: < 1/3 >
+    local function arrow(dir)
+        local b = CreateFrame("Button", nil, d)
+        b:SetSize(20, 20)
+        local tex = dir < 0 and "Interface\\Buttons\\UI-SpellbookIcon-PrevPage" or "Interface\\Buttons\\UI-SpellbookIcon-NextPage"
+        b:SetNormalTexture(tex .. "-Up")
+        b:SetPushedTexture(tex .. "-Down")
+        b:SetDisabledTexture(tex .. "-Disabled")
+        b:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
+        b:SetScript("OnClick", function() MP:Page(dir) end)
+        return b
+    end
+    d.next = arrow(1)
+    d.next:SetPoint("TOPRIGHT", -4, -5)
+    d.pageText = W:Text(d, "GameFontHighlightSmall")
+    d.pageText:SetPoint("RIGHT", d.next, "LEFT", -1, 0)
+    d.prev = arrow(-1)
+    d.prev:SetPoint("RIGHT", d.pageText, "LEFT", -1, 0)
     -- long details scroll with the mouse wheel
     d.scroll = CreateFrame("ScrollFrame", nil, d)
     d.scroll:SetPoint("TOPLEFT", 8, -30)
@@ -162,6 +180,18 @@ function MP:Build(host)
     d.watch:SetPoint("RIGHT", d.open, "LEFT", -6, 0)
     p.detail = d
     return p
+end
+
+-- previous / next watched recipe (wraps around)
+function MP:Page(dir)
+    local list = self.watchedIds or {}
+    if #list < 2 then return end
+    local pos = 1
+    for i, id in ipairs(list) do if id == self.selected then pos = i end end
+    pos = (pos - 1 + dir) % #list + 1
+    self:Select(list[pos])
+    local p = self.panel
+    if p then p.table:ShowItem(function(item) return item.itemID == list[pos] end) end
 end
 
 function MP:Select(id)
@@ -235,6 +265,14 @@ function MP:Refresh()
     p.table:SetData(data)
 
     local d = p.detail
+    -- arrows only with at least two watched recipes here
+    local ids, pos = {}, nil
+    for _, r in ipairs(rows) do if r.watched then table.insert(ids, r.id) if r == sel then pos = #ids end end end
+    self.watchedIds = ids
+    local paging = #ids >= 2
+    d.prev:SetShown(paging) d.next:SetShown(paging) d.pageText:SetShown(paging)
+    d.pageText:SetText(paging and ((pos or "-") .. "/" .. #ids) or "")
+    d.title:SetPoint("RIGHT", d, "RIGHT", paging and -72 or -8, 0)
     if not sel then
         d.icon:SetTexture(nil)
         d.title:SetText(GREY .. L["No recipes recorded at this vendor yet."] .. "|r")
