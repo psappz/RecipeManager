@@ -480,7 +480,7 @@ local function showStay()
             -- free space at the bottom left, beside the buyback slot; the text grows upward
             local f = CreateFrame("Frame", nil, MerchantFrame)
             f:SetFrameLevel(MerchantFrame:GetFrameLevel() + 30)
-            f:SetPoint("BOTTOMLEFT", MerchantFrame, "BOTTOMLEFT", 14, 30)
+            f:SetPoint("BOTTOMLEFT", MerchantFrame, "BOTTOMLEFT", 14, 12)
             f:SetSize(150, 80)
             f:EnableMouse(false)
             info = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
