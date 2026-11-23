@@ -57,7 +57,7 @@ function S.Build(page)
     local ah = W:Text(box, "GameFontNormal", L["Automatic purchase"])
     ah:SetPoint("TOPLEFT", 10, -136)
     local set = RM.settings
-    local ab = add(W:Check(box, L["Buy watched Limited Supply recipes at the vendor automatically"],
+    local ab = add(W:Check(box, L["Buy watched recipes at the vendor automatically"],
         function() return set.autoBuy end, function(v) set.autoBuy = v end))
     ab:SetPoint("TOPLEFT", 10, -154)
     local mpL = W:Text(box, "GameFontHighlightSmall", L["Max. price per recipe"])

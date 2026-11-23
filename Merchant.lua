@@ -159,7 +159,8 @@ function M:Alarm(npc, ids)
     for _, id in ipairs(ids) do
         local key = npc .. ":" .. id
         local s = RM.Rules:Status(id, npc)
-        if s and RM.Rules:ShouldWarn(s) and not alarmed[key] then
+        local watched = RM.db and RM.db.watch and RM.db.watch[id]
+        if s and not watched and RM.Rules:ShouldWarn(s) and not alarmed[key] then
             alarmed[key] = time()
             local name = (RM.UI.ItemName(id))
             local text = string.format(L["BUY NOW - Limited Supply: %s"], name)
@@ -186,38 +187,95 @@ function M.KnownAt(i)
     return false
 end
 
--- Automatic purchase: watched Limited Supply recipes in stock, up to the price and quantity set in
--- the settings. One item at a time; the next one after the merchant list has updated.
-function M:AutoBuy()
-    local set = RM.settings
-    if not (set and set.autoBuy) or not rawBuy then return end
-    if autoPending and GetTime() - autoPending < 0.5 then return end
-    autoPending = nil
+-- Watched recipes in the merchant window (Limited Supply or always on sale): first buy the quantity
+-- set in the settings (one item at a time, the next one after the merchant list has updated), then
+-- one warning per recipe: found, and how many were bought or why none.
+local found = {} -- [item] = { slot, price, avail, limit, why } for this vendor visit
+local reported = {}
+
+local function watchedSlots()
     local watch = RM.db and RM.db.watch or {}
-    local maxPrice = (tonumber(set.autoBuyMax) or 0) * 10000
-    local maxQty = tonumber(set.autoBuyQty) or 1
+    local out = {}
     for i = 1, GetMerchantNumItems() do
-        if self.highlight[i] == "stock" and not self.bop[i] then
-            local id = C_Item.GetItemInfoInstant(GetMerchantItemLink(i) or "")
-            local _, price, _, avail, extended = itemInfo(i)
-            -- a bind-on-pickup recipe is learned once: at most one, and none if already known or in the bags
-            local limit = maxQty
-            local info = id and RM.Data:RecipeInfo(id)
-            if info and info.bind == "BoP" then
-                local known = M.KnownAt(i) or (RM.Prof.Knows and RM.Prof:Knows(id))
-                limit = (known or (GetItemCount and GetItemCount(id, true) or 0) > 0) and 0 or 1
-            end
-            if id and watch[id] and not extended and price and price <= maxPrice and (avail or 0) > 0
-                and (autoBought[id] or 0) < limit and GetMoney() >= price then
-                autoBought[id] = (autoBought[id] or 0) + 1
-                autoPending = GetTime()
-                rawBuy(i, 1)
-                RM:Print(string.format(L["Bought automatically: %s for %s (%d/%d)"],
-                    (RM.UI.ItemName(id)), RM:Money(price), autoBought[id], limit))
-                return
+        local id, _, _, _, _, classID = C_Item.GetItemInfoInstant(GetMerchantItemLink(i) or "")
+        if id and classID == 9 and watch[id] then
+            local _, price, stack, avail, extended = itemInfo(i)
+            if not extended and (avail == nil or avail ~= 0) then
+                table.insert(out, { i = i, id = id, price = price, avail = avail })
             end
         end
     end
+    return out
+end
+
+function M:AutoBuy()
+    local set = RM.settings or {}
+    if autoPending and GetTime() - autoPending < 0.5 then return end
+    autoPending = nil
+    local maxPrice = (tonumber(set.autoBuyMax) or 0) * 10000
+    local maxQty = tonumber(set.autoBuyQty) or 1
+    for _, e in ipairs(watchedSlots()) do
+        local id, i, price = e.id, e.i, e.price
+        local f = found[id] or { avail = e.avail, price = price }
+        found[id] = f
+        f.price = price
+        -- a bind-on-pickup recipe is learned once: at most one, and none if already known or in the bags
+        local limit, why = maxQty, nil
+        local info = RM.Data:RecipeInfo(id)
+        if info and info.bind == "BoP" then
+            local known = M.KnownAt(i) or (RM.Prof.Knows and RM.Prof:Knows(id))
+            if known then limit, why = 0, L["already known"]
+            elseif (GetItemCount and GetItemCount(id, true) or 0) > 0 then limit, why = 0, L["already in your bags"]
+            else limit = 1 end
+            if self.bop[i] then limit, why = 0, L["bind on pickup, profession missing"] end
+        end
+        if not set.autoBuy then limit, why = 0, L["automatic purchase is off"] end
+        if limit > 0 and not (price and price <= maxPrice) then
+            limit, why = 0, string.format(L["price above %s"], RM:Money(maxPrice))
+        end
+        f.limit = limit
+        local bought = autoBought[id] or 0
+        if limit > 0 and bought < limit and rawBuy then
+            if GetMoney() < price then
+                f.why = L["not enough money"]
+            else
+                autoBought[id] = bought + 1
+                autoPending = GetTime()
+                rawBuy(i, 1)
+                -- the merchant list update triggers the next purchase; this is the fallback
+                C_Timer.After(0.7, function() if MerchantFrame and MerchantFrame:IsShown() then M:AutoBuy() end end)
+                return
+            end
+        elseif not f.why then
+            f.why = why
+        end
+    end
+    -- nothing more to buy: report every watched recipe found at this visit once
+    for id, f in pairs(found) do
+        if not reported[id] then
+            reported[id] = true
+            M:ReportFound(id, f)
+        end
+    end
+end
+
+function M:ReportFound(id, f)
+    local name = (RM.UI.ItemName(id)) or ("#" .. id)
+    local n = autoBought[id] or 0
+    local text = string.format(L["Watched recipe found: %s"], name)
+    if n > 0 then
+        text = text .. "  -  " .. string.format(L["bought %d for %s"], n, RM:Money((f.price or 0) * n))
+    else
+        if f.avail and f.avail > 0 then text = text .. " (" .. string.format(L["%d in stock"], f.avail) .. ")" end
+        text = text .. "  -  " .. L["none bought"] .. (f.why and (": " .. f.why) or "")
+    end
+    local s = RM.Rules:Status(id, M.lastNpc)
+    if s and s.hot and s.margin and s.bind ~= "BoP" then
+        text = text .. "  -  " .. string.format(L["HOT, expected margin %s"], RM:Money(s.margin))
+    end
+    RaidNotice_AddMessage(RaidWarningFrame, text, ChatTypeInfo["RAID_WARNING"])
+    RM:Print(text)
+    if RM.settings.sound then PlaySound(SOUNDKIT.RAID_WARNING, "Master") end
 end
 
 local marks = {}
@@ -285,6 +343,8 @@ end
 RM:On("MERCHANT_SHOW", function()
     wipe(alarmed)
     wipe(autoBought)
+    wipe(found)
+    wipe(reported)
     autoPending = nil
     C_Timer.After(0.2, safeScan)
 end)
