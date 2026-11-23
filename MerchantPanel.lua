@@ -178,6 +178,25 @@ function MP:Build(host)
         if RM.Merchant.UpdateHighlight then RM.Merchant:UpdateHighlight() end
     end)
     d.watch:SetPoint("RIGHT", d.open, "LEFT", -6, 0)
+    -- target over all visits for the automatic purchase (0 = the quantity per visit from the settings)
+    d.targetLabel = W:Text(d, "GameFontHighlightSmall", L["Target"])
+    d.targetLabel:SetPoint("BOTTOMLEFT", 8, 11)
+    d.target = W:Number(d, 32, function()
+        local t = d.id and RM.Merchant:Target(d.id)
+        return t and t.target or 0
+    end, function(v)
+        if d.id then RM.Merchant:SetTarget(d.id, v) MP:Refresh() end
+    end)
+    d.target:SetPoint("LEFT", d.targetLabel, "RIGHT", 4, 0)
+    d.target:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:AddLine(L["Target"], 1, 0.82, 0)
+        GameTooltip:AddLine(L["TIP_TARGET"], 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    d.target:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    d.targetText = W:Text(d, "GameFontDisableSmall")
+    d.targetText:SetPoint("LEFT", d.target, "RIGHT", 4, 0)
     p.detail = d
     return p
 end
@@ -278,6 +297,7 @@ function MP:Refresh()
         d.title:SetText(GREY .. L["No recipes recorded at this vendor yet."] .. "|r")
         d.text:SetText("")
         d.open:Hide() d.watch:Hide()
+        d.targetLabel:Hide() d.target:Hide() d.targetText:Hide()
         return
     end
     local tag = (sel.o.limited and ("|cffff6a3d[" .. L["LIMITED SUPPLY"] .. "]|r ") or "")
@@ -294,6 +314,12 @@ function MP:Refresh()
     d.child:SetHeight(math.max(10, d.text:GetStringHeight() or 10))
     d.watch:SetText(sel.watched and L["Watched"] or L["Watch"])
     d.open:Show() d.watch:Show()
+    d.targetLabel:SetShown(sel.watched) d.target:SetShown(sel.watched) d.targetText:SetShown(sel.watched)
+    if sel.watched then
+        if not d.target:HasFocus() then d.target:Refresh() end
+        local t = RM.Merchant:Target(sel.id)
+        d.targetText:SetText(t and string.format(L["%d of %d"], t.bought or 0, t.target) or L["per visit"])
+    end
 end
 
 RM:On("MERCHANT_SHOW", function() C_Timer.After(0.3, function() MP:Refresh() end) end)

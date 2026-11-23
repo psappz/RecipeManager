@@ -9,7 +9,6 @@ RM.Merchant = M
 
 local alarmed = {} -- [npc..":"..item] = time (one alarm per vendor visit)
 local autoBought = {} -- [item] = count bought automatically during this vendor visit
-local autoPending     -- GetTime() of the last automatic purchase, until the merchant list updates
 local rawBuy = BuyMerchantItem -- the game's own purchase, before the BoP guard below
 M.highlight = {}   -- [merchantIndex] = "stock" (Limited Supply in stock), "out" (sold out) or "bop"
 M.bop = {}         -- [merchantIndex] = { id, skill }: bind-on-pickup recipe of a profession this character lacks
@@ -208,21 +207,41 @@ local function watchedSlots()
     return out
 end
 
+-- Target per watched recipe over all visits (set in the vendor panel): { target = n, bought = m }
+function M:Target(id)
+    local t = RM.db and RM.db.watchTarget and RM.db.watchTarget[id]
+    if t and (t.target or 0) > 0 then return t end
+end
+
+function M:SetTarget(id, n)
+    RM.db.watchTarget = RM.db.watchTarget or {}
+    n = math.max(0, math.floor(tonumber(n) or 0))
+    if n == 0 then RM.db.watchTarget[id] = nil return end
+    local t = RM.db.watchTarget[id] or { bought = 0 }
+    t.target = n
+    RM.db.watchTarget[id] = t
+end
+
 function M:AutoBuy()
     local set = RM.settings or {}
-    if autoPending and GetTime() - autoPending < 0.5 then return end
-    autoPending = nil
     local maxPrice = (tonumber(set.autoBuyMax) or 0) * 10000
     local maxQty = tonumber(set.autoBuyQty) or 1
+    local money = GetMoney()
     for _, e in ipairs(watchedSlots()) do
         local id, i, price = e.id, e.i, e.price
         local f = found[id] or { avail = e.avail, price = price }
         found[id] = f
         f.price = price
-        -- a bind-on-pickup recipe is learned once: at most one, and none if already known or in the bags
+        -- with a target for this recipe: what is still missing (over all visits), else the per-visit quantity
+        local target = M:Target(id)
         local limit, why = maxQty, nil
+        if target then
+            limit = target.target - (target.bought or 0)
+            if limit <= 0 then limit, why = 0, string.format(L["target reached (%d)"], target.target) end
+        end
+        -- a bind-on-pickup recipe is learned once: at most one, and none if already known or in the bags
         local info = RM.Data:RecipeInfo(id)
-        if info and info.bind == "BoP" then
+        if limit > 0 and info and info.bind == "BoP" then
             local known = M.KnownAt(i) or (RM.Prof.Knows and RM.Prof:Knows(id))
             if known then limit, why = 0, L["already known"]
             elseif (GetItemCount and GetItemCount(id, true) or 0) > 0 then limit, why = 0, L["already in your bags"]
@@ -234,23 +253,25 @@ function M:AutoBuy()
             limit, why = 0, string.format(L["price above %s"], RM:Money(maxPrice))
         end
         f.limit = limit
-        local bought = autoBought[id] or 0
-        if limit > 0 and bought < limit and rawBuy then
-            if GetMoney() < price then
-                f.why = L["not enough money"]
-            else
-                autoBought[id] = bought + 1
-                autoPending = GetTime()
-                rawBuy(i, 1)
-                -- the merchant list update triggers the next purchase; this is the fallback
-                C_Timer.After(0.7, function() if MerchantFrame and MerchantFrame:IsShown() then M:AutoBuy() end end)
-                return
-            end
+        -- all missing pieces at once (several players may wait for the same restock),
+        -- capped by the stock and by the money for all of them together
+        local n = limit - (autoBought[id] or 0)
+        if n > 0 and e.avail and e.avail > 0 then n = math.min(n, e.avail) end
+        if n > 0 and price and price > 0 then
+            local afford = math.floor(money / price)
+            if afford < n then f.why = L["not enough money"] end
+            n = math.min(n, afford)
+        end
+        if n > 0 and rawBuy then
+            for _ = 1, n do rawBuy(i, 1) end
+            money = money - n * price
+            autoBought[id] = (autoBought[id] or 0) + n
+            if target then target.bought = (target.bought or 0) + n end
         elseif not f.why then
             f.why = why
         end
     end
-    -- nothing more to buy: report every watched recipe found at this visit once
+    -- report every watched recipe found at this visit once, after buying
     for id, f in pairs(found) do
         if not reported[id] then
             reported[id] = true
@@ -265,6 +286,8 @@ function M:ReportFound(id, f)
     local text = string.format(L["Watched recipe found: %s"], name)
     if n > 0 then
         text = text .. "  -  " .. string.format(L["bought %d for %s"], n, RM:Money((f.price or 0) * n))
+        local t = M:Target(id)
+        if t then text = text .. " (" .. string.format(L["%d of %d"], t.bought or 0, t.target) .. ")" end
     else
         if f.avail and f.avail > 0 then text = text .. " (" .. string.format(L["%d in stock"], f.avail) .. ")" end
         text = text .. "  -  " .. L["none bought"] .. (f.why and (": " .. f.why) or "")
@@ -340,12 +363,14 @@ local function safeScan()
         RM:Print("|cffff6060" .. "merchant scan: " .. tostring(err) .. "|r")
     end
 end
-RM:On("MERCHANT_SHOW", function()
+function M.ResetVisit()
     wipe(alarmed)
     wipe(autoBought)
     wipe(found)
     wipe(reported)
-    autoPending = nil
+end
+RM:On("MERCHANT_SHOW", function()
+    M.ResetVisit()
     C_Timer.After(0.2, safeScan)
 end)
 RM:On("MERCHANT_UPDATE", safeScan)

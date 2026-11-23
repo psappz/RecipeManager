@@ -22,7 +22,15 @@ M.highlight = {} M.bop = {}
 BUY_LOG = {}
 local t = 1000
 GetTime = function() return t end
-for k = 1, 10 do M:AutoBuy() t = t + 1 end
+M:SetTarget(105, 5) RM.db.watchTarget[105].bought = 4
+for k = 1, 3 do M:AutoBuy() t = t + 1 end   -- merchant updates after the purchases: nothing more
+local first = table.concat(BUY_LOG, ",")
+-- money for only one more piece of 101 on a new visit
+RM:Fire("NONE")
+GetMoney = function() return 50000 end
+M.ResetVisit()
+BUY_LOG = {}
+M:AutoBuy()
 local strip = function(x) return (x:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 for k, v in ipairs(printed) do printed[k] = strip(v) end
-return "bought slots: " .. table.concat(BUY_LOG, ",") .. "\n" .. table.concat(printed, "\n")
+return "first visit: " .. first .. " | second visit: " .. table.concat(BUY_LOG, ",") .. " | target 105: " .. RM.db.watchTarget[105].bought .. "\n" .. table.concat(printed, "\n")
