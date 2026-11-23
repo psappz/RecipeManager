@@ -212,6 +212,7 @@ local function create()
     W:Close(frame)
 
     local defs = { { "hot", L["Hot"], buildHotPage }, { "recipes", L["Recipes"], function(page) UI:BuildRecipePage(page) end },
+        { "tx", L["Transactions"], function(page) UI:BuildTxPage(page) end },
         { "settings", L["Focus / Settings"], RM.Settings.Build } }
     local prevTab
     for _, def in ipairs(defs) do
@@ -275,6 +276,8 @@ function UI:Refresh()
         p.table:SetData(hotRows())
     elseif self.tab == "recipes" then
         UI:RefreshRecipes(pages.recipes)
+    elseif self.tab == "tx" then
+        UI:RefreshTx(pages.tx)
     elseif self.tab == "settings" then
         RM.Settings:Refresh(pages.settings)
     end

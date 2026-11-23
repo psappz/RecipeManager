@@ -271,7 +271,7 @@ function M:AutoBuy()
             n = math.min(n, afford)
         end
         if n > 0 and rawBuy then
-            for _ = 1, n do rawBuy(i, 1) end
+            for _ = 1, n do M.NoteBuy(i, 1) rawBuy(i, 1) end
             money = money - n * price
             autoBought[id] = (autoBought[id] or 0) + n
             if target then target.bought = (target.bought or 0) + n end
@@ -394,6 +394,17 @@ StaticPopupDialogs["RECIPEMANAGER_BUY_BOP"] = {
     timeout = 0, whileDead = false, hideOnEscape = true, showAlert = true, preferredIndex = 3,
 }
 
+-- every purchase goes to the transactions (the bags confirm how many arrived)
+local function noteBuy(index, quantity)
+    if not RM.Tx then return end
+    pcall(function()
+        local id = C_Item.GetItemInfoInstant(GetMerchantItemLink(index) or "")
+        local _, price, stack = itemInfo(index)
+        if id then RM.Tx:NoteBuy(id, quantity or 1, stack and stack > 0 and price and math.floor(price / stack) or price, M.lastNpc, M.lastNpcName) end
+    end)
+end
+M.NoteBuy = noteBuy
+
 local function guard(original)
     return function(index, quantity, ...)
         local b = M.bop[index]
@@ -402,9 +413,10 @@ local function guard(original)
             local prof = (RM.UI.ProfName and RM.UI.ProfName(b.skill)) or "?"
             local text = string.format(L["CONFIRM_BOP"], name, RM.playerName or "?", prof)
             local args = { ... }
-            StaticPopup_Show("RECIPEMANAGER_BUY_BOP", text, nil, { buy = function() original(index, quantity, unpack(args)) end })
+            StaticPopup_Show("RECIPEMANAGER_BUY_BOP", text, nil, { buy = function() noteBuy(index, quantity) original(index, quantity, unpack(args)) end })
             return
         end
+        noteBuy(index, quantity)
         return original(index, quantity, ...)
     end
 end

@@ -45,6 +45,7 @@ Collector.lua
 Rules.lua
 Prices.lua
 Merchant.lua
+Transactions.lua
 Macro.lua
 Arrow.lua
 Proximity.lua
@@ -55,6 +56,7 @@ UI_Widgets.lua
 UI_Main.lua
 UI_Recipes.lua
 MerchantPanel.lua
+UI_Transactions.lua
 Copilot.lua
 UI_Settings.lua
 Init.lua

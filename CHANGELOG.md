@@ -17,6 +17,7 @@
 - Automatic purchase buys all pieces of a recipe at once (capped by stock, settings and the money for all of them together) instead of one per merchant update, so you are faster when others wait for the same restock.
 - Target per watched recipe in the vendor panel: how many you want in total over all visits. RecipeManager counts its purchases ("2 of 5") and stops at the target; 0 keeps the quantity per visit from the settings.
 - Vendor panel shows whether the automatic purchase is on (price limit and quantity per visit; click opens the settings) and, in the new column "Buy", how many of each watched recipe it takes as soon as the recipe is in stock, or why none (tooltip).
+- New tab "Transactions": every recipe bought at a vendor (manually or automatically) is recorded per piece with buyer, vendor and price, and followed until it is finished: sold in the AH (amount from the mail invoice, after the AH cut), learned by one of your characters, traded to another player (gold received) or mailed to another player (cash on delivery). Mailing or trading it to one of your own characters (e.g. a bank or AH character) keeps it open with the new holder; listing it in the AH shows it as "in the AH". Totals of open, sold and learned recipes with profit, history per transaction, entries can be deleted.
 - Reagents are known for every recipe now, even if none of your characters has the profession (bundled data from LibCrafts-1.0; what the profession window shows takes precedence). This also fills crafting costs, profit and Auctionator shopping lists.
 
 ## 1.5.4

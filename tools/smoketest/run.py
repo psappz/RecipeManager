@@ -56,6 +56,9 @@ function hooksecurefunc() end
 BUY_LOG = {}
 function BuyMerchantItem(i, q) table.insert(BUY_LOG, i) end
 StaticPopupDialogs = {}
+ERR_AUCTION_SOLD_S = "A buyer has been found for your auction of %s."
+ERR_LEARN_RECIPE_S = "You have learned how to create a new item: %s."
+ERR_TRADE_COMPLETE = "Trade complete."
 YES = "Ja" NO = "Nein"
 function GetAddOnMetadata() return "1.4.1" end
 C_AddOns = { GetAddOnMetadata = function() return "1.4.1" end }
