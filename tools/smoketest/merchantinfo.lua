@@ -1,19 +1,23 @@
 local RM = ns.RM
 local M = RM.Merchant
-RM.Print = function() end
-RM.UI = RM.UI or {} RM.UI.ItemName = function(id) return "Muster " .. id end RM.UI.Age = function() return "2 Std." end
-RM.realm = { observations = { [12959] = { [15758] = { limited = true, avail = 0, soldOutSince = 1000, lastAvail = 500 }, [15759] = { limited = true, avail = 1 } } }, vendors = {}, chars = {} }
-RM.db = { watch = { [15758] = true } }
+RM.Print = function(_, t) print(t) end
+RM.UI = RM.UI or {} RM.UI.ItemName = function(id) return "Muster " .. id, "|cff1eff00" end RM.UI.Age = function() return "2 Std." end
+RM.UI.ProfName = function() return "Lederverarbeitung" end
+RM.realm = { observations = { [12959] = { [15758] = { limited = true, avail = 0, soldOutSince = 1000, lastAvail = 500, price = 40000 }, [15759] = { limited = true, avail = 1 } } }, vendors = {}, chars = {} }
+RM.db = RM.db or {} RM.db.watch = { [15758] = true } RM.db.recipeInfo = RM.db.recipeInfo or { [15758] = { skill = 290, bind = "BoE" }, [15759] = { skill = 285, bind = "BoP" } }
 RM.Data.vendors = { [12959] = { name = "Nergal", points = {} } }
-RM.Data.recipes = { [15758] = { limited = { [12959] = { 1, 7500 } } } }
-MerchantFrame = newmock("MerchantFrame") MerchantFrame.selectedTab = 1 MerchantItem9 = newmock("item9")
+RM.Data.recipes = { [15758] = { skillLine = 165, limited = { [12959] = { 1, 7500 } } }, [15759] = { skillLine = 165 } }
+MerchantFrame = newmock("MerchantFrame") MerchantFrame.selectedTab = 1
 RM.PlayerWorldPos = function() return 1, 100, 100 end
 C_Timer.NewTicker = function() return { Cancel = function() end } end
 time = function() return 2000 end
+RM.Rules.Status = function(_, id) return { id = id, req = 290, bind = id == 15759 and "BoP" or "BoE", color = "|cff1eff00", text = "lernbar", state = "learnable", limited = true, ahPrice = 500000, margin = 460000, hot = id == 15758 } end
+RM.realm.chars = {} RM.Int = RM.Int or {} RM.Int.OwnedText = function() return nil end
+RM.settings = {}
 M.lastNpc = 12959
 M:StayBegin(12959)
-local captured
-local orig = RM.W.Panel
-RM.W.Panel = function(...) local p = orig(...) local ok = p ~= nil return p end
-local ok, err = pcall(M.ShowInfo)
-return (M.InfoText() or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") .. " || show " .. tostring(ok) .. " " .. tostring(err)
+local ok, err = pcall(RM.MerchantPanel.Refresh, RM.MerchantPanel)
+local p = MerchantFrame.rmPanel
+local strip = function(t) return ((t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", "*")) end
+return tostring(ok) .. " " .. tostring(err) .. "\nTITLE " .. strip(p and p.title:GetText()) .. "\nINFO " .. strip(p and p.info:GetText())
+  .. "\nDETAIL " .. strip(p and p.detail.title:GetText()) .. "\n" .. strip(p and p.detail.text:GetText())

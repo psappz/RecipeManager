@@ -408,101 +408,19 @@ local function stayEnd()
     end
 end
 
--- In the merchant window: time spent here and the watched Limited Supply recipes of this vendor with
--- stock, restock time and when a sold-out one should be back.
-local info
-local GREY, GOLD = "|cff8a8270", "|cffffd100"
+-- Shown in the vendor panel beside the merchant window (MerchantPanel.lua)
+function M:StayNpc(npc) return stay ~= nil and npc ~= nil and stay.npc == npc end
+function M:StaySeconds() return stay and (stay.last - stay.start) or 0 end
 
-local function short(name)
-    -- "Muster: Teufelssaurierstulpen" -> "Teufelssaurierstulpen": the recipe type is clear here
-    return (name:gsub("^[^:]+:%s*", ""))
-end
-
-local function infoLines(npc)
-    local lines = {}
-    if stay and stay.npc == npc then
-        table.insert(lines, string.format(L["Time here: %s"], M.Duration(stay.last - stay.start)))
-        table.insert(lines, GREY .. string.format(L["All visits: %s"], M.Duration(M:TimeAt(npc))) .. "|r")
-    end
-    local obs = RM.realm.observations[npc]
-    if not obs then return lines end
-    local watch = RM.db and RM.db.watch or {}
-    local watched, others = {}, 0
-    for id, o in pairs(obs) do
-        if o.limited then
-            if watch[id] then table.insert(watched, id) else others = others + 1 end
-        end
-    end
-    table.sort(watched, function(a, b) return (RM.UI.ItemName(a) or "") < (RM.UI.ItemName(b) or "") end)
-    for n, id in ipairs(watched) do
-        if n > 2 then others = others + 1 end
-    end
-    for n, id in ipairs(watched) do
-        if n > 2 then break end
-        local o = obs[id]
-        local name = short((RM.UI.ItemName(id)) or ("#" .. id))
-        local r, learned = RM.Data:RestockSeconds(id, npc)
-        local state
-        if (o.avail or 0) > 0 then
-            state = "|cff7ad07a" .. L["in stock"] .. "|r"
-        else
-            local by = M:RestockBy(npc, id)
-            state = "|cffff6a3d" .. L["sold out"] .. "|r"
-            if by then state = state .. ", " .. (by > time() and string.format(L["by %s"], date("%H:%M", by)) or L["due now"]) end
-        end
-        table.insert(lines, "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:11|t " .. name)
-        table.insert(lines, "   " .. state)
-        if r then
-            table.insert(lines, "   " .. GREY .. string.format(L["restock about %d min"], math.floor(r / 60))
-                .. (learned and (" (" .. L["measured"] .. ")") or "") .. "|r")
-        end
-    end
-    if others > 0 then
-        table.insert(lines, GREY .. string.format(L["+%d more Limited Supply"], others) .. "|r")
-    end
-    return lines
-end
-
--- shown in the free space at the bottom left of the merchant window, under the item grid
 local function showStay()
-    local ok, err = pcall(function()
-        local npc = M.lastNpc
-        if not (MerchantFrame and MerchantFrame:IsShown() and npc and MerchantFrame.selectedTab ~= 2) then
-            if info then info.frame:Hide() end
-            return
-        end
-        local lines = infoLines(npc)
-        if #lines == 0 then
-            if info then info.frame:Hide() end
-            return
-        end
-        if not info then
-            -- own frame above the window's skin (skins put a backdrop frame over the window's own texts);
-            -- free space at the bottom left, beside the buyback slot; the text grows upward
-            local f = CreateFrame("Frame", nil, MerchantFrame)
-            f:SetFrameLevel(MerchantFrame:GetFrameLevel() + 30)
-            f:SetPoint("BOTTOMLEFT", MerchantFrame, "BOTTOMLEFT", 14, 12)
-            f:SetSize(150, 80)
-            f:EnableMouse(false)
-            info = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-            info:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 0, 0)
-            info:SetWidth(150)
-            info:SetJustifyH("LEFT")
-            info:SetJustifyV("BOTTOM")
-            info:SetSpacing(1)
-            info.frame = f
-        end
-        info:SetText(table.concat(lines, "\n"))
-        info.frame:Show()
-        info:Show()
-    end)
+    if not RM.MerchantPanel then return end
+    local ok, err = pcall(RM.MerchantPanel.Refresh, RM.MerchantPanel)
     if not ok and not M.infoError then
         M.infoError = true
         RM:Print("merchant panel: " .. tostring(err))
     end
 end
 M.ShowInfo = showStay
-function M.InfoText() return info and info:GetText() end
 
 -- Every 10 s while a stay runs: still near the vendor? A missing position (loading, map lookup failing)
 -- does not end the stay; only a measured distance beyond 30 m or no position for 5 minutes does.
@@ -558,7 +476,7 @@ function M:Diagnose()
     if obs then for _ in pairs(obs) do cnt = cnt + 1 end end
     RM:Print(string.format("merchant: guid=%s npc=%s window=%s items=%d recipes=%d limited=%d unknownProfession=%d saved=%d stay=%s infoShown=%s",
         tostring(guid), tostring(npc), tostring(MerchantFrame and MerchantFrame:IsShown()), n, recipes, limited, unknownSkill, cnt,
-        tostring(stay ~= nil), tostring(info and info:IsVisible() or false)))
+        tostring(stay ~= nil), tostring(MerchantFrame and MerchantFrame.rmPanel and MerchantFrame.rmPanel:IsVisible() or false)))
     local pc, px, py = RM:PlayerWorldPos()
     RM:Print(string.format("merchant: stay=%s lastEnd=%s pos=%s vendorTime=%s",
         stay and string.format("%ds (last tick %ds ago, d=%s)", stay.last - stay.start, time() - stay.last, tostring(stay.lastD and math.floor(stay.lastD))) or "none",

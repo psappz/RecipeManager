@@ -443,26 +443,7 @@ local function buildDetail(page, top)
     return d
 end
 
-local function renderDetail(page)
-    local d = page.detail
-    local selected = UI.selected
-    local rec = selected and RM.Data.recipes[selected.itemID]
-    if not rec then
-        d.title:SetText(L["Click a recipe for details."])
-        d.meta:SetText("")
-        for _, c in ipairs(d.cols) do c.head:SetText("") c.text:SetText("") end
-        for _, b in ipairs({ d.arrow, d.mute, d.guild, d.shop, d.watch }) do b:Hide() end
-        return
-    end
-    local id, npc = selected.itemID, selected.npc
-    local s = RM.Rules:Status(id, npc)
-    local name, color = itemName(id)
-    local tag = (s.limited and ("|cffff6a3d[" .. L["LIMITED SUPPLY"] .. "]|r ") or "") .. ((s.hot and s.bind ~= "BoP") and ("|cffffb100[" .. L["HOT"] .. "]|r ") or "")
-    d.title:SetText(tag .. color .. name .. "|r")
-    d.meta:SetText(profName(rec.skillLine) .. " " .. (s.req or "?") .. "  -  " .. L[RM.Data:Rank(s.req) or "Apprentice"] .. "  -  " .. (s.bind or "") .. "  -  " .. s.color .. s.text .. "|r"
-        .. (s.season and ("  -  |cffff9966" .. string.format(L["only during %s"], L[RM.Data.HOLIDAYS[s.season].key]) .. "|r") or ""))
-
-    -- 1: crafting
+function UI.RecipeCraftLines(id, rec)
     local c1 = {}
     local rea, qty = reagentsOf(rec)
     local mat, complete = 0, true
@@ -483,6 +464,69 @@ local function renderDetail(page)
         table.insert(c1, L["Product"] .. " " .. L["AH"] .. ": " .. (p.ah and RM:Money(p.ah) or L["no price"]))
         if p.ah and rea and complete then table.insert(c1, L["Craft profit"] .. ": " .. RM:Money(p.ah * (qty or 1) - mat)) end
     end
+    return c1
+end
+
+function UI.RecipeLimitedLine(id, npc)
+    local o = npc and RM.realm.observations[npc] and RM.realm.observations[npc][id]
+    local restock, learned = RM.Data:RestockSeconds(id, npc)
+    local txt = "|cffff6a3d" .. L["Limited Supply"] .. "|r"
+    if restock then
+        txt = txt .. " - " .. string.format(L["restock about %d min"], math.floor(restock / 60))
+            .. (learned and (" (" .. L["measured"] .. ")") or "")
+    end
+    local by = RM.Merchant and RM.Merchant:RestockBy(npc, id)
+    if by and by > time() then txt = txt .. " - " .. string.format(L["back by about %s"], date("%H:%M", by)) end
+    local spent = npc and RM.Merchant and RM.Merchant:TimeAt(npc) or 0
+    if spent >= 60 then txt = txt .. " - " .. string.format(L["time at this vendor %s"], RM.Merchant.Duration(spent)) end
+    if o and o.lastAvail then txt = txt .. " - " .. string.format(L["last seen in stock %s ago"], UI.Age(o.lastAvail)) end
+    return txt
+end
+
+function UI.RecipeCharLines(id, rec, s)
+    local c3 = {}
+    local names = {}
+    for n, c in pairs(RM.realm.chars) do if c.faction == RM.faction then table.insert(names, n) end end
+    table.sort(names, function(a, b) if a == RM.playerName then return true elseif b == RM.playerName then return false end return a < b end)
+    for _, n in ipairs(names) do
+        local c = RM.realm.chars[n]
+        local skill = c.profs and c.profs[rec.skillLine]
+        if skill then
+            local state
+            if RM.Prof:Knows(id, n) then state = "|cff9d9d9d" .. L["known"] .. "|r"
+            elseif not s.req or skill >= s.req then state = "|cff1eff00" .. L["learnable"] .. "|r"
+            else state = "|cffe0c060" .. string.format(L["from %d (%d more)"], s.req, s.req - skill) .. "|r" end
+            table.insert(c3, n .. " " .. GREY .. skill .. "|r  " .. state)
+        end
+    end
+    if #c3 == 0 then table.insert(c3, GREY .. L["None of your characters has this profession."] .. "|r") end
+    local owned = RM.Int:OwnedText(id)
+    if owned then table.insert(c3, "|cff8fe39b" .. owned .. "|r") end
+    if s.bind ~= "BoP" then table.insert(c3, GREY .. L["BoE: can be bought for another character and mailed."] .. "|r") end
+    return c3
+end
+
+local function renderDetail(page)
+    local d = page.detail
+    local selected = UI.selected
+    local rec = selected and RM.Data.recipes[selected.itemID]
+    if not rec then
+        d.title:SetText(L["Click a recipe for details."])
+        d.meta:SetText("")
+        for _, c in ipairs(d.cols) do c.head:SetText("") c.text:SetText("") end
+        for _, b in ipairs({ d.arrow, d.mute, d.guild, d.shop, d.watch }) do b:Hide() end
+        return
+    end
+    local id, npc = selected.itemID, selected.npc
+    local s = RM.Rules:Status(id, npc)
+    local name, color = itemName(id)
+    local tag = (s.limited and ("|cffff6a3d[" .. L["LIMITED SUPPLY"] .. "]|r ") or "") .. ((s.hot and s.bind ~= "BoP") and ("|cffffb100[" .. L["HOT"] .. "]|r ") or "")
+    d.title:SetText(tag .. color .. name .. "|r")
+    d.meta:SetText(profName(rec.skillLine) .. " " .. (s.req or "?") .. "  -  " .. L[RM.Data:Rank(s.req) or "Apprentice"] .. "  -  " .. (s.bind or "") .. "  -  " .. s.color .. s.text .. "|r"
+        .. (s.season and ("  -  |cffff9966" .. string.format(L["only during %s"], L[RM.Data.HOLIDAYS[s.season].key]) .. "|r") or ""))
+
+    -- 1: crafting
+    local c1 = UI.RecipeCraftLines(id, rec)
     d.cols[1].head:SetText(L["Crafting"])
     d.cols[1].text:SetText(table.concat(c1, "\n"))
 
@@ -535,21 +579,7 @@ local function renderDetail(page)
         elseif rec.drops then table.insert(c2, GREY .. L["Loot: creature"] .. "|r")
         elseif not rec.quests then table.insert(c2, GREY .. "-|r") end
     end
-    if s.limited then
-        local o = npc and RM.realm.observations[npc] and RM.realm.observations[npc][id]
-        local restock, learned = RM.Data:RestockSeconds(id, npc)
-        local txt = "|cffff6a3d" .. L["Limited Supply"] .. "|r"
-        if restock then
-            txt = txt .. " - " .. string.format(L["restock about %d min"], math.floor(restock / 60))
-                .. (learned and (" (" .. L["measured"] .. ")") or "")
-        end
-        local by = RM.Merchant and RM.Merchant:RestockBy(npc, id)
-        if by and by > time() then txt = txt .. " - " .. string.format(L["back by about %s"], date("%H:%M", by)) end
-        local spent = npc and RM.Merchant and RM.Merchant:TimeAt(npc) or 0
-        if spent >= 60 then txt = txt .. " - " .. string.format(L["time at this vendor %s"], RM.Merchant.Duration(spent)) end
-        if o and o.lastAvail then txt = txt .. " - " .. string.format(L["last seen in stock %s ago"], UI.Age(o.lastAvail)) end
-        table.insert(c2, txt)
-    end
+    if s.limited then table.insert(c2, UI.RecipeLimitedLine(id, npc)) end
     if s.bind ~= "BoP" then
         table.insert(c2, L["AH recipe"] .. ": " .. (s.ahPrice and RM:Money(s.ahPrice) or L["no price"]) .. "  -  " .. L["Margin"] .. ": "
             .. (s.margin and ((s.hot and "|cffffd100" or "") .. RM:Money(s.margin) .. "|r") or "-"))
@@ -560,25 +590,7 @@ local function renderDetail(page)
     d.cols[2].text:SetText(table.concat(c2, "\n"))
 
     -- 3: my characters
-    local c3 = {}
-    local names = {}
-    for n, c in pairs(RM.realm.chars) do if c.faction == RM.faction then table.insert(names, n) end end
-    table.sort(names, function(a, b) if a == RM.playerName then return true elseif b == RM.playerName then return false end return a < b end)
-    for _, n in ipairs(names) do
-        local c = RM.realm.chars[n]
-        local skill = c.profs and c.profs[rec.skillLine]
-        if skill then
-            local state
-            if RM.Prof:Knows(id, n) then state = "|cff9d9d9d" .. L["known"] .. "|r"
-            elseif not s.req or skill >= s.req then state = "|cff1eff00" .. L["learnable"] .. "|r"
-            else state = "|cffe0c060" .. string.format(L["from %d (%d more)"], s.req, s.req - skill) .. "|r" end
-            table.insert(c3, n .. " " .. GREY .. skill .. "|r  " .. state)
-        end
-    end
-    if #c3 == 0 then table.insert(c3, GREY .. L["None of your characters has this profession."] .. "|r") end
-    local owned = RM.Int:OwnedText(id)
-    if owned then table.insert(c3, "|cff8fe39b" .. owned .. "|r") end
-    if s.bind ~= "BoP" then table.insert(c3, GREY .. L["BoE: can be bought for another character and mailed."] .. "|r") end
+    local c3 = UI.RecipeCharLines(id, rec, s)
     d.cols[3].head:SetText(L["My characters"])
     d.cols[3].text:SetText(table.concat(c3, "\n"))
 
