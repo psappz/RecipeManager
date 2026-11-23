@@ -140,15 +140,15 @@ function P:Product(id)
     if not product then return nil end
     local gross = self:AHPrice(product)
     local out = { id = product, ah = self:Net(gross) }
-    local r = RM.db.reagents[product]
-    if out.ah and r then
+    local rea, qty = RM.Data:Reagents(id)
+    if out.ah and rea then
         local cost = 0
-        for reagent, count in pairs(r.reagents) do
+        for reagent, count in pairs(rea) do
             local p = self:AHPrice(reagent) or (ns.VendorPrices and ns.VendorPrices[reagent])
             if not p then cost = nil break end
             cost = cost + p * count
         end
-        if cost then out.craft = out.ah * (r.qty or 1) - cost end
+        if cost then out.craft = out.ah * (qty or 1) - cost end
     end
     return out
 end

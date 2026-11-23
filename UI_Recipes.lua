@@ -53,13 +53,13 @@ local function collectedCraft(product)
 end
 
 -- { [reagentItemID] = count }, qty or nil
-local function reagentsOf(rec)
+local function reagentsOf(rec, id)
     local product = rec and rec.product
-    if not product then return nil end
-    local r = RM.db.reagents[product]
-    if r and r.reagents then return r.reagents, r.qty or 1 end
-    local e = collectedCraft(product)
+    local r = product and RM.db.reagents[product]
+    if r and r.reagents and next(r.reagents) then return r.reagents, r.qty or 1 end
+    local e = product and collectedCraft(product)
     if e and e.rea and next(e.rea) then return e.rea, e.qty or 1 end
+    if id then return RM.Data:Reagents(id) end
 end
 UI.RecipeReagents = reagentsOf
 
@@ -165,7 +165,7 @@ end
 local function matchRest(id, rec, q)
     local p = rec.product and itemName(rec.product)
     if p and p:lower():find(q, 1, true) then return L["product"] end
-    local rea = reagentsOf(rec)
+    local rea = reagentsOf(rec, id)
     for rid in pairs(rea or {}) do
         local n = itemName(rid)
         if n and n:lower():find(q, 1, true) then return L["reagent"] .. ": " .. n end
@@ -445,7 +445,7 @@ end
 
 function UI.RecipeCraftLines(id, rec)
     local c1 = {}
-    local rea, qty = reagentsOf(rec)
+    local rea, qty = reagentsOf(rec, id)
     local mat, complete = 0, true
     if rea then
         for rid, n in pairs(rea) do
@@ -681,6 +681,11 @@ function UI:RefreshRecipes(page)
     local list = rows()
     page.count:SetText(string.format(L["%d recipes"], #list))
     page.table:SetData(list)
+    -- opened from the copilot or the vendor panel: scroll the recipe into view
+    if UI.revealSelected and UI.selected then
+        UI.revealSelected = nil
+        page.table:ShowItem(function(item) return item.itemID == UI.selected.itemID end)
+    end
     local n = filterCount()
     page.filterBtn:SetText(n > 0 and (L["Filter"] .. " (" .. n .. ")") or L["Filter"])
     if page.menu:IsShown() then page.menu:Refresh() end

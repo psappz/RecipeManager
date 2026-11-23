@@ -70,8 +70,7 @@ end
 function I:Reagents(recipeItemID)
     local rec = RM.Data.recipes[recipeItemID]
     local product = rec and rec.product
-    local r = product and RM.db.reagents[product]
-    return r and r.reagents, product
+    return (RM.Data:Reagents(recipeItemID)), product
 end
 
 function I:CreateShoppingList(recipeItemID)

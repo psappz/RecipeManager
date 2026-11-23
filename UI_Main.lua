@@ -289,7 +289,9 @@ end
 
 function UI:SelectRecipe(itemID, npc, point)
     UI.selected = { itemID = itemID, npc = npc, point = point }
-    self:ShowTab("recipes")
+    UI.revealSelected = true
+    -- open the window if needed (also from the copilot or the vendor panel)
+    if not frame or not frame:IsShown() then self:Toggle("recipes") else self:ShowTab("recipes") end
 end
 
 RM:On("GET_ITEM_INFO_RECEIVED", function() UI:RefreshSoon() end)

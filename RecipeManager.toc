@@ -30,6 +30,7 @@ Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
 Locale.lua
 Data\LimitedSupply.lua
 Data\RecipeProducts.lua
+Data\RecipeReagents.lua
 Data\VendorPrices.lua
 Data\LootSources.lua
 Data\SkillLevels.lua

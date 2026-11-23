@@ -349,6 +349,27 @@ function DB:VendorAllowed(v)
     return true
 end
 
+-- Reagents of a recipe item: { [reagentItemID] = count }, qty. What the profession window showed
+-- on one of your characters wins; otherwise the bundled data (LibCrafts, Classic values), so the
+-- reagents are known even when none of your characters has the profession.
+local bundled = {}
+function DB:Reagents(recipeItemID)
+    local rec = self.recipes[recipeItemID]
+    local product = rec and rec.product
+    local r = product and RM.db.reagents[product]
+    if r and r.reagents and next(r.reagents) then return r.reagents, r.qty or 1 end
+    if bundled[recipeItemID] == nil then
+        local flat = ns.RecipeReagents and ns.RecipeReagents[recipeItemID]
+        local t = false
+        if flat then
+            t = {}
+            for i = 1, #flat, 2 do t[flat[i]] = flat[i + 1] end
+        end
+        bundled[recipeItemID] = t
+    end
+    if bundled[recipeItemID] then return bundled[recipeItemID], 1, true end
+end
+
 -- Recipe meta from the item tooltip: required skill and bind type (cached per account)
 local MIN_SKILL_PATTERN
 function DB:RecipeInfo(itemID)

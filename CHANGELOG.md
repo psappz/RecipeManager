@@ -3,13 +3,17 @@
 ## 1.5.5
 
 ### Fixed
+- "Open in RecipeManager" (copilot and vendor panel) now opens the main window when it is closed and scrolls to the recipe.
+- Time at a vendor no longer restarts when the game briefly cannot report your position.
 - WoW Forever leaves a sold-out Limited Supply recipe out of the merchant list instead of showing it with 0. RecipeManager now treats a Limited Supply recipe of the vendor that is missing from the list as sold out, so stock, restock times and the merchant info work at vendors like Nergal.
 
 ### New
 - Restock times are measured in game: when a Limited Supply recipe sells out while you watch and later comes back, RecipeManager learns how long this vendor takes in WoW Forever and uses that instead of the Classic value ("measured" in the details).
 - Recipe details show by when a sold-out Limited Supply recipe should be back at the latest.
 - Waiting at a vendor: the merchant window does not refresh while it is open, so a restocked recipe only shows after opening the vendor again. For watched, very lucrative Limited Supply recipes that are sold out, RecipeManager reminds you every 90 seconds to open the vendor again while you stay close by, with the time it should be back.
-- Time spent at recipe vendors: from opening the vendor until you move away, per vendor and summed over all visits. Shown at the bottom left of the merchant window together with the vendor's watched Limited Supply recipes: in stock or sold out, restock time (measured or Classic value), by when a sold-out one should be back and when it was last seen in stock. Also in the chat when you leave, in the reminder and in the recipe details.
+- Time spent at recipe vendors: from opening the vendor until you move away, per vendor and summed over all visits. Also in the chat when you leave, in the reminder and in the recipe details.
+- Vendor panel beside the merchant window (copilot style, button "RecipeManager" to show or hide): time here and over all visits, every recipe of the vendor (watched first, then Limited Supply) with stock or status, and full details of the selected recipe: stock, restock time (measured or Classic value), by when a sold-out one should be back, when it was last seen in stock, AH price, margin, crafting costs and profit, and which of your characters can learn it. Buttons to watch the recipe and to open it in RecipeManager.
+- Reagents are known for every recipe now, even if none of your characters has the profession (bundled data from LibCrafts-1.0; what the profession window shows takes precedence). This also fills crafting costs, profit and Auctionator shopping lists.
 
 ## 1.5.4
 

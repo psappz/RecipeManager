@@ -22,6 +22,7 @@ Slash commands: `/rm`, `/rm arrow`, `/rm hide`, `/rm settings`, `/rm macro`, `/r
 - **QuestieDB** (GPL-3.0): recipe items, vendors, spawn points, quests, drops – read at runtime.
 - **CMaNGOS classic-db** (GPL-3.0): `Data/LimitedSupply.lua` (Limited Supply per vendor with restock time) and `Data/VendorPrices.lua` (base vendor prices).
 - `Data/RecipeProducts.lua`: recipe → crafted item, derived from QuestieDB by name.
+- **LibCrafts-1.0** (MIT, Roman Kharitonov): `Data/RecipeReagents.lua` (reagents per recipe), so reagents are known even without the profession. What the profession window shows in game takes precedence.
 - **In game**: every merchant visit updates stock, prices and Limited Supply; Forever-only recipes are learned this way. `/rm export` produces a text you can send to the project.
 
 ## Languages
