@@ -399,6 +399,7 @@ local function stayEnd()
     local st = stay
     stay = nil
     if not st then return end
+    M.lastStayEnd = (st.endReason or "left") .. ", " .. (st.last - st.start) .. " s"
     local spent = st.last - st.start
     RM.realm.vendorTime = RM.realm.vendorTime or {}
     RM.realm.vendorTime[st.npc] = (RM.realm.vendorTime[st.npc] or 0) + spent
@@ -503,24 +504,35 @@ end
 M.ShowInfo = showStay
 function M.InfoText() return info and info:GetText() end
 
+-- Every 10 s while a stay runs: still near the vendor? A missing position (loading, map lookup failing)
+-- does not end the stay; only a measured distance beyond 30 m or no position for 5 minutes does.
 local function stayTick()
     if not stay then return stayEnd() end
+    local now = time()
     local c, x, y = RM:PlayerWorldPos()
     local d = RM:Distance(stay.c, stay.x, stay.y, c, x, y)
-    if not d or d > 30 then return stayEnd() end
-    stay.last = time()
+    stay.lastD = d
+    if d and d > 30 then stay.endReason = "distance " .. math.floor(d) return stayEnd() end
+    if not d then
+        if now - stay.last > 300 then stay.endReason = "no position" return stayEnd() end
+        return
+    end
+    stay.last = now
     showStay()
 end
 
 function M:StayBegin(npc)
-    if stay and stay.npc == npc then stay.last = time() showStay() return end
+    local now = time()
+    if stay and stay.npc == npc then stay.last = now showStay() return end
     stayEnd()
     local c, x, y = RM:PlayerWorldPos()
-    if not c then return end
-    local now = time()
     local v = RM.Data.vendors[npc]
     stay = { npc = npc, name = (v and v.name) or UnitName("npc"), c = c, x = x, y = y, start = now, last = now }
-    stayTicker = C_Timer.NewTicker(10, stayTick)
+    -- no position right now: the first tick with a position becomes the anchor
+    stayTicker = C_Timer.NewTicker(10, function()
+        if stay and not stay.c then stay.c, stay.x, stay.y = RM:PlayerWorldPos() end
+        stayTick()
+    end)
     showStay()
 end
 RM:On("PLAYER_LOGOUT", function() if stay then stay.last = time() stayEnd() end end)
@@ -547,6 +559,10 @@ function M:Diagnose()
     RM:Print(string.format("merchant: guid=%s npc=%s window=%s items=%d recipes=%d limited=%d unknownProfession=%d saved=%d stay=%s infoShown=%s",
         tostring(guid), tostring(npc), tostring(MerchantFrame and MerchantFrame:IsShown()), n, recipes, limited, unknownSkill, cnt,
         tostring(stay ~= nil), tostring(info and info:IsVisible() or false)))
+    local pc, px, py = RM:PlayerWorldPos()
+    RM:Print(string.format("merchant: stay=%s lastEnd=%s pos=%s vendorTime=%s",
+        stay and string.format("%ds (last tick %ds ago, d=%s)", stay.last - stay.start, time() - stay.last, tostring(stay.lastD and math.floor(stay.lastD))) or "none",
+        tostring(M.lastStayEnd), pc and "ok" or "nil", tostring(npc and RM.realm.vendorTime and RM.realm.vendorTime[npc])))
     local ok, err = pcall(M.Scan, M)
     RM:Print("merchant: scan " .. (ok and "ok" or ("|cffff6060" .. tostring(err) .. "|r")))
 end
