@@ -484,3 +484,29 @@ function M:StayBegin(npc)
     showStay()
 end
 RM:On("PLAYER_LOGOUT", function() if stay then stay.last = time() stayEnd() end end)
+
+-- /rm merchant: what RecipeManager sees at the open vendor (for bug reports)
+function M:Diagnose()
+    local guid = UnitGUID("npc")
+    local npc = npcIdFromGuid(guid)
+    local n = GetMerchantNumItems and GetMerchantNumItems() or 0
+    local recipes, limited, unknownSkill = 0, 0, 0
+    for i = 1, n do
+        local link = GetMerchantItemLink(i)
+        local id, _, _, _, _, classID, subClassID = C_Item.GetItemInfoInstant(link or "")
+        if id and classID == 9 then
+            recipes = recipes + 1
+            if not RM.Data.SKILL_BY_SUBCLASS[subClassID] then unknownSkill = unknownSkill + 1 end
+            local _, _, _, avail = itemInfo(i)
+            if avail and avail >= 0 then limited = limited + 1 end
+        end
+    end
+    local obs = npc and RM.realm.observations[npc]
+    local cnt = 0
+    if obs then for _ in pairs(obs) do cnt = cnt + 1 end end
+    RM:Print(string.format("merchant: guid=%s npc=%s window=%s items=%d recipes=%d limited=%d unknownProfession=%d saved=%d stay=%s infoShown=%s",
+        tostring(guid), tostring(npc), tostring(MerchantFrame and MerchantFrame:IsShown()), n, recipes, limited, unknownSkill, cnt,
+        tostring(stay ~= nil), tostring(info and info:IsVisible() or false)))
+    local ok, err = pcall(M.Scan, M)
+    RM:Print("merchant: scan " .. (ok and "ok" or ("|cffff6060" .. tostring(err) .. "|r")))
+end
