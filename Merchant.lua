@@ -233,13 +233,22 @@ function M:UpdateHighlight()
     end
 end
 
+-- a scan error must not pass silently (Lua errors are hidden unless scriptErrors is on)
+local scanErrors = 0
+local function safeScan()
+    local ok, err = pcall(M.Scan, M)
+    if not ok and scanErrors < 3 then
+        scanErrors = scanErrors + 1
+        RM:Print("|cffff6060" .. "merchant scan: " .. tostring(err) .. "|r")
+    end
+end
 RM:On("MERCHANT_SHOW", function()
     wipe(alarmed)
     wipe(autoBought)
     autoPending = nil
-    C_Timer.After(0.2, function() M:Scan() end)
+    C_Timer.After(0.2, safeScan)
 end)
-RM:On("MERCHANT_UPDATE", function() M:Scan() end)
+RM:On("MERCHANT_UPDATE", safeScan)
 if MerchantFrame_UpdateMerchantInfo then
     hooksecurefunc("MerchantFrame_UpdateMerchantInfo", function() M:UpdateHighlight() end)
 end
