@@ -111,6 +111,7 @@ function M:Scan()
     self:Alarm(npc, alarms)
     self:AutoBuy()
     self:UpdateHighlight()
+    if M.ShowInfo then M.ShowInfo() end
     RM:Fire("OBSERVATIONS_CHANGED", npc)
 end
 
@@ -304,6 +305,7 @@ local function campTick()
 end
 
 RM:On("MERCHANT_SHOW", function() stopCamp() end)
+RM:On("MERCHANT_CLOSED", function() if M.ShowInfo then M.ShowInfo() end end)
 RM:On("MERCHANT_CLOSED", function()
     stopCamp()
     local npc = M.lastNpc
@@ -356,21 +358,88 @@ local function stayEnd()
     end
 end
 
--- live line in the merchant window: this visit and all visits
-local stayText
+-- Panel beside the merchant window: time spent here and the Limited Supply recipes of this vendor
+-- (watched ones first) with stock, restock time and when a sold-out one should be back.
+local info
+local GREY, GOLD = "|cff8a8270", "|cffffd100"
+
+local function infoLines(npc)
+    local lines = {}
+    if stay and stay.npc == npc then
+        table.insert(lines, string.format(L["Time here: %s"], M.Duration(stay.last - stay.start)))
+        table.insert(lines, GREY .. string.format(L["All visits: %s"], M.Duration(M:TimeAt(npc))) .. "|r")
+    end
+    local obs = RM.realm.observations[npc]
+    if not obs then return lines end
+    local watch = RM.db and RM.db.watch or {}
+    local list = {}
+    for id, o in pairs(obs) do
+        if o.limited then table.insert(list, id) end
+    end
+    table.sort(list, function(a, b)
+        if (watch[a] and 1 or 0) ~= (watch[b] and 1 or 0) then return watch[a] ~= nil end
+        return (RM.UI.ItemName(a) or "") < (RM.UI.ItemName(b) or "")
+    end)
+    if #list == 0 then return lines end
+    table.insert(lines, " ")
+    table.insert(lines, GOLD .. L["Limited Supply"] .. "|r")
+    for _, id in ipairs(list) do
+        local o = obs[id]
+        local name = (RM.UI.ItemName(id)) or ("#" .. id)
+        local star = watch[id] and "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:12|t " or "   "
+        local state
+        if (o.avail or 0) > 0 then
+            state = "|cff7ad07a" .. L["in stock"] .. "|r"
+        else
+            local by = M:RestockBy(npc, id)
+            state = "|cffff6a3d" .. L["sold out"] .. "|r"
+            if by then
+                state = state .. GREY .. "  " .. (by > time() and string.format(L["back by about %s"], date("%H:%M", by)) or L["due now"]) .. "|r"
+            end
+        end
+        table.insert(lines, star .. (watch[id] and "|cffffffff" or GREY) .. name .. "|r")
+        local r, learned = RM.Data:RestockSeconds(id, npc)
+        local detail = "     " .. state
+        if r then detail = detail .. GREY .. "  -  " .. string.format(L["restock about %d min"], math.floor(r / 60))
+            .. (learned and (" (" .. L["measured"] .. ")") or "") .. "|r" end
+        table.insert(lines, detail)
+        if o.lastAvail and (o.avail or 0) <= 0 then
+            table.insert(lines, "     " .. GREY .. string.format(L["last seen in stock %s ago"], RM.UI.Age(o.lastAvail)) .. "|r")
+        end
+    end
+    return lines
+end
+
 local function showStay()
-    if not (MerchantFrame and MerchantFrame:IsShown() and stay) then
-        if stayText then stayText:Hide() end
+    local npc = M.lastNpc
+    if not (MerchantFrame and MerchantFrame:IsShown() and npc and MerchantFrame.selectedTab ~= 2) then
+        if info then info:Hide() end
         return
     end
-    if not stayText then
-        stayText = MerchantFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        stayText:SetPoint("BOTTOMLEFT", MerchantFrame, "TOPLEFT", 4, 4)
+    local lines = infoLines(npc)
+    if #lines == 0 then
+        if info then info:Hide() end
+        return
     end
-    stayText:SetText("|cffffd100RecipeManager|r  " .. string.format(L["Time at %s: %s (all visits: %s)"],
-        stay.name or "?", M.Duration(stay.last - stay.start), M.Duration(M:TimeAt(stay.npc))))
-    stayText:Show()
+    if not info then
+        info = RM.W:Panel(MerchantFrame)
+        info:SetPoint("TOPLEFT", MerchantFrame, "TOPRIGHT", 4, -2)
+        info:SetWidth(270)
+        info.title = info:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+        info.title:SetPoint("TOPLEFT", 10, -8)
+        info.text = info:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        info.text:SetPoint("TOPLEFT", 10, -26)
+        info.text:SetWidth(250)
+        info.text:SetJustifyH("LEFT")
+        info.text:SetSpacing(2)
+    end
+    info.title:SetText("RecipeManager - " .. (stay and stay.name or UnitName("npc") or ""))
+    info.text:SetText(table.concat(lines, "\n"))
+    info:SetHeight(info.text:GetStringHeight() + 36)
+    info:Show()
 end
+M.ShowInfo = showStay
+function M.InfoText() return info and info.text:GetText() end
 
 local function stayTick()
     if not stay then return stayEnd() end

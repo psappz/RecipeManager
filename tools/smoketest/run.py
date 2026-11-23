@@ -13,7 +13,8 @@ local function newmock(name)
     if k=="GetWidth" then return function() return 380 end end
     if k=="GetRight" or k=="GetLeft" or k=="GetTop" or k=="GetBottom" then return function() return 100 end end
     if k=="GetEffectiveScale" or k=="GetScale" or k=="GetFrameLevel" then return function() return 1 end end
-    if k=="GetStringWidth" then return function() return 50 end end
+    if k=="GetStringWidth" or k=="GetStringHeight" then return function() return 50 end end
+    if k=="SetText" then return function(self, t) rawset(self, "_text", t) end end
     if k=="IsShown" or k=="IsVisible" then return function(self) return not rawget(self,"_hidden") end end
     if k=="Hide" then return function(self) rawset(self,"_hidden",true) end end
     if k=="Show" then return function(self) rawset(self,"_hidden",false) end end
@@ -21,7 +22,7 @@ local function newmock(name)
     if k=="GetChildren" then return function() return end end
     if k=="GetParent" then return function() return nil end end
     if k=="GetChecked" then return function() return false end end
-    if k=="GetText" then return function() return "" end end
+    if k=="GetText" then return function(self) return rawget(self, "_text") or "" end end
     if k=="GetFrameStrata" then return function() return "MEDIUM" end end
     if k=="GetName" then return function() return name end end
     return function() return nil end
