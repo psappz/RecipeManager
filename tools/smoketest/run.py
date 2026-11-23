@@ -60,6 +60,7 @@ YES = "Ja" NO = "Nein"
 function GetAddOnMetadata() return "1.4.1" end
 C_AddOns = { GetAddOnMetadata = function() return "1.4.1" end }
 SOUNDKIT = {}
+function GetMoney() return 0 end
 function strsplit(sep, str) local t = {} for part in (str .. sep):gmatch("(.-)%" .. sep) do t[#t + 1] = part end return unpack(t) end
 wipe = wipe or function(t) for k in pairs(t) do t[k] = nil end return t end
 SlashCmdList = {}
