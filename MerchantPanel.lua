@@ -21,9 +21,9 @@ local function stockText(npc, id, o)
     if (o.avail or 0) > 0 then
         return "|cff7ad07a" .. string.format(L["%d in stock"], o.avail) .. "|r"
     end
-    local by = RM.Merchant:RestockBy(npc, id)
     local t = "|cffff6a3d" .. L["sold out"] .. "|r"
-    if by then t = t .. ", " .. (by > time() and string.format(L["by %s"], date("%H:%M", by)) or L["due now"]) end
+    local r = RM.Merchant.RestockText(npc, id)
+    if r then t = t .. ", " .. r end
     return t
 end
 
@@ -71,6 +71,9 @@ function MP:DetailLines(npc, r)
         local restock, learned = RM.Data:RestockSeconds(id, npc)
         if restock then
             add(string.format(L["restock about %d min"], math.floor(restock / 60)) .. (learned and (" (" .. L["measured"] .. ")") or ""))
+        end
+        if (o.avail or 0) <= 0 and o.soldOutSince and not RM.Merchant:Restock(npc, id) then
+            add("|cffffd100" .. string.format(L["RESTOCK_UNKNOWN"], date("%H:%M", o.lastSoldOut or o.soldOutSince)) .. "|r")
         end
         if (o.avail or 0) <= 0 and o.soldOutSince then
             add(GREY .. string.format(L["sold out since %s"], date("%H:%M", o.soldOutSince)) .. "|r")

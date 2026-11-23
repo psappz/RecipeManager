@@ -433,14 +433,33 @@ local function guard(original)
 end
 if type(BuyMerchantItem) == "function" then BuyMerchantItem = guard(BuyMerchantItem) end
 
--- Restock: latest time a sold-out recipe should be back (sold out at the latest when first seen
--- sold out, plus the restock time; someone else may buy it first)
-function M:RestockBy(npc, id)
+-- Restock of a sold-out recipe. What we know: it was sold out at the last check (lastSoldOut), so it
+-- comes back at the latest lastSoldOut + restock time. If we saw it sell out (boughtAt, in stock
+-- shortly before), it comes back at about boughtAt + restock time. Once that time has passed nobody
+-- knows: it may have come back and been bought by someone else before anyone looked.
+-- Returns time, "about"|"latest", or nil, lastCheck when the time has passed.
+function M:Restock(npc, id)
     local o = RM.realm.observations[npc] and RM.realm.observations[npc][id]
-    if not (o and o.limited and o.soldOutSince) then return nil end
+    if not (o and o.limited and (o.avail or 0) <= 0 and o.soldOutSince) then return nil end
     local r = RM.Data:RestockSeconds(id, npc)
-    if not r then return nil end
-    return (o.boughtAt or o.soldOutSince) + r
+    local last = o.lastSoldOut or o.soldOutSince
+    if not r then return nil, last end
+    local now = time()
+    if o.boughtAt and o.boughtAt + r > now then return o.boughtAt + r, "about" end
+    if last + r > now then return last + r, "latest" end
+    return nil, last
+end
+
+-- only a time that is still to come
+function M:RestockBy(npc, id)
+    local t = self:Restock(npc, id)
+    return t
+end
+
+function M.RestockText(npc, id)
+    local t, kind = M:Restock(npc, id)
+    if t then return string.format(kind == "about" and L["by about %s"] or L["at the latest about %s"], date("%H:%M", t)) end
+    if kind then return string.format(L["checked %s"], date("%H:%M", kind)) end
 end
 
 -- Waiting at a vendor: the merchant window does not refresh while it is open, so a restocked recipe
@@ -459,8 +478,8 @@ local function campTick()
     if not d or d > 30 then return stopCamp() end
     local names = {}
     for _, id in ipairs(camp.items) do
-        local by = M:RestockBy(camp.npc, id)
-        table.insert(names, (RM.UI.ItemName(id)) .. (by and (" (" .. string.format(L["back by about %s"], date("%H:%M", by)) .. ")") or ""))
+        local t = M.RestockText(camp.npc, id)
+        table.insert(names, (RM.UI.ItemName(id)) .. (t and (" (" .. t .. ")") or ""))
     end
     local text = string.format(L["Open %s again: %s"], camp.name or "?", table.concat(names, ", "))
     text = text .. "  -  " .. string.format(L["waiting %s"], M.Duration(M:TimeAt(camp.npc)))

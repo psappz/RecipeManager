@@ -475,8 +475,8 @@ function UI.RecipeLimitedLine(id, npc)
         txt = txt .. " - " .. string.format(L["restock about %d min"], math.floor(restock / 60))
             .. (learned and (" (" .. L["measured"] .. ")") or "")
     end
-    local by = RM.Merchant and RM.Merchant:RestockBy(npc, id)
-    if by and by > time() then txt = txt .. " - " .. string.format(L["back by about %s"], date("%H:%M", by)) end
+    local r = npc and o and (o.avail or 0) <= 0 and RM.Merchant and RM.Merchant.RestockText(npc, id)
+    if r then txt = txt .. " - " .. L["sold out"] .. ", " .. r end
     local spent = npc and RM.Merchant and RM.Merchant:TimeAt(npc) or 0
     if spent >= 60 then txt = txt .. " - " .. string.format(L["time at this vendor %s"], RM.Merchant.Duration(spent)) end
     if o and o.lastAvail then txt = txt .. " - " .. string.format(L["last seen in stock %s ago"], UI.Age(o.lastAvail)) end
