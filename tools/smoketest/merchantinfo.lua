@@ -6,7 +6,7 @@ RM.realm = { observations = { [12959] = { [15758] = { limited = true, avail = 0,
 RM.db = { watch = { [15758] = true } }
 RM.Data.vendors = { [12959] = { name = "Nergal", points = {} } }
 RM.Data.recipes = { [15758] = { limited = { [12959] = { 1, 7500 } } } }
-MerchantFrame = newmock("MerchantFrame") MerchantFrame.selectedTab = 1
+MerchantFrame = newmock("MerchantFrame") MerchantFrame.selectedTab = 1 MerchantItem9 = newmock("item9")
 RM.PlayerWorldPos = function() return 1, 100, 100 end
 C_Timer.NewTicker = function() return { Cancel = function() end } end
 time = function() return 2000 end
