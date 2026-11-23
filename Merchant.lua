@@ -356,16 +356,33 @@ local function stayEnd()
     end
 end
 
+-- live line in the merchant window: this visit and all visits
+local stayText
+local function showStay()
+    if not (MerchantFrame and MerchantFrame:IsShown() and stay) then
+        if stayText then stayText:Hide() end
+        return
+    end
+    if not stayText then
+        stayText = MerchantFrame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        stayText:SetPoint("BOTTOMLEFT", MerchantFrame, "TOPLEFT", 4, 4)
+    end
+    stayText:SetText("|cffffd100RecipeManager|r  " .. string.format(L["Time at %s: %s (all visits: %s)"],
+        stay.name or "?", M.Duration(stay.last - stay.start), M.Duration(M:TimeAt(stay.npc))))
+    stayText:Show()
+end
+
 local function stayTick()
     if not stay then return stayEnd() end
     local c, x, y = RM:PlayerWorldPos()
     local d = RM:Distance(stay.c, stay.x, stay.y, c, x, y)
     if not d or d > 30 then return stayEnd() end
     stay.last = time()
+    showStay()
 end
 
 function M:StayBegin(npc)
-    if stay and stay.npc == npc then stay.last = time() return end
+    if stay and stay.npc == npc then stay.last = time() showStay() return end
     stayEnd()
     local c, x, y = RM:PlayerWorldPos()
     if not c then return end
@@ -373,5 +390,6 @@ function M:StayBegin(npc)
     local v = RM.Data.vendors[npc]
     stay = { npc = npc, name = (v and v.name) or UnitName("npc"), c = c, x = x, y = y, start = now, last = now }
     stayTicker = C_Timer.NewTicker(10, stayTick)
+    showStay()
 end
 RM:On("PLAYER_LOGOUT", function() if stay then stay.last = time() stayEnd() end end)
