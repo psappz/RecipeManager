@@ -537,9 +537,14 @@ local function renderDetail(page)
     end
     if s.limited then
         local o = npc and RM.realm.observations[npc] and RM.realm.observations[npc][id]
-        local restock = RM.Data:RestockSeconds(id, npc)
+        local restock, learned = RM.Data:RestockSeconds(id, npc)
         local txt = "|cffff6a3d" .. L["Limited Supply"] .. "|r"
-        if restock then txt = txt .. " - " .. string.format(L["restock about %d min"], math.floor(restock / 60)) end
+        if restock then
+            txt = txt .. " - " .. string.format(L["restock about %d min"], math.floor(restock / 60))
+                .. (learned and (" (" .. L["measured"] .. ")") or "")
+        end
+        local by = RM.Merchant and RM.Merchant:RestockBy(npc, id)
+        if by and by > time() then txt = txt .. " - " .. string.format(L["back by about %s"], date("%H:%M", by)) end
         if o and o.lastAvail then txt = txt .. " - " .. string.format(L["last seen in stock %s ago"], UI.Age(o.lastAvail)) end
         table.insert(c2, txt)
     end

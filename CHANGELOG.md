@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.5
+
+### New
+- Restock times are measured in game: when a Limited Supply recipe sells out while you watch and later comes back, RecipeManager learns how long this vendor takes in WoW Forever and uses that instead of the Classic value ("measured" in the details).
+- Recipe details show by when a sold-out Limited Supply recipe should be back at the latest.
+- Waiting at a vendor: the merchant window does not refresh while it is open, so a restocked recipe only shows after opening the vendor again. For watched, very lucrative Limited Supply recipes that are sold out, RecipeManager reminds you every 90 seconds to open the vendor again while you stay close by, with the time it should be back.
+
 ## 1.5.4
 
 ### New

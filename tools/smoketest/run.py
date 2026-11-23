@@ -39,7 +39,7 @@ C_Timer = { After = function(s,f) end, NewTicker = function() return {Cancel=fun
 function GetLocale() return "deDE" end
 function GetTime() return 1000 end
 function time() return 1000 end
-function date(f) return {month=11, day=18, year=2026} end
+function date(f, t) if f == "*t" or f == nil then return {month=11, day=18, year=2026} end return os.date(f, t) end
 function GetCursorPosition() return 0,0 end
 function UnitFactionGroup() return "Horde" end
 function UnitName() return "Tester" end
@@ -59,6 +59,8 @@ YES = "Ja" NO = "Nein"
 function GetAddOnMetadata() return "1.4.1" end
 C_AddOns = { GetAddOnMetadata = function() return "1.4.1" end }
 SOUNDKIT = {}
+function strsplit(sep, str) local t = {} for part in (str .. sep):gmatch("(.-)%" .. sep) do t[#t + 1] = part end return unpack(t) end
+wipe = wipe or function(t) for k in pairs(t) do t[k] = nil end return t end
 SlashCmdList = {}
 ITEM_MIN_SKILL = "Benötigt %s (%d)"
 ITEM_BIND_ON_PICKUP="BoP" ITEM_BIND_ON_EQUIP="BoE" ITEM_BIND_ON_USE="BoU"

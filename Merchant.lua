@@ -34,6 +34,7 @@ end
 function M:Scan()
     local npc = npcIdFromGuid(UnitGUID("npc"))
     if not npc then return end
+    M.lastNpc, M.lastNpcName = npc, UnitName("npc")
     local now = time()
     local obs = RM.realm.observations[npc] or {}
     local foundRecipe, favor = false, false
@@ -51,13 +52,27 @@ function M:Scan()
             elseif skill then
                 foundRecipe = true
                 local o = obs[id] or {}
+                local prevAvail, prevLast = o.avail, o.last
                 o.skillLine = skill
                 o.price = price and stack and stack > 0 and math.floor(price / stack) or price
                 o.limited = avail ~= nil and avail >= 0
                 o.avail = avail
                 o.last = now
                 if o.limited then
-                    if avail > 0 then o.lastAvail = now else o.lastSoldOut = now end
+                    if avail > 0 then
+                        -- back in stock after a purchase we saw: learn this vendor's real restock time
+                        if o.boughtAt and o.lastSoldOut and o.lastSoldOut >= o.boughtAt then
+                            local lo, hi = o.lastSoldOut - o.boughtAt, now - o.boughtAt
+                            if hi - lo <= 1200 then o.restock = math.floor((lo + hi) / 2) end
+                        end
+                        o.boughtAt, o.soldOutSince = nil, nil
+                        o.lastAvail = now
+                    else
+                        -- sold out while we were watching (bought by us or someone else): the restock clock starts now
+                        if prevAvail and prevAvail > 0 and prevLast and now - prevLast < 300 then o.boughtAt = now end
+                        o.soldOutSince = o.soldOutSince or now
+                        o.lastSoldOut = now
+                    end
                 end
                 obs[id] = o
                 -- bind on pickup and this character does not have the profession: useless to buy here
@@ -250,3 +265,60 @@ local function guard(original)
     end
 end
 if type(BuyMerchantItem) == "function" then BuyMerchantItem = guard(BuyMerchantItem) end
+
+-- Restock: latest time a sold-out recipe should be back (sold out at the latest when first seen
+-- sold out, plus the restock time; someone else may buy it first)
+function M:RestockBy(npc, id)
+    local o = RM.realm.observations[npc] and RM.realm.observations[npc][id]
+    if not (o and o.limited and o.soldOutSince) then return nil end
+    local r = RM.Data:RestockSeconds(id, npc)
+    if not r then return nil end
+    return (o.boughtAt or o.soldOutSince) + r
+end
+
+-- Waiting at a vendor: the merchant window does not refresh while it is open, so a restocked recipe
+-- only shows after closing and opening it again. For watched, very lucrative Limited Supply recipes
+-- RecipeManager reminds you every 90 seconds while you stay near the vendor.
+local camp, campTicker
+local function stopCamp()
+    if campTicker then campTicker:Cancel() end
+    camp, campTicker = nil, nil
+end
+
+local function campTick()
+    if not camp then return stopCamp() end
+    local c, x, y = RM:PlayerWorldPos()
+    local d = RM:Distance(camp.c, camp.x, camp.y, c, x, y)
+    if not d or d > 30 then return stopCamp() end
+    local names = {}
+    for _, id in ipairs(camp.items) do
+        local by = M:RestockBy(camp.npc, id)
+        table.insert(names, (RM.UI.ItemName(id)) .. (by and (" (" .. string.format(L["back by about %s"], date("%H:%M", by)) .. ")") or ""))
+    end
+    local text = string.format(L["Open %s again: %s"], camp.name or "?", table.concat(names, ", "))
+    RaidNotice_AddMessage(RaidWarningFrame, text, ChatTypeInfo["RAID_WARNING"])
+    RM:Print(text)
+    if RM.settings.sound and SOUNDKIT and SOUNDKIT.TELL_MESSAGE then PlaySound(SOUNDKIT.TELL_MESSAGE) end
+end
+
+RM:On("MERCHANT_SHOW", function() stopCamp() end)
+RM:On("MERCHANT_CLOSED", function()
+    stopCamp()
+    local npc = M.lastNpc
+    local obs = npc and RM.realm.observations[npc]
+    if not obs then return end
+    local watch = RM.db and RM.db.watch or {}
+    local items = {}
+    for id, o in pairs(obs) do
+        if watch[id] and o.limited and o.avail == 0 then
+            local s = RM.Rules:Status(id, npc)
+            if s and s.lux and not s.known then table.insert(items, id) end
+        end
+    end
+    if #items == 0 then return end
+    local c, x, y = RM:PlayerWorldPos()
+    if not c then return end
+    local v = RM.Data.vendors[npc]
+    camp = { npc = npc, items = items, c = c, x = x, y = y, name = v and v.name or M.lastNpcName }
+    campTicker = C_Timer.NewTicker(90, campTick)
+end)

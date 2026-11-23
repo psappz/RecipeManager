@@ -16,6 +16,7 @@ local L = ns.L
 local frame = CreateFrame("Frame")
 local handlers = {}
 RM.eventFrame = frame
+RM.eventHandlers = handlers -- for the offline smoke tests
 
 function RM:On(event, fn)
     if not handlers[event] then

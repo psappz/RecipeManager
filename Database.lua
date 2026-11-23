@@ -224,6 +224,9 @@ function DB:IsLimited(itemID, npc)
 end
 
 function DB:RestockSeconds(itemID, npc)
+    -- learned in game (WoW Forever may differ from the Classic data) wins
+    local o = RM.realm and RM.realm.observations[npc] and RM.realm.observations[npc][itemID]
+    if o and o.restock then return o.restock, true end
     local rec = self.recipes[itemID]
     local l = rec and rec.limited and rec.limited[npc]
     return l and l[2]
