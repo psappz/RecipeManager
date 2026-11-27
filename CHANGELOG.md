@@ -3,6 +3,7 @@
 ## 1.5.5
 
 ### Fixed
+- RecipeManager did not show in the addon list of some WoW Forever installations. It now also ships a RecipeManager_Camelot.toc, the file name the Forever client looks for (thanks for the report).
 - "Open in RecipeManager" (copilot and vendor panel) now opens the main window when it is closed and scrolls to the recipe.
 - Time at a vendor no longer restarts when the game briefly cannot report your position.
 - WoW Forever leaves a sold-out Limited Supply recipe out of the merchant list instead of showing it with 0. RecipeManager now treats a Limited Supply recipe of the vendor that is missing from the list as sold out, so stock, restock times and the merchant info work at vendors like Nergal.
