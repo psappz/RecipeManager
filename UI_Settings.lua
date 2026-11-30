@@ -177,26 +177,91 @@ function S.Build(page)
     page.unmute:SetPoint("TOPRIGHT", -10, -4)
     page.share = W:Button(t, L["Share data"], 120, function() RM.Collector:ShowShare() end)
     page.share:SetPoint("RIGHT", page.unmute, "LEFT", -6, 0)
+    page.twinkInfo = W:Text(t, "GameFontDisableSmall")
+    page.twinkInfo:SetPoint("LEFT", page.twinkHeader, "RIGHT", 10, 0)
+    -- as many rows as fit above the family bar; more characters scroll with the mouse wheel
     page.twinkRows = {}
-    for r = 1, 8 do
-        local row = CreateFrame("Frame", nil, t)
-        row:SetSize(900, 22)
-        row:SetPoint("TOPLEFT", 6, -28 - (r - 1) * 24)
-        row.check = W:CheckBox(row, 16)
-        row.check:SetPoint("LEFT")
-        row.name = W:Text(row, "GameFontHighlightSmall")
-        row.name:SetPoint("LEFT", 28, 0)
-        row.name:SetWidth(150)
-        row.name:SetJustifyH("LEFT")
-        row.level = W:Text(row, "GameFontHighlightSmall")
-        row.level:SetPoint("LEFT", 180, 0)
-        row.profs = W:Text(row, "GameFontHighlightSmall")
-        row.profs:SetPoint("LEFT", 220, 0)
-        row.profs:SetWidth(560)
-        row.profs:SetJustifyH("LEFT")
-        row.seen = W:Text(row, "GameFontDisableSmall")
-        row.seen:SetPoint("LEFT", 790, 0)
-        page.twinkRows[r] = row
+    page.twinkOffset = 0
+    page.twinkPanel = t
+    t:EnableMouseWheel(true)
+    t:SetScript("OnMouseWheel", function(_, delta)
+        page.twinkOffset = math.max(0, (page.twinkOffset or 0) - delta)
+        S:RefreshTwinks(page)
+    end)
+    t:SetScript("OnSizeChanged", function() if page:IsVisible() then S:RefreshTwinks(page) end end)
+end
+
+local ROW_H = 22
+local function twinkRow(page, r)
+    local row = page.twinkRows[r]
+    if row then return row end
+    row = CreateFrame("Frame", nil, page.twinkPanel)
+    row:SetSize(900, ROW_H)
+    row:SetPoint("TOPLEFT", 6, -28 - (r - 1) * ROW_H)
+    row:EnableMouse(true)
+    row.check = W:CheckBox(row, 16)
+    row.check:SetPoint("LEFT")
+    row.name = W:Text(row, "GameFontHighlightSmall")
+    row.name:SetPoint("LEFT", 28, 0)
+    row.name:SetWidth(150)
+    row.name:SetJustifyH("LEFT")
+    row.name:SetWordWrap(false)
+    row.level = W:Text(row, "GameFontHighlightSmall")
+    row.level:SetPoint("LEFT", 180, 0)
+    row.profs = W:Text(row, "GameFontHighlightSmall")
+    row.profs:SetPoint("LEFT", 220, 0)
+    row.profs:SetWidth(560)
+    row.profs:SetJustifyH("LEFT")
+    row.profs:SetWordWrap(false)
+    row.seen = W:Text(row, "GameFontDisableSmall")
+    row.seen:SetPoint("LEFT", 790, 0)
+    -- all professions in the tooltip (the line may be cut off with many professions)
+    row:SetScript("OnEnter", function(self)
+        if not self.list then return end
+        GameTooltip:SetOwner(self, "ANCHOR_TOPLEFT")
+        GameTooltip:AddLine(self.who or "", 1, 0.82, 0)
+        for _, line in ipairs(self.list) do GameTooltip:AddLine(line, 1, 1, 1) end
+        GameTooltip:Show()
+    end)
+    row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    page.twinkRows[r] = row
+    return row
+end
+
+function S:RefreshTwinks(page)
+    -- current character first, then twinks
+    local names = { RM.playerName }
+    for _, n in ipairs(RM.Prof:Twinks()) do table.insert(names, n) end
+    page.twinkHeader:SetText(string.format(L["Twinks - %s - %d characters - tick = counts for BoE recipes"],
+        (RM.faction == "Horde" and FACTION_HORDE) or FACTION_ALLIANCE or RM.faction, #names))
+    local h = page.twinkPanel:GetHeight() or 0
+    local fit = math.max(3, math.floor((h - 28 - 30) / ROW_H))
+    local maxOff = math.max(0, #names - fit)
+    page.twinkOffset = math.min(page.twinkOffset or 0, maxOff)
+    page.twinkInfo:SetText(maxOff > 0 and string.format(L["%d-%d of %d, scroll with the mouse wheel"],
+        page.twinkOffset + 1, page.twinkOffset + fit, #names) or "")
+    for r = 1, math.max(fit, #page.twinkRows) do
+        local row = twinkRow(page, r)
+        local name = r <= fit and names[r + page.twinkOffset]
+        local c = name and RM.realm.chars[name]
+        if c then
+            row:Show()
+            local cc = c.class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[c.class]
+            local shown = cc and cc:WrapTextInColorCode(name) or name
+            row.name:SetText(shown .. (name == RM.playerName and (" |cff9a9488(" .. L["current"] .. ")|r") or ""))
+            row.level:SetText(c.level or "")
+            local parts = {}
+            for skill, rank in pairs(c.profs or {}) do table.insert(parts, RM.Data:ProfessionName(skill) .. " " .. rank) end
+            table.sort(parts)
+            row.profs:SetText(#parts > 0 and table.concat(parts, "  -  ") or ("|cff9a9488" .. L["Professions not scanned yet - open the profession window once"] .. "|r"))
+            row.who, row.list = shown, (#parts > 0) and parts or nil
+            row.seen:SetText(RM.UI.Age(c.seen))
+            row.check:SetChecked(c.twink ~= false)
+            row.check:SetScript("OnClick", function(self) c.twink = self:GetChecked() and true or false end)
+            row.check:SetShown(name ~= RM.playerName)
+        else
+            row:Hide()
+        end
     end
 end
 
@@ -212,29 +277,5 @@ function S:Refresh(page)
 
     page.family:Refresh()
 
-    -- current character first, then twinks
-    local names = { RM.playerName }
-    for _, n in ipairs(RM.Prof:Twinks()) do table.insert(names, n) end
-    page.twinkHeader:SetText(string.format(L["Twinks - %s - %d characters - tick = counts for BoE recipes"],
-        (RM.faction == "Horde" and FACTION_HORDE) or FACTION_ALLIANCE or RM.faction, #names))
-    for r, row in ipairs(page.twinkRows) do
-        local name = names[r]
-        local c = name and RM.realm.chars[name]
-        if c then
-            row:Show()
-            local cc = c.class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[c.class]
-            row.name:SetText((cc and cc:WrapTextInColorCode(name) or name) .. (name == RM.playerName and (" |cff9a9488(" .. L["current"] .. ")|r") or ""))
-            row.level:SetText(c.level or "")
-            local parts = {}
-            for skill, rank in pairs(c.profs or {}) do table.insert(parts, RM.Data:ProfessionName(skill) .. " " .. rank) end
-            table.sort(parts)
-            row.profs:SetText(#parts > 0 and table.concat(parts, "  -  ") or ("|cff9a9488" .. L["Professions not scanned yet - open the profession window once"] .. "|r"))
-            row.seen:SetText(RM.UI.Age(c.seen))
-            row.check:SetChecked(c.twink ~= false)
-            row.check:SetScript("OnClick", function(self) c.twink = self:GetChecked() and true or false end)
-            row.check:SetShown(name ~= RM.playerName)
-        else
-            row:Hide()
-        end
-    end
+    S:RefreshTwinks(page)
 end

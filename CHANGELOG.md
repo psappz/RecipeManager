@@ -3,6 +3,7 @@
 ## 1.5.5
 
 ### Fixed
+- Settings: with many characters the twink list ran into the Manager family line. It now shows as many characters as fit and scrolls with the mouse wheel; long profession lists are cut off, the tooltip of the row lists all professions.
 - RecipeManager did not show in the addon list of some WoW Forever installations. It now also ships a RecipeManager_Camelot.toc, the file name the Forever client looks for (thanks for the report).
 - "Open in RecipeManager" (copilot and vendor panel) now opens the main window when it is closed and scrolls to the recipe.
 - Time at a vendor no longer restarts when the game briefly cannot report your position.
