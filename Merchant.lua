@@ -548,6 +548,61 @@ RM:On("MERCHANT_CLOSED", function()
     campTicker = C_Timer.NewTicker(90, campTick)
 end)
 
+-- Restock reminder: a watched Limited Supply recipe that was seen sold out is expected back
+-- (by about / at the latest, see M:Restock). A few minutes before that time RecipeManager says so
+-- once, wherever you are, and points the arrow at the vendor. You go there yourself: nothing is
+-- opened or bought automatically.
+M.REMIND_LEAD = 300
+local REMIND_KEEP = 86400
+function M:RestockReminders()
+    local set = RM.settings
+    if not (set and set.restockReminder and RM.realm and RM.db) then return end
+    local watch = RM.db.watch
+    if not watch or not next(watch) then return end
+    if InCombatLockdown() or IsInInstance() then return end   -- later, not lost
+    local now = time()
+    local done = RM.db.restockReminded or {}
+    RM.db.restockReminded = done
+    for key, t in pairs(done) do if now - t > REMIND_KEEP then done[key] = nil end end
+    for npc, obs in pairs(RM.realm.observations) do
+        local v = RM.Data.vendors[npc]
+        if v and RM.Data:VendorAllowed(v) and not (set.muted and set.muted[npc]) then
+            for id in pairs(watch) do
+                local o = obs[id]
+                if o and o.limited then
+                    local t, kind = M:Restock(npc, id)
+                    local key = npc .. ":" .. id
+                    if t and now >= t - M.REMIND_LEAD and done[key] ~= t then
+                        local s = RM.Rules:Status(id, npc)
+                        -- a bind-on-pickup recipe the character knows is of no use any more
+                        if not (s and s.known and s.bind == "BoP") then
+                            done[key] = t
+                            M:Remind(npc, v, id, t, kind)
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+function M:Remind(npc, v, id, t, kind)
+    local p = v.points and v.points[1]
+    local map = p and C_Map.GetMapInfo and C_Map.GetMapInfo(p[1])
+    local when = string.format(kind == "about" and L["by about %s"] or L["at the latest about %s"], date("%H:%M", t))
+    local text = string.format(L["Restock expected: %s at %s (%s), %s"], (RM.UI.ItemName(id)), v.name or "?",
+        map and map.name or "?", when)
+    RaidNotice_AddMessage(RaidWarningFrame, text, ChatTypeInfo["RAID_WARNING"])
+    RM:Print(text)
+    if RM.settings.sound and SOUNDKIT and SOUNDKIT.RAID_WARNING then PlaySound(SOUNDKIT.RAID_WARNING, "Master") end
+    if p and RM.Arrow and not RM.Arrow:Target() then RM.Arrow:Point(npc, p, { id }) end
+end
+
+RM:Listen("DATA_READY", function()
+    if M.reminderTicker then return end
+    M.reminderTicker = C_Timer.NewTicker(30, function() pcall(M.RestockReminders, M) end)
+end)
+
 -- Time spent at a recipe vendor: from opening the vendor until you move more than 30 m away
 -- (window open and waiting nearby both count). Kept per vendor; reported when you leave.
 local stay, stayTicker
