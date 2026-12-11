@@ -9,11 +9,21 @@ RM.Proximity = PX
 
 local INTERVAL = 5          -- design decision: fixed, not configurable
 local REALERT = 600         -- same vendor again after 10 minutes
+local RELEVANCE_TTL = 60    -- seasons and holidays; everything else invalidates explicitly
 local worldIndex            -- [continent] = { { npc, wx, wy, point }, ... }
+local indexGen              -- RM.Data.vendorGen the index was built for
 local lastAlert = {}
+
+-- Relevance per vendor, kept while the recipe status is unchanged (RM.Rules.gen), the bags are
+-- unchanged (own recipes are skipped) and at most RELEVANCE_TTL seconds
+local relevance = {}        -- [npc] = { list or false, limited, gen, time }
+local function clearRelevance() wipe(relevance) end
+RM:On("BAG_UPDATE_DELAYED", clearRelevance)
+RM:Listen("SETTINGS_CHANGED", clearRelevance)
 
 function PX:BuildIndex()
     worldIndex = {}
+    indexGen = RM.Data.vendorGen
     for npc, v in pairs(RM.Data.vendors) do
         for _, p in ipairs(v.points) do
             local cont, wx, wy = RM:WorldPos(p[1], p[2], p[3])
@@ -25,8 +35,20 @@ function PX:BuildIndex()
     end
 end
 
--- Recipes worth a warning at this vendor
+-- Recipes worth a warning at this vendor (cached, see above)
 function PX:Relevant(npc)
+    local c = relevance[npc]
+    local now = GetTime()
+    if c and c[3] == RM.Rules.gen and now - c[4] < RELEVANCE_TTL then
+        if not c[1] then return nil end
+        return c[1], c[2]
+    end
+    local list, limited = self:ComputeRelevant(npc)
+    relevance[npc] = { list or false, limited, RM.Rules.gen, now }
+    return list, limited
+end
+
+function PX:ComputeRelevant(npc)
     local v = RM.Data.vendors[npc]
     if not v or not RM.Data:VendorAllowed(v) or v.rep then return nil end
     local list, limited = {}, 0
@@ -65,9 +87,13 @@ end
 
 function PX:Check()
     if not RM.Data.ready then return end
-    if not worldIndex then self:BuildIndex() end
+    if not worldIndex or indexGen ~= RM.Data.vendorGen then self:BuildIndex() end
+    -- in combat, on a taxi or in an instance nothing is shown: no work either
+    if suppressed() then
+        if IsInInstance() then RM:Fire("ZONE_DOT", false) end
+        return
+    end
     self:UpdateZoneDot()
-    if suppressed() then return end
     local npc, d, point = self:Nearest(RM.settings.warnDistance)
     if not npc then return end
     local now = time()
@@ -129,4 +155,4 @@ RM:On("ZONE_CHANGED_NEW_AREA", soon)
 RM:On("PLAYER_ENTERING_WORLD", soon)
 RM:On("PLAYER_CONTROL_GAINED", soon) -- e.g. after a flight
 RM:Listen("DATA_READY", function() PX:BuildIndex() PX:Start() end)
-RM:Listen("OBSERVATIONS_CHANGED", function() worldIndex = nil end)
+-- a vendor scan changes stock and prices (relevance), but only a new vendor changes the index (vendorGen)

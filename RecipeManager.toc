@@ -60,3 +60,6 @@ UI_Transactions.lua
 Copilot.lua
 UI_Settings.lua
 Init.lua
+#@debug@
+Perf.lua
+#@end-debug@

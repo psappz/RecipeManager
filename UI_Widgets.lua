@@ -138,7 +138,7 @@ function W:Check(parent, text, get, set)
     c.text:SetPoint("LEFT", c, "RIGHT", 6, 0)
     c:SetHitRectInsets(0, -((c.text:GetStringWidth() or 0) + 8), -3, -3)
     c:SetChecked(get())
-    c:SetScript("OnClick", function(self) set(self:GetChecked() and true or false) end)
+    c:SetScript("OnClick", function(self) set(self:GetChecked() and true or false) RM:Fire("SETTINGS_CHANGED") end)
     function c:Refresh() self:SetChecked(get()) end
     return c
 end
@@ -156,7 +156,7 @@ function W:Number(parent, width, get, set)
     e:SetText(tostring(get()))
     local function commit(self)
         local v = tonumber((self:GetText():gsub(",", ".")))
-        if v then set(v) end
+        if v then set(v) RM:Fire("SETTINGS_CHANGED") end
         self:SetText(tostring(get()))
         self:ClearFocus()
     end
@@ -255,6 +255,7 @@ function W:Cycle(parent, width, options, get, set)
         for i, o in ipairs(list) do if o[1] == v then idx = i end end
         idx = (button == "RightButton") and (idx - 2) % #list + 1 or idx % #list + 1
         set(list[idx][1])
+        RM:Fire("SETTINGS_CHANGED")
         self:Refresh()
     end)
     b:RegisterForClicks("LeftButtonUp", "RightButtonUp")

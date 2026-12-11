@@ -133,6 +133,8 @@ function DB:Build(onDone)
     local SLICE = 400
     local ticker
     ticker = C_Timer.NewTicker(0, function()
+        local perf = RM.perfSlice          -- set only by the developer profiler (Perf.lua)
+        local t0 = perf and debugprofilestop()
         local stop = math.min(i + SLICE - 1, n)
         for k = i, stop do
             local id = ids[k]
@@ -164,6 +166,7 @@ function DB:Build(onDone)
             end
         end
         i = stop + 1
+        if perf then perf(debugprofilestop() - t0) end
         if i > n then
             ticker:Cancel()
             self:MergeLearned(areaToUi)
@@ -187,6 +190,7 @@ function DB:MergeLearned()
                 table.insert(self.vendorsByMap[lv.map], npc)
             end
             self.vendors[npc] = v
+            self.vendorGen = (self.vendorGen or 0) + 1   -- new vendor point: the proximity index is out of date
         end
         if v then
             for itemID, o in pairs(obs) do
@@ -372,27 +376,42 @@ end
 
 -- Recipe meta from the item tooltip: required skill and bind type (cached per account)
 local MIN_SKILL_PATTERN
+-- States: nil = item data not loaded yet (asked for, try again later; nothing assumed),
+-- info.skill = evaluated, info.noSkill = loaded but no "Requires <profession> (n)" line could be read
+-- (checked once per session, not on every call). Binding is only taken from loaded data.
+local noSkillChecked = {}
+local function itemLoaded(itemID)
+    if C_Item and C_Item.IsItemDataCachedByID then return C_Item.IsItemDataCachedByID(itemID) end
+    return true
+end
 function DB:RecipeInfo(itemID)
     local cache = RM.db.recipeInfo
     local info = cache[itemID]
-    if info and info.skill then return info end
+    if info and (info.skill or noSkillChecked[itemID]) then return info end
     if not (C_TooltipInfo and C_TooltipInfo.GetItemByID) then return info end
+    if not itemLoaded(itemID) then
+        if C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(itemID) end
+        return info
+    end
     MIN_SKILL_PATTERN = MIN_SKILL_PATTERN or RM:FormatToPattern(ITEM_MIN_SKILL)
     local data = C_TooltipInfo.GetItemByID(itemID)
-    if not data or not data.lines then return info end
+    if not data or not data.lines or #data.lines < 2 then return info end -- only the name: not complete
     info = info or {}
+    local bind
     for _, line in ipairs(data.lines) do
         local t = line.leftText
         if t then
-            if t == ITEM_BIND_ON_PICKUP then info.bind = "BoP"
-            elseif t == ITEM_BIND_ON_EQUIP or t == ITEM_BIND_ON_USE then info.bind = info.bind or "BoE" end
+            if t == ITEM_BIND_ON_PICKUP then bind = "BoP"
+            elseif t == ITEM_BIND_ON_EQUIP or t == ITEM_BIND_ON_USE then bind = bind or "BoE" end
             if MIN_SKILL_PATTERN then
                 local _, rank = t:match(MIN_SKILL_PATTERN)
                 if rank then info.skill = tonumber(rank) end
             end
         end
     end
-    info.bind = info.bind or "BoE"
+    info.bind = bind or "BoE" -- loaded and no binding line: tradable
+    info.noSkill = not info.skill or nil
+    if not info.skill then noSkillChecked[itemID] = true end
     cache[itemID] = info
     return info
 end
@@ -411,14 +430,14 @@ function DB:KnownByPlayer(itemID)
     knownCache[itemID] = known
     return known
 end
-local function clearKnown() wipe(knownCache) end
+-- the cached recipe status depends on what is known
+local function clearKnown() wipe(knownCache) if RM.Rules then RM.Rules:Invalidate() end end
 DB.ClearKnown = clearKnown
 RM:On("NEW_RECIPE_LEARNED", clearKnown)
 RM:On("LEARNED_SPELL_IN_TAB", clearKnown)
 RM:On("SKILL_LINES_CHANGED", clearKnown) -- Forever has no NEW_RECIPE_LEARNED; a learned recipe changes the skill lines
 RM:On("MERCHANT_SHOW", clearKnown)      -- always fresh for what is bought at a vendor
 RM:On("TRADE_SKILL_LIST_UPDATE", clearKnown)
-RM:On("SKILL_LINES_CHANGED", clearKnown)
 
 -- Recipe name without the "Pattern: " prefix, used to match learned recipe names of alts
 function DB:BareName(itemID)

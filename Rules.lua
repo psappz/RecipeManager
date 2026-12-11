@@ -33,7 +33,33 @@ local function skillNumber(sk)
 end
 
 -- Returns a status table for a recipe item, optionally at a given vendor.
+-- Status is asked for the same recipes again and again (tables, tooltips, proximity checks every
+-- 5 s). Results are kept until something they depend on changes (messages below, settings, the
+-- known-recipe cache) and at most STATUS_TTL seconds (seasons, holidays). Incomplete recipe data
+-- (no skill line read from the tooltip yet) is never kept.
+local statusCache, STATUS_TTL = {}, 60
+R.gen = 0     -- bumped on every invalidation; caches built on status compare it
+function R:Invalidate() wipe(statusCache) R.gen = R.gen + 1 end
+for _, msg in ipairs({ "KNOWN_CHANGED", "PROFESSIONS_CHANGED", "PRICES_CHANGED", "OBSERVATIONS_CHANGED",
+    "DATA_READY", "FOCUS_CHANGED", "SETTINGS_CHANGED" }) do
+    RM:Listen(msg, function() R:Invalidate() end)
+end
+
+local compute
 function R:Status(itemID, npc)
+    local byNpc = statusCache[npc or 0]
+    local e = byNpc and byNpc[itemID]
+    local now = GetTime()
+    if e and now - e[2] < STATUS_TTL then return e[1] end
+    local s = compute(self, itemID, npc)
+    if s and s.req then
+        if not byNpc then byNpc = {} statusCache[npc or 0] = byNpc end
+        byNpc[itemID] = { s, now }
+    end
+    return s
+end
+
+compute = function(self, itemID, npc)
     local rec = RM.Data.recipes[itemID]
     if not rec then return nil end
     local info = RM.Data:RecipeInfo(itemID) or {}
@@ -41,7 +67,7 @@ function R:Status(itemID, npc)
         id = itemID,
         skillLine = rec.skillLine,
         req = info.skill,
-        bind = info.bind or "BoE",
+        bind = info.bind,            -- nil while the item is not loaded: neither BoE nor BoP is assumed
         limited = RM.Data:IsLimited(itemID, npc),
         mySkill = RM.Prof:Skill(rec.skillLine),
         inScope = self:InScope(rec.skillLine),
@@ -90,7 +116,8 @@ function R:ShouldWarn(s)
     if s.offSeason then return false end
     if set.warnLearnableOnly and not self:LearnableSoon(s) then return false end
     -- a BoE recipe that one of my characters already has in bags, bank or mail is not worth a warning
-    if set.skipOwned and s.bind == "BoE" and not s.known and RM.Int and RM.Int:Owned(s.id) then return false end
+    -- already owned (Syndicator): no warning, unless it is worth a lot (hot or very lucrative)
+    if set.skipOwned and s.bind == "BoE" and not s.known and not (s.hot or s.lux) and RM.Int and RM.Int:Owned(s.id) then return false end
     if s.limited then
         if s.bind == "BoE" then return true end
         -- BoP: only if the character could learn it (also when only the skill is missing)

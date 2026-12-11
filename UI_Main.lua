@@ -29,7 +29,8 @@ local function retryMissing()
         UI:RefreshSoon()
     end)
 end
-RM:On("GET_ITEM_INFO_RECEIVED", function() retries = 0 end)
+-- names this window is waiting for; other items arriving (bags, quests, other addons) change nothing here
+local waiting = {}
 
 local function questieName(id)
     if type(Q.Item) ~= "table" or type(Q.Item.name) ~= "function" then return nil end
@@ -37,16 +38,23 @@ local function questieName(id)
     if ok and type(n) == "string" and n ~= "" then return n end
 end
 
+-- loaded item names and colours do not change during a session: keep them
+local nameCache = {}
 local function itemName(id)
+    local c = nameCache[id]
+    if c then return c[1], c[2] end
     local name = C_Item.GetItemNameByID(id)
     if not name then
         C_Item.RequestLoadItemDataByID(id)
+        waiting[id] = true
         retryMissing()
         return questieName(id) or ("item " .. id), "|cffffffff"
     end
     local q = C_Item.GetItemQualityByID(id)
-    local c = q and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[q]
-    return name, (c and c.hex) or "|cffffffff"
+    local qc = q and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[q]
+    local color = (qc and qc.hex) or "|cffffffff"
+    if q then nameCache[id] = { name, color } end
+    return name, color
 end
 UI.ItemName = itemName
 
@@ -65,9 +73,17 @@ end
 UI.Age = age
 
 -- Nearest usable vendor of a recipe: npc, point, distance (yards or nil)
+-- the player position is the same for every row of one refresh: ask the map API once per frame
+local posTime, posC, posX, posY
+local function playerPos()
+    local t = GetTime()
+    if t ~= posTime then posTime, posC, posX, posY = t, RM:PlayerWorldPos() end
+    return posC, posX, posY
+end
+
 local function bestVendor(rec)
     if not rec.vendors then return nil end
-    local cont, px, py = RM:PlayerWorldPos()
+    local cont, px, py = playerPos()
     local best, bestP, bestD
     for _, npc in ipairs(rec.vendors) do
         local v = RM.Data.vendors[npc]
@@ -95,9 +111,14 @@ local function lastScan(id)
     return h and h[#h] and h[#h][1]
 end
 
+local profNames = {}   -- a handful of professions; the client name does not change during a session
 local function profName(skill)
+    local n = profNames[skill]
+    if n then return n end
     local name = RM.Data and RM.Data.ProfessionName and RM.Data:ProfessionName(skill)
-    return name or L["PROF_" .. skill] or tostring(skill)
+    n = name or L["PROF_" .. skill] or tostring(skill)
+    if name then profNames[skill] = n end
+    return n
 end
 
 ---------------------------------------------------------------------------
@@ -259,6 +280,8 @@ function UI:Toggle(tab)
 end
 
 local pending
+function UI:IsOpen() return frame ~= nil and frame:IsShown() end
+
 function UI:Refresh()
     if not frame or not frame:IsShown() then return end
     if not frame.footer then return end
@@ -297,7 +320,12 @@ function UI:SelectRecipe(itemID, npc, point)
     if not frame or not frame:IsShown() then self:Toggle("recipes") else self:ShowTab("recipes") end
 end
 
-RM:On("GET_ITEM_INFO_RECEIVED", function() UI:RefreshSoon() end)
+RM:On("GET_ITEM_INFO_RECEIVED", function(_, id)
+    if not (id and waiting[id]) then return end
+    waiting[id] = nil
+    retries = 0
+    UI:RefreshSoon()
+end)
 RM:Listen("PRICES_CHANGED", function() UI:RefreshSoon() end)
 RM:Listen("DATA_READY", function() UI:RefreshSoon() end)
 RM:Listen("OBSERVATIONS_CHANGED", function() UI:RefreshSoon() end)

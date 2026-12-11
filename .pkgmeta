@@ -12,3 +12,4 @@ ignore:
   - .github
   - docs
   - tools
+  - Perf.lua

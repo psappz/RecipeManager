@@ -111,16 +111,19 @@ function M:Scan()
     end
     -- WoW Forever leaves a sold-out Limited Supply item out of the merchant list entirely (Classic shows
     -- it with 0). A Limited Supply recipe of this vendor that is missing from the list is sold out.
-    local seen = {}
+    -- A link the client has not loaded yet is nil: then the list is incomplete and a missing recipe
+    -- may just be that slot. Nothing is marked sold out until a later scan sees every slot.
+    local seen, incomplete = {}, false
     for i = 1, GetMerchantNumItems() do
         local id = C_Item.GetItemInfoInstant(GetMerchantItemLink(i) or "")
-        if id then seen[id] = true end
+        if id then seen[id] = true else incomplete = true end
     end
+    if incomplete then M:RescanSoon() end
     local missing = {}
     for _, id in ipairs(knownLimited(npc) or {}) do missing[id] = true end
     for id, o in pairs(obs) do if o.limited then missing[id] = true end end
     for id in pairs(missing) do
-        if not seen[id] and GetMerchantNumItems() > 0 then
+        if not incomplete and not seen[id] and GetMerchantNumItems() > 0 then
             local o = obs[id] or {}
             local prevAvail, prevLast = o.avail, o.last
             local rec = RM.Data.recipes and RM.Data.recipes[id]
@@ -148,6 +151,7 @@ function M:Scan()
         if RM.Data.vendors[npc] then RM.Data.vendors[npc].favor = true end
     end
     if RM.Data.ready then RM.Data:MergeLearned() end
+    RM.Rules:Invalidate()   -- stock and prices just changed: alarm and panel must not use older status
     self:Alarm(npc, alarms)
     self:AutoBuy()
     self:UpdateHighlight()
@@ -247,6 +251,10 @@ function M:BuyPlan(id, price, slot)
     end
     -- a bind-on-pickup recipe is learned once: at most one, and none if already known or in the bags
     local info = RM.Data:RecipeInfo(id)
+    if not (info and info.bind) then          -- binding not known yet: buy nothing, scan again shortly
+        M:RescanSoon()
+        return 0, L["item data not loaded yet"]
+    end
     if info and info.bind == "BoP" then
         local rec = RM.Data.recipes[id]
         if (slot and self.bop[slot]) or (rec and not RM.Prof:Skill(rec.skillLine)) then
@@ -381,7 +389,18 @@ local function safeScan()
         RM:Print("|cffff6060" .. "merchant scan: " .. tostring(err) .. "|r")
     end
 end
+-- one more scan shortly after, while item links are still loading (at most 5 per visit)
+local rescans, rescanPending = 0, false
+function M:RescanSoon()
+    if rescanPending or rescans >= 5 then return end
+    rescanPending, rescans = true, rescans + 1
+    C_Timer.After(0.5, function()
+        rescanPending = false
+        if MerchantFrame and MerchantFrame:IsShown() then safeScan() end
+    end)
+end
 function M.ResetVisit()
+    rescans = 0
     wipe(alarmed)
     wipe(autoBought)
     wipe(ownedAtVisit)
@@ -416,6 +435,12 @@ local function noteBuy(index, quantity)
 end
 M.NoteBuy = noteBuy
 
+function M.StillSameItem(npc, index, id)
+    if not (MerchantFrame and MerchantFrame:IsShown()) then return false end
+    if npc and npcIdFromGuid(UnitGUID("npc")) ~= npc then return false end
+    return C_Item.GetItemInfoInstant(GetMerchantItemLink(index) or "") == id
+end
+
 local function guard(original)
     return function(index, quantity, ...)
         local b = M.bop[index]
@@ -424,7 +449,16 @@ local function guard(original)
             local prof = (RM.UI.ProfName and RM.UI.ProfName(b.skill)) or "?"
             local text = string.format(L["CONFIRM_BOP"], name, RM.playerName or "?", prof)
             local args = { ... }
-            StaticPopup_Show("RECIPEMANAGER_BUY_BOP", text, nil, { buy = function() noteBuy(index, quantity) original(index, quantity, unpack(args)) end })
+            local npc = M.lastNpc
+            StaticPopup_Show("RECIPEMANAGER_BUY_BOP", text, nil, { buy = function()
+                -- the window may have closed or shown another vendor in the meantime: buy only the same
+                -- recipe at the same vendor, never whatever now sits in that slot
+                if M.StillSameItem(npc, index, b.id) then
+                    noteBuy(index, quantity) original(index, quantity, unpack(args))
+                else
+                    RM:Print(L["BOP_CANCELLED"])
+                end
+            end })
             return
         end
         noteBuy(index, quantity)
@@ -489,7 +523,10 @@ local function campTick()
 end
 
 RM:On("MERCHANT_SHOW", function() stopCamp() end)
-RM:On("MERCHANT_CLOSED", function() if M.ShowInfo then M.ShowInfo() end end)
+RM:On("MERCHANT_CLOSED", function()
+    if StaticPopup_Hide then StaticPopup_Hide("RECIPEMANAGER_BUY_BOP") end
+    if M.ShowInfo then M.ShowInfo() end
+end)
 RM:On("MERCHANT_CLOSED", function()
     stopCamp()
     local npc = M.lastNpc

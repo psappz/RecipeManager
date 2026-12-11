@@ -300,11 +300,22 @@ local function readInvoices()
     local s = store()
     local n = GetInboxNumItems and GetInboxNumItems() or 0
     local now = time()
+    local inScan = {}
     for i = 1, n do
         local kind, name, buyer, bid, _, _, consignment = GetInboxInvoiceInfo(i)
         if kind == "seller" and name and bid then
-            local sig = name .. ":" .. bid .. ":" .. tostring(buyer) .. ":" .. tostring(consignment)
-            if not s.seen[sig] then
+            -- One key per mail, not per content: two equal sales (same recipe, price, buyer) are two
+            -- mails. A mail is told apart by when it expires (arrival + 30 days, in minutes; one
+            -- minute either way counts as the same mail) and, within one minute, by its order.
+            local daysLeft = select(7, GetInboxHeaderInfo(i))
+            local exp = math.floor((now + (daysLeft or 0) * 86400) / 60)
+            local base = name .. ":" .. bid .. ":" .. tostring(buyer) .. ":" .. tostring(consignment)
+            inScan[base .. exp] = (inScan[base .. exp] or 0) + 1
+            local nth = inScan[base .. exp]
+            local sig = base .. ":" .. exp .. ":" .. nth
+            local known = s.seen[base] -- key of 1.5.5 (content only), kept until it expires
+                or s.seen[sig] or s.seen[base .. ":" .. (exp - 1) .. ":" .. nth] or s.seen[base .. ":" .. (exp + 1) .. ":" .. nth]
+            if not known then
                 local net = bid - (consignment or 0)
                 local tx
                 for _, t in ipairs(s.list) do

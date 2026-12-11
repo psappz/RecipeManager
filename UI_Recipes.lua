@@ -40,13 +40,15 @@ local function zoneName(map) return UI.ZoneName(map) end
 ---------------------------------------------------------------------------
 -- Helpers: reagents, prices, alerts
 ---------------------------------------------------------------------------
-local craftIndex, craftIndexSize
+-- product -> collected craft; rebuilt when the collector reports changes (it was counted on every
+-- lookup before, which made a search over all recipes quadratic)
+local craftIndex, craftIndexOf
+RM:Listen("COLLECT_CHANGED", function() craftIndex = nil end)
 local function collectedCraft(product)
     local c = RM.db.collect and RM.db.collect.crafts
     if not c then return nil end
-    local n = count(c)
-    if not craftIndex or craftIndexSize ~= n then
-        craftIndex, craftIndexSize = {}, n
+    if not craftIndex or craftIndexOf ~= c then
+        craftIndex, craftIndexOf = {}, c
         for _, e in pairs(c) do if e.out then craftIndex[e.out] = e end end
     end
     return craftIndex[product]
@@ -202,8 +204,11 @@ local function rows()
                 if s and F.flags.notLearned and s.known then s = nil end
                 if s and F.flags.limited and not s.limited then s = nil end
                 if s and F.flags.hot and not s.hot then s = nil end
-                local name, color = itemName(id)
-                local shown, hit = name, nil
+                local name, color, shown, hit
+                if s then
+                    name, color = itemName(id)
+                    shown = name
+                end
                 if s and q ~= "" then
                     local h, inName = highlight(name, q)
                     if inName then shown = h else

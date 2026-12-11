@@ -257,7 +257,7 @@ function S:RefreshTwinks(page)
             row.who, row.list = shown, (#parts > 0) and parts or nil
             row.seen:SetText(RM.UI.Age(c.seen))
             row.check:SetChecked(c.twink ~= false)
-            row.check:SetScript("OnClick", function(self) c.twink = self:GetChecked() and true or false end)
+            row.check:SetScript("OnClick", function(self) c.twink = self:GetChecked() and true or false RM:Fire("SETTINGS_CHANGED") end)
             row.check:SetShown(name ~= RM.playerName)
         else
             row:Hide()

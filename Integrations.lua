@@ -132,7 +132,8 @@ local function addTooltip(tooltip, itemID)
     if not (RM.settings and RM.settings.tooltip and RM.Data and RM.Data.recipes) then return end
     local rec = RM.Data.recipes[itemID]
     if not rec then return end
-    local npc, point = RM.UI.BestVendor and RM.UI.BestVendor(rec)
+    local npc, point -- ("a and f()" keeps only the first result: the zone was never shown)
+    if RM.UI.BestVendor then npc, point = RM.UI.BestVendor(rec) end
     local s = RM.Rules:Status(itemID, npc)
     if not s then return end
     tooltip:AddLine(" ")
@@ -156,19 +157,22 @@ local function addTooltip(tooltip, itemID)
 end
 
 local hooked = false
+-- through the table, so the developer profiler can measure it
+I.AddTooltip = addTooltip
+
 function I:HookTooltip()
     if hooked then return end
     hooked = true
     if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
         TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
             if tooltip ~= GameTooltip and tooltip ~= ItemRefTooltip then return end
-            if data and data.id then pcall(addTooltip, tooltip, data.id) end
+            if data and data.id then pcall(I.AddTooltip, tooltip, data.id) end
         end)
     elseif GameTooltip.HookScript then
         GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
             local _, link = tooltip:GetItem()
             local id = link and tonumber(link:match("item:(%d+)"))
-            if id then pcall(addTooltip, tooltip, id) end
+            if id then pcall(I.AddTooltip, tooltip, id) end
         end)
     end
 end

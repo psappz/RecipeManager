@@ -30,10 +30,13 @@ end
 frame:SetScript("OnEvent", function(_, event, ...)
     local list = handlers[event]
     if not list then return end
+    local perf = RM.perfEvent          -- set only by the developer profiler (Perf.lua)
+    local t0 = perf and debugprofilestop()
     for i = 1, #list do
         local ok, err = pcall(list[i], event, ...)
         if not ok then geterrorhandler()(err) end
     end
+    if perf then perf(event, debugprofilestop() - t0) end
 end)
 
 -- Simple internal message bus (UI refresh etc.)
@@ -45,7 +48,10 @@ end
 function RM:Fire(msg, ...)
     local list = listeners[msg]
     if not list then return end
+    local perf = RM.perfFire           -- set only by the developer profiler (Perf.lua)
+    local t0 = perf and debugprofilestop()
     for i = 1, #list do list[i](...) end
+    if perf then perf(msg, debugprofilestop() - t0) end
 end
 
 ---------------------------------------------------------------------------
