@@ -59,28 +59,33 @@ function P:Skill(skillLine, charName)
 end
 
 -- Learned recipe names from the open profession window
+local stored = {}        -- recipes whose reagents were stored this session (the schematic is asked once)
+local announced = false  -- first scan of the session always announces
 function P:ScanTradeSkill()
     if not RM.realm then return end
     local me = charRecord()
     me.known = me.known or {}
+    local added = false
     if C_TradeSkillUI and C_TradeSkillUI.GetAllRecipeIDs then
         local ok, ids = pcall(C_TradeSkillUI.GetAllRecipeIDs)
         if not ok or not ids then return end
         for _, recipeID in ipairs(ids) do
             local info = C_TradeSkillUI.GetRecipeInfo(recipeID)
             if info and info.learned and info.name then
-                me.known[info.name:lower()] = true
-                self:StoreReagents(recipeID)
+                local key = info.name:lower()
+                if not me.known[key] then me.known[key] = true added = true end
+                if not stored[recipeID] then stored[recipeID] = true self:StoreReagents(recipeID) end
             end
         end
     elseif GetNumTradeSkills then
         for i = 1, GetNumTradeSkills() do
             local name, kind = GetTradeSkillInfo(i)
-            if name and kind ~= "header" then me.known[name:lower()] = true end
+            if name and kind ~= "header" and not me.known[name:lower()] then me.known[name:lower()] = true added = true end
         end
     end
     me.seen = time()
-    RM:Fire("KNOWN_CHANGED")
+    -- the list update fires on every craft and filter change: only a newly learned recipe is news
+    if added or not announced then announced = true RM:Fire("KNOWN_CHANGED") end
 end
 
 function P:StoreReagents(recipeID)
@@ -120,7 +125,15 @@ function P:Twinks()
 end
 
 RM:On("SKILL_LINES_CHANGED", function() P:ScanSkills() end)
-RM:On("TRADE_SKILL_LIST_UPDATE", function() P:ScanTradeSkill() end)
-RM:On("TRADE_SKILL_SHOW", function() C_Timer.After(0.5, function() P:ScanTradeSkill() end) end)
-RM:On("CRAFT_UPDATE", function() P:ScanTradeSkill() end)
+-- bundled: the window sends many list updates in a row (opening, filters, every craft)
+local scanPending = false
+local function scanSoon(delay)
+    if scanPending then return end
+    scanPending = true
+    C_Timer.After(delay or 0.3, function() scanPending = false P:ScanTradeSkill() end)
+end
+P.ScanSoon = scanSoon
+RM:On("TRADE_SKILL_LIST_UPDATE", function() scanSoon() end)
+RM:On("TRADE_SKILL_SHOW", function() scanSoon(0.5) end)
+RM:On("CRAFT_UPDATE", function() scanSoon() end)
 RM:On("PLAYER_LEVEL_UP", function() charRecord() end)

@@ -283,7 +283,7 @@ local function soldNow(tx, amount, estimate)
     finish(tx, "sold", amount)
 end
 
-local checkLearned
+local checkLearned, checkLearnedSoon
 RM:On("CHAT_MSG_SYSTEM", function(_, msg)
     if not msg then return end
     local name = SOLD_PATTERN and msg:match(SOLD_PATTERN)
@@ -292,7 +292,7 @@ RM:On("CHAT_MSG_SYSTEM", function(_, msg)
         if tx then soldNow(tx, tx.listPrice and RM.Prices:Net(tx.listPrice) or nil, true) end
         return
     end
-    if LEARN_PATTERN and msg:match(LEARN_PATTERN) then C_Timer.After(1, checkLearned) end
+    if LEARN_PATTERN and msg:match(LEARN_PATTERN) then checkLearnedSoon(1) end
 end)
 
 -- The invoice in the mailbox has the real sale price and the AH cut.
@@ -363,8 +363,14 @@ checkLearned = function()
     end
     if changed then RM:Fire("TX_CHANGED") end
 end
-RM:On("SKILL_LINES_CHANGED", function() C_Timer.After(1, checkLearned) end)
-RM:On("PLAYER_ENTERING_WORLD", function() C_Timer.After(5, checkLearned) end)
+local learnPending = false
+checkLearnedSoon = function(delay)
+    if learnPending then return end
+    learnPending = true
+    C_Timer.After(delay, function() learnPending = false checkLearned() end)
+end
+RM:On("SKILL_LINES_CHANGED", function() checkLearnedSoon(1) end)
+RM:On("PLAYER_ENTERING_WORLD", function() checkLearnedSoon(5) end)
 
 ---------------------------------------------------------------------------
 -- For the tab

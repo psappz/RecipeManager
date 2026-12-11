@@ -153,16 +153,23 @@ function P:Product(id)
     return out
 end
 
+-- One snapshot for a burst of requests: during a scan Auctionator reports every processed page
+local snapPending = false
+local function snapshotSoon(delay)
+    if snapPending then return end
+    snapPending = true
+    C_Timer.After(delay, function() snapPending = false P:SnapshotAll() end)
+end
+P.SnapshotSoon = snapshotSoon
+
 -- Auctionator tells us when its database changed
 local function hookAuctionator()
     if Auctionator and Auctionator.API and Auctionator.API.v1 and Auctionator.API.v1.RegisterForDBUpdate then
-        pcall(Auctionator.API.v1.RegisterForDBUpdate, "RecipeManager", function()
-            C_Timer.After(1, function() P:SnapshotAll() end)
-        end)
+        pcall(Auctionator.API.v1.RegisterForDBUpdate, "RecipeManager", function() snapshotSoon(3) end)
     end
 end
 RM:Listen("DATA_READY", function()
     hookAuctionator()
-    C_Timer.After(5, function() P:SnapshotAll() end)
+    snapshotSoon(5)
 end)
-RM:On("AUCTION_HOUSE_CLOSED", function() C_Timer.After(2, function() P:SnapshotAll() end) end)
+RM:On("AUCTION_HOUSE_CLOSED", function() snapshotSoon(2) end)

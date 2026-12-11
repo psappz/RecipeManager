@@ -160,19 +160,31 @@ local hooked = false
 -- through the table, so the developer profiler can measure it
 I.AddTooltip = addTooltip
 
+-- A failing tooltip line must never break the tooltip, but must not go unnoticed either:
+-- the first error of a session is printed once (with the item), later ones are counted.
+I.tooltipErrors = 0
+local function safeTooltip(tooltip, id)
+    local ok, err = pcall(I.AddTooltip, tooltip, id)
+    if ok then return end
+    I.tooltipErrors = I.tooltipErrors + 1
+    if I.tooltipErrors == 1 then
+        RM:Print(string.format(L["Tooltip error (item %s), please report it: %s"], tostring(id), tostring(err)))
+    end
+end
+
 function I:HookTooltip()
     if hooked then return end
     hooked = true
     if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
         TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
             if tooltip ~= GameTooltip and tooltip ~= ItemRefTooltip then return end
-            if data and data.id then pcall(I.AddTooltip, tooltip, data.id) end
+            if data and data.id then safeTooltip(tooltip, data.id) end
         end)
     elseif GameTooltip.HookScript then
         GameTooltip:HookScript("OnTooltipSetItem", function(tooltip)
             local _, link = tooltip:GetItem()
             local id = link and tonumber(link:match("item:(%d+)"))
-            if id then pcall(I.AddTooltip, tooltip, id) end
+            if id then safeTooltip(tooltip, id) end
         end)
     end
 end

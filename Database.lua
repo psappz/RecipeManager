@@ -437,7 +437,8 @@ RM:On("NEW_RECIPE_LEARNED", clearKnown)
 RM:On("LEARNED_SPELL_IN_TAB", clearKnown)
 RM:On("SKILL_LINES_CHANGED", clearKnown) -- Forever has no NEW_RECIPE_LEARNED; a learned recipe changes the skill lines
 RM:On("MERCHANT_SHOW", clearKnown)      -- always fresh for what is bought at a vendor
-RM:On("TRADE_SKILL_LIST_UPDATE", clearKnown)
+-- a list update only means "something in the window changed": Professions announces real changes
+RM:Listen("KNOWN_CHANGED", function() wipe(knownCache) end)
 
 -- Recipe name without the "Pattern: " prefix, used to match learned recipe names of alts
 function DB:BareName(itemID)

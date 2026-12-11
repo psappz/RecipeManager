@@ -157,19 +157,21 @@ local function windowRecipes()
             if info and info.name then
                 local craft = RM.db.collect and RM.db.collect.crafts and RM.db.collect.crafts["r" .. rid]
                 local out = craft and craft.out
-                if not out and C_TradeSkillUI.GetRecipeSchematic then
-                    local s = call(C_TradeSkillUI.GetRecipeSchematic, rid, false)
-                    out = type(s) == "table" and s.outputItemID or nil
+                local rea, qty = craft and craft.rea, craft and craft.qty
+                -- the schematic is asked at most once per recipe and refresh
+                local sc
+                if (not out or not rea) and C_TradeSkillUI.GetRecipeSchematic then
+                    sc = call(C_TradeSkillUI.GetRecipeSchematic, rid, false)
+                    if type(sc) ~= "table" then sc = nil end
                 end
+                if not out and sc then out = sc.outputItemID end
                 local d = info.relativeDifficulty
                 if type(d) == "number" then d = ({ [0] = "optimal", [1] = "medium", [2] = "easy", [3] = "trivial" })[d] end
                 local src = craft and craft.src
                 if not src and not info.learned and C_TradeSkillUI.GetRecipeSourceText then src = call(C_TradeSkillUI.GetRecipeSourceText, rid) end
-                local rea, qty = craft and craft.rea, craft and craft.qty
-                if not rea and C_TradeSkillUI.GetRecipeSchematic then
-                    local sc = call(C_TradeSkillUI.GetRecipeSchematic, rid, false)
-                    if type(sc) == "table" then qty = qty or sc.quantityMin end
-                    if type(sc) == "table" and sc.reagentSlotSchematics then
+                if not rea and sc then
+                    qty = qty or sc.quantityMin
+                    if sc.reagentSlotSchematics then
                         rea = {}
                         for _, slot in ipairs(sc.reagentSlotSchematics) do
                             local rg = slot.reagents and slot.reagents[1]
