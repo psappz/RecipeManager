@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.5.6
+
+### Faster
+- Recipe tab: about four times faster per refresh while you search or items load (recipe status and loaded item names are kept until something changes, the player position is read once per refresh, the search no longer gets slower with every collected recipe).
+- Vendor check every 5 seconds: what is worth a warning at each vendor is kept until recipes, professions, prices, settings or your bags change; no work at all in combat, on a flight path or in an instance; the vendor positions are only rebuilt when a new vendor is found (before: after every vendor visit).
+- Profession window: the many list updates while it is open (filters, every craft) are bundled into one scan; recipes and reagents are read once.
+- Auctionator scans: one price update per burst instead of one per processed page.
+
+### Fixed
+- Bind-on-pickup confirmation: the question now closes with the vendor window, and "Yes" only buys the same recipe at the same vendor. Before, after changing vendors it could buy whatever was then in that slot.
+- A recipe whose item data the game had not loaded yet was taken as sold out. Now RecipeManager reads the vendor again a moment later.
+- Two equal sales in the AH (same recipe, price and buyer) are both recorded in the Transactions tab; before, the second was ignored for 35 days.
+- Recipe data: nothing is assumed any more while the game has not loaded an item (before, such a recipe could count as bind on equip). The automatic purchase buys nothing while the binding is unknown. Recipes without a skill line in the tooltip are read once per session instead of on every call.
+- The item tooltip shows the vendor's zone again.
+- If the RecipeManager part of an item tooltip fails, the first error of a session is printed once (please report it) instead of failing silently.
+
+### New
+- Restock reminder: a few minutes before a watched Limited Supply recipe that you saw sold out is expected back, a warning shows the vendor, zone and time, and the arrow points there. Once per restock, on by default (settings: "Restock reminder"). You go there and open the vendor yourself.
+- Data sent by players from their WoW Forever clients is now part of RecipeManager: Forever recipes such as the healing potions of First Aid with their real reagents, and trainer recipes of trainers you have not visited yet (e.g. Reagent Bot at the engineering trainer in the Barrens). Thanks to khelbenlaforge and eniac1986! You can send yours too: settings, "Share data".
+
 ## 1.5.5
 
 ### Fixed

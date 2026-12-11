@@ -42,6 +42,7 @@ Many classic vendor recipes are sold in **limited supply**: one copy for the who
 - **Vendor window open and the recipe in stock:** **"BUY NOW – Limited Supply"** as a raid warning, with a sound, and the item is highlighted in the merchant window.
 - The alarm fires for every **BoE** recipe and for **BoP** recipes your character can learn – also when only the skill is still missing, so you can buy it ahead.
 - Approximate restock times are included, and every visit is remembered.
+- **Restock reminder:** for a watched recipe you saw sold out, RecipeManager tells you a few minutes before it is expected back – vendor, zone and time – and points the arrow there. No need to camp at the vendor.
 
 ---
 
