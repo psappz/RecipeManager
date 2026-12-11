@@ -353,6 +353,30 @@ function DB:VendorAllowed(v)
     return true
 end
 
+-- Community data (Data/CommunityData.lua): what players' Forever clients showed.
+-- Crafts by recipe spell; by product and skill line (a product can have recipes in two professions,
+-- e.g. healing potions in Alchemy and in Forever's First Aid).
+local communityByProduct
+local function communityEntry(spell, e)
+    local rea = {}
+    for i = 1, #e[4], 2 do rea[e[4][i]] = e[4][i + 1] end
+    return { spell = spell, out = e[1], line = e[2], qty = e[3], rea = rea }
+end
+function DB:CommunityCraft(product, skillLine)
+    local C = ns.Community
+    if not (C and C.crafts) then return nil end
+    if not communityByProduct then
+        communityByProduct = {}
+        for spell, e in pairs(C.crafts) do communityByProduct[e[1] .. ":" .. e[2]] = spell end
+    end
+    local spell = communityByProduct[product .. ":" .. tostring(skillLine)]
+    return spell and communityEntry(spell, C.crafts[spell]) or nil
+end
+function DB:CommunityCraftBySpell(spell)
+    local e = ns.Community and ns.Community.crafts and ns.Community.crafts[spell]
+    return e and communityEntry(spell, e) or nil
+end
+
 -- Reagents of a recipe item: { [reagentItemID] = count }, qty. What the profession window showed
 -- on one of your characters wins; otherwise the bundled data (LibCrafts, Classic values), so the
 -- reagents are known even when none of your characters has the profession.
@@ -362,6 +386,9 @@ function DB:Reagents(recipeItemID)
     local product = rec and rec.product
     local r = product and RM.db.reagents[product]
     if r and r.reagents and next(r.reagents) then return r.reagents, r.qty or 1 end
+    -- seen in the Forever client by players (community data) before the Classic values
+    local c = product and self:CommunityCraft(product, rec.skillLine)
+    if c then return c.rea, c.qty, true end
     if bundled[recipeItemID] == nil then
         local flat = ns.RecipeReagents and ns.RecipeReagents[recipeItemID]
         local t = false

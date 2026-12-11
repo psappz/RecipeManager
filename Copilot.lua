@@ -102,7 +102,7 @@ local function colorAt(lv, skill)
 end
 
 -- trainers recorded by the collector: crafted item / name -> { cost, skillLevel, trainer }
-local function trainerIndex(lineName)
+local function trainerIndex(lineName, lineID)
     local byItem, byName = {}, {}
     local c = RM.db.collect
     for npc, t in pairs(c and c.trainers or {}) do
@@ -111,6 +111,17 @@ local function trainerIndex(lineName)
                 local e = { cost = s.cost, level = s.skillLevel, trainer = t.name, zone = t.zone, npc = npc }
                 if s.item then byItem[s.item] = byItem[s.item] or e end
                 if s.name then byName[s.name] = byName[s.name] or e end
+            end
+        end
+    end
+    -- trainers other players visited (community data), for what no own visit covers
+    local C = ns.Community
+    if lineID and C and C.trainerItems then
+        for item, e in pairs(C.trainerItems) do
+            local t = C.trainers[e[1]]
+            if t and t[5] == lineID and not byItem[item] then
+                local map = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(t[1])
+                byItem[item] = { cost = e[3], level = e[2], trainer = t[6], zone = map and map.name, npc = e[1], community = true }
             end
         end
     end
@@ -155,7 +166,9 @@ local function windowRecipes()
             -- Season of Discovery recipes are not part of Forever
             if info and not info.learned and RM.Data:IsSoDSpell(rid) then info = nil end
             if info and info.name then
-                local craft = RM.db.collect and RM.db.collect.crafts and RM.db.collect.crafts["r" .. rid]
+                -- own collected data first, then what other players' Forever clients showed
+                local craft = (RM.db.collect and RM.db.collect.crafts and RM.db.collect.crafts["r" .. rid])
+                    or RM.Data:CommunityCraftBySpell(rid)
                 local out = craft and craft.out
                 local rea, qty = craft and craft.rea, craft and craft.qty
                 -- the schematic is asked at most once per recipe and refresh
@@ -202,7 +215,7 @@ end
 function CP:Rows()
     local lineID, lineName, rank = lineInfo()
     rank = rank or 0
-    local tByItem, tByName = trainerIndex(lineName)
+    local tByItem, tByName = trainerIndex(lineName, lineID)
     local rows = {}
     for _, r in ipairs(windowRecipes()) do
         local lv = self:Levels(r.id, r.out)

@@ -1,0 +1,56 @@
+### Data / Daten
+
+```text
+RMPART;2/2
+RMDATA;1;enUS;1.60.1.71139;1.5.5
+C;r7766;Enchant Bracer - Minor Spirit;333;Enchanting;;1;10938:1;;0
+C;r7771;Enchant Cloak - Minor Protection;333;Enchanting;;1;10940:2;73:optimal;1
+C;r7776;Enchant Chest - Lesser Intellect;333;Enchanting;;1;10938:2;;0
+C;r7779;Enchant Bracer - Minor Agility;333;Enchanting;;1;10938:2,10940:1;;0
+C;r7782;Enchant Bracer - Minor Strength;333;Enchanting;;1;10940:3;;0
+C;r7786;Enchant Weapon - Minor Beastslayer;333;Enchanting;;1;10939:1,10940:2;;0
+C;r7788;Enchant Weapon - Minor Striking;333;Enchanting;;1;10938:1,10940:1,10978:1;;0
+C;r7793;Enchant 2H Weapon - Lesser Intellect;333;Enchanting;;1;10938:4;;0
+C;r7795;Runed Silver Rod;333;Enchanting;6339;1;10938:4,10940:3,1210:1,6338:1;;0
+C;r7857;Enchant Chest - Stamina;333;Enchanting;;1;10940:2,10998:1;;0
+C;r7859;Enchant Bracer - Lesser Spirit;333;Enchanting;;1;10998:1;;0
+C;r7861;Enchant Cloak - Lesser Fire Resistance;333;Enchanting;;1;10998:1,6371:1;;0
+C;r7863;Enchant Boots - Minor Stamina;333;Enchanting;;1;10940:4;;0
+C;r7867;Enchant Boots - Minor Agility;333;Enchanting;;1;10940:3,10998:1;;0
+C;r7892;Stylish Blue Shirt;197;Tailoring;6384;1;2321:1,2997:4,4340:1,6260:2;;0
+C;r7893;Stylish Green Shirt;197;Tailoring;6385;1;2321:1,2605:2,2997:4,4340:1;;0
+C;r7928;Silk Bandage;129;First Aid;6450;1;4306:1;;0
+C;r7929;Heavy Silk Bandage;129;First Aid;6451;1;4306:2;;0
+C;r7934;Anti-Venom;129;First Aid;6452;3;1475:1;;0
+C;r7935;Strong Anti-Venom;129;First Aid;6453;3;1288:1;;0
+C;r8465;Simple Dress;197;Tailoring;6786;1;2320:1,2324:1,2996:2,6260:1;63:medium;1
+C;r8467;White Woolen Dress;197;Tailoring;6787;1;2321:1,2324:4,2997:3;;0
+C;r8483;White Swashbuckler's Shirt;197;Tailoring;6795;1;2324:2,4291:1,4305:3;;0
+C;r8489;Red Swashbuckler's Shirt;197;Tailoring;6796;1;2604:2,4291:1,4305:3;;0
+C;r8758;Azure Silk Pants;197;Tailoring;7046;1;2321:3,4305:4,6260:2;;0
+C;r8760;Azure Silk Hood;197;Tailoring;7048;1;2321:1,4305:2,6260:2;;0
+C;r8762;Silk Headband;197;Tailoring;7050;1;2321:2,4305:3;;0
+C;r8764;Earthen Vest;197;Tailoring;7051;1;2321:2,4305:3,7067:1;;0
+C;r8766;Azure Silk Belt;197;Tailoring;7052;1;2321:2,4305:4,6260:2,7070:1,7071:1;;0
+C;r8770;Robe of Power;197;Tailoring;7054;1;4291:2,4339:2,7067:2,7068:2,7069:2,7070:2;;0
+C;r8772;Crimson Silk Belt;197;Tailoring;7055;1;2604:2,4291:1,4305:4,7071:1;;0
+C;r8774;Green Silken Shoulders;197;Tailoring;7057;1;4291:2,4305:5;;0
+C;r8776;Linen Belt;197;Tailoring;7026;1;2320:1,2996:1;63:medium;1
+C;r8778;Boots of Darkness;197;Tailoring;7027;1;2319:2,2321:2,4305:3,6048:1;;0
+C;r8780;Hands of Darkness;197;Tailoring;7047;1;2321:2,4234:2,4305:3,6048:2;;0
+C;r8782;Truefaith Gloves;197;Tailoring;7049;1;2321:1,4234:2,4305:3,929:4;;0
+C;r8784;Green Silk Armor;197;Tailoring;7065;1;2605:2,4291:1,4305:5;;0
+C;r8786;Azure Silk Cloak;197;Tailoring;7053;1;2321:2,4305:3,6260:2;;0
+C;r8789;Crimson Silk Cloak;197;Tailoring;7056;1;2604:2,4291:1,4305:5,6371:2;;0
+C;r8791;Crimson Silk Vest;197;Tailoring;7058;1;2321:2,2604:2,4305:4;;0
+C;r8793;Crimson Silk Shoulders;197;Tailoring;7059;1;2604:2,4291:2,4305:5,6371:2;;0
+C;r8795;Azure Shoulders;197;Tailoring;7060;1;4291:2,4305:6,6260:2,7072:2;;0
+C;r8797;Earthen Silk Belt;197;Tailoring;7061;1;4234:4,4291:2,4305:5,7067:4,7071:1;;0
+C;r8799;Crimson Silk Pantaloons;197;Tailoring;7062;1;2604:2,4291:2,4305:4;;0
+C;r8802;Crimson Silk Robe;197;Tailoring;7063;1;2604:4,3827:2,4291:1,4305:8,7068:4;;0
+C;r8804;Crimson Silk Gloves;197;Tailoring;7064;1;2604:4,4291:2,4304:2,4305:6,6371:2,7068:2;;0
+```
+
+### Notes (optional) / Anmerkungen (optional)
+
+_No response_

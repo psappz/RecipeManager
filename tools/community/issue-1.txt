@@ -1,0 +1,729 @@
+### Data / Daten
+
+```text
+RMPART;1/2
+RMDATA;1;enUS;1.60.1.71139;1.5.5
+C;r10840;Mageweave Bandage;129;First Aid;8544;1;4338:1;;0
+C;r10841;Heavy Mageweave Bandage;129;First Aid;8545;1;4338:2;;0
+C;r12044;Simple Linen Pants;197;Tailoring;10045;1;2320:1,2996:1;63:trivial;1
+C;r12045;Simple Linen Boots;197;Tailoring;10046;1;2318:1,2320:1,2996:2;63:medium;1
+C;r12046;Simple Kilt;197;Tailoring;10047;1;2321:1,2996:4;63:optimal;1
+C;r12047;Colorful Kilt;197;Tailoring;10048;1;2321:1,2604:3,2997:5;;0
+C;r12048;Black Mageweave Vest;197;Tailoring;9998;1;4291:3,4339:2;;0
+C;r12049;Black Mageweave Leggings;197;Tailoring;9999;1;4291:3,4339:2;;0
+C;r12050;Black Mageweave Robe;197;Tailoring;10001;1;4339:3,8343:1;;0
+C;r12052;Shadoweave Pants;197;Tailoring;10002;1;10285:2,4339:3,8343:1;;0
+C;r12053;Black Mageweave Gloves;197;Tailoring;10003;1;4339:2,8343:2;;0
+C;r12055;Shadoweave Robe;197;Tailoring;10004;1;10285:2,4339:3,8343:1;;0
+C;r12056;Red Mageweave Vest;197;Tailoring;10007;1;2604:2,4339:3,8343:1;;0
+C;r12059;White Bandit Mask;197;Tailoring;10008;1;2324:1,4339:1,8343:1;;0
+C;r12060;Red Mageweave Pants;197;Tailoring;10009;1;2604:2,4339:3,8343:1;;0
+C;r12061;Orange Mageweave Shirt;197;Tailoring;10056;1;4339:1,6261:1,8343:1;;0
+C;r12062;Stormcloth Pants;197;Tailoring;10010;1;4339:4,7079:2,8343:2;;0
+C;r12063;Stormcloth Gloves;197;Tailoring;10011;1;4339:3,7079:2,8343:2;;0
+C;r12064;Orange Martial Shirt;197;Tailoring;10052;1;4339:2,6261:2,8343:1;;0
+C;r12065;Mageweave Bag;197;Tailoring;10050;1;4291:2,4339:4;;0
+C;r12066;Red Mageweave Gloves;197;Tailoring;10018;1;2604:2,4339:3,8343:2;;0
+C;r12067;Dreamweave Gloves;197;Tailoring;10019;1;10286:2,4339:4,8153:4,8343:2;;0
+C;r12068;Stormcloth Vest;197;Tailoring;10020;1;4339:5,7079:3,8343:2;;0
+C;r12069;Cindercloth Robe;197;Tailoring;10042;1;4339:5,7077:2,8343:2;;0
+C;r12070;Dreamweave Vest;197;Tailoring;10021;1;10286:2,4339:6,8153:6,8343:2;;0
+C;r12071;Shadoweave Gloves;197;Tailoring;10023;1;10285:5,4339:5,8343:2;;0
+C;r12072;Black Mageweave Headband;197;Tailoring;10024;1;4339:3,8343:2;;0
+C;r12073;Black Mageweave Boots;197;Tailoring;10026;1;4304:2,4339:3,8343:2;;0
+C;r12074;Black Mageweave Shoulders;197;Tailoring;10027;1;4339:3,8343:2;;0
+C;r12075;Lavender Mageweave Shirt;197;Tailoring;10054;1;4339:2,4342:2,8343:2;;0
+C;r12076;Shadoweave Shoulders;197;Tailoring;10028;1;10285:4,4339:5,8343:2;;0
+C;r12077;Simple Black Dress;197;Tailoring;10053;1;2324:1,2325:1,4339:3,8343:1;;0
+C;r12078;Red Mageweave Shoulders;197;Tailoring;10029;1;2604:2,4339:4,8343:3;;0
+C;r12079;Red Mageweave Bag;197;Tailoring;10051;1;2604:2,4339:5,8343:2;;0
+C;r12080;Pink Mageweave Shirt;197;Tailoring;10055;1;10290:1,4339:3,8343:1;;0
+C;r12081;Admiral's Hat;197;Tailoring;10030;1;4339:3,4589:6,8343:2;;0
+C;r12082;Shadoweave Boots;197;Tailoring;10031;1;10285:6,4304:2,4339:6,8343:3;;0
+C;r12083;Stormcloth Headband;197;Tailoring;10032;1;4339:4,7079:4,8343:2;;0
+C;r12084;Red Mageweave Headband;197;Tailoring;10033;1;2604:2,4339:4,8343:2;;0
+C;r12085;Tuxedo Shirt;197;Tailoring;10034;1;4339:4,8343:2;;0
+C;r12086;Shadoweave Mask;197;Tailoring;10025;1;10285:8,4339:2,8343:2;;0
+C;r12087;Stormcloth Shoulders;197;Tailoring;10038;1;4339:5,7079:6,8343:3;;0
+C;r12088;Cindercloth Boots;197;Tailoring;10044;1;4304:2,4339:5,7077:1,8343:3;;0
+C;r12089;Tuxedo Pants;197;Tailoring;10035;1;4339:4,8343:3;;0
+C;r12090;Stormcloth Boots;197;Tailoring;10039;1;4304:2,4339:6,7079:6,8343:3;;0
+C;r12091;White Wedding Dress;197;Tailoring;10040;1;2324:1,4339:5,8343:3;;0
+C;r12092;Dreamweave Circlet;197;Tailoring;10041;1;10286:2,1529:1,4339:8,6037:1,8153:4,8343:3;;0
+C;r12093;Tuxedo Jacket;197;Tailoring;10036;1;4339:5,8343:3;;0
+C;r1213527;Vampiric Cowl;197;Tailoring;233826;1;12810:8,14341:1,14342:8,234009:15;;0
+C;r1213530;Vampiric Shawl;197;Tailoring;233833;1;12810:8,14341:1,14342:8,234009:15;;0
+C;r1213532;Vampiric Robe;197;Tailoring;233837;1;12810:12,14341:1,14342:12,234009:25;;0
+C;r1213534;Qiraji Silk Scarf;197;Tailoring;233956;1;12810:8,14341:1,15407:4,234007:8,234009:9;;0
+C;r1213536;Qiraji Silk Cape;197;Tailoring;233958;1;12810:8,14341:1,15407:4,234007:8,234009:9;;0
+C;r1213538;Qiraji Silk Cloak;197;Tailoring;233959;1;12810:8,14341:1,15407:4,234007:8,234009:9;;0
+C;r1213540;Qiraji Silk Drape;197;Tailoring;233960;1;12810:8,14341:1,15407:4,234007:8,234009:9;;0
+C;r1213593;Speedstone;333;Enchanting;233990;1;20725:6,234004:6,234006:10,234010:10,2452:20;;0
+C;r1213595;Tear of the Dreamer;333;Enchanting;233991;1;20725:4,234003:10,234006:10,234010:10,234012:10;;0
+C;r1213598;Lodestone of Retaliation;333;Enchanting;233992;1;20725:4,234003:10,234007:10,234010:5,234011:10;;0
+C;r1213600;Enchanted Stopwatch;333;Enchanting;233993;1;14344:4,234003:3,234005:6,2459:3;;0
+C;r1213603;Ruby-Encrusted Broach;333;Enchanting;233994;1;20725:6,234003:10,234007:10,234010:5,234011:10,234012:10;;0
+C;r1213607;Scroll: Wrath of the Swarm;333;Enchanting;233995;1;14047:1,16203:1;;0
+C;r1213610;Enchanted Repellent;333;Enchanting;233996;1;16204:2,234011:3,234012:3;;0
+C;r1213616;Enchant Chest - Living Stats;333;Enchanting;;1;13458:10,16203:5,16204:8,20725:2,234010:2,234011:2;;0
+C;r1213622;Enchant Gloves - Holy Power;333;Enchanting;;1;12735:2,13180:5,14344:5,20725:2;;0
+C;r1213626;Enchant Gloves - Arcane Power;333;Enchanting;;1;12753:2,14344:5,20725:2;;0
+C;r1213628;Enchanted Prayer Tome;333;Enchanting;234000;1;12810:4,20725:3,234003:2,234008:10;;0
+C;r1213633;Enchanted Totem;333;Enchanting;234001;1;12810:3,20725:3,234003:2,234012:10;;0
+C;r1213635;Enchanted Mushroom;333;Enchanting;234002;1;12810:3,20725:2,234010:4,234011:4,234012:20;;0
+C;r1213740;Sylvan Shoulders;197;Tailoring;234312;1;12803:4,14048:4,14227:4,19726:3;;0
+C;r1213742;Sylvan Crown;197;Tailoring;234315;1;12803:3,14048:4,14227:3,14342:4,19726:4;;0
+C;r1213744;Sylvan Vest;197;Tailoring;234317;1;12803:2,14048:4,14227:3,14342:4,19726:3;;0
+C;r1214173;Bolt of Qiraji Silk;197;Tailoring;234009;1;234008:5;;0
+C;r1214306;Dreamscale Bracers;197;Tailoring;234484;1;12803:4,14048:30,14227:6,14342:4,20381:4;;0
+C;r1214307;Dreamscale Mitts;197;Tailoring;234485;1;12803:4,14048:30,14227:6,14342:4,20381:5;;0
+C;r1216005;Libram of Righteousness;333;Enchanting;234477;1;12810:4,20725:3,234003:2,234008:10;;0
+C;r1216007;Libram of the Exorcist;333;Enchanting;234475;1;12810:4,20725:3,234003:2,234008:10;;0
+C;r1216010;Libram of Sanctity;333;Enchanting;234476;1;12810:4,20725:3,234003:2,234008:10;;0
+C;r1216014;Totem of Pyroclastic Thunder;333;Enchanting;234480;1;12810:3,20725:3,234003:2,234012:10;;0
+C;r1216016;Totem of Thunderous Strikes;333;Enchanting;234478;1;12810:3,20725:3,234003:2,234012:10;;0
+C;r1216018;Totem of Flowing Magma;333;Enchanting;234479;1;12810:3,20725:3,234003:2,234012:10;;0
+C;r1216020;Idol of Sidereal Wrath;333;Enchanting;234474;1;12810:3,20725:2,234010:4,234011:4,234012:20;;0
+C;r1216022;Idol of Feline Ferocity;333;Enchanting;234469;1;12810:3,20725:2,234010:4,234011:4,234012:20;;0
+C;r1216024;Idol of Ursin Power;333;Enchanting;234468;1;12810:3,20725:2,234010:4,234011:4,234012:20;;0
+C;r1217189;Enchant Bracer - Spell Power;333;Enchanting;;1;14344:2,16203:4,16204:20,7078:2,7080:2,7082:2;;0
+C;r1217203;Enchant Bracer - Agility;333;Enchanting;;1;16203:2,16204:10,20725:2,7082:2;;0
+C;r1219577;Enchant Off-Hand - Superior Intellect;333;Enchanting;;9;16204:18,20725:2,7082:2;;0
+C;r1219578;Enchant Off-Hand - Excellent Spirit;333;Enchanting;;12;16204:18,20725:2,7080:2;;0
+C;r1219579;Enchant Off-Hand - Wisdom;333;Enchanting;;6;14344:6,16204:18,7080:1,7082:1;;0
+C;r1219580;Enchant 2H Weapon - Spellblasting;333;Enchanting;;65;12938:1,16204:24,20725:3,8831:6;;0
+C;r1219581;Enchant Shield - Excellent Stamina;333;Enchanting;;12;14344:6,16204:18,7076:2;;0
+C;r1219587;Enchant Cloak - Agility;333;Enchanting;;5;16203:3,16204:9,7078:1;;0
+C;r1220623;Enchant Shield - Critical Strike;333;Enchanting;;1;12938:1,14344:5,16204:15;;0
+C;r1220624;Enchant Bracer - Greater Spellpower;333;Enchanting;;16;12808:12,16203:3,16204:9,8831:2;;0
+C;r1223760;Glacial Vest;197;Tailoring;236694;1;14048:8,14227:8,236656:7,7080:6;;0
+C;r1223762;Glacial Cloak;197;Tailoring;236690;1;14048:4,14227:4,236656:5,7080:2;;0
+C;r1223764;Glacial Gloves;197;Tailoring;236692;1;14048:4,14227:4,236656:5,7080:4;;0
+C;r1223766;Glacial Wrists;197;Tailoring;236693;1;14048:2,14227:4,236656:4,7080:2;;0
+C;r1223768;Frosty Vest;197;Tailoring;236706;1;14048:8,14227:8,236656:7,7080:6;;0
+C;r1223770;Frosty Gloves;197;Tailoring;236705;1;14048:4,14227:4,236656:5,7080:4;;0
+C;r1223772;Frosty Wrists;197;Tailoring;236704;1;14048:2,14227:4,236656:4,7080:2;;0
+C;r1224607;Scarlet Augur's Hood;197;Tailoring;238264;1;12811:2,12938:1,14048:12;;0
+C;r1224608;Scarlet Augur's Mantle;197;Tailoring;238265;1;12811:1,14048:10;;0
+C;r1224609;Scarlet Augur's Vestments;197;Tailoring;238266;1;12811:1,12938:1,14048:12;;0
+C;r1224610;Scarlet Augur's Cuffs;197;Tailoring;238267;1;14048:8;;0
+C;r1224611;Scarlet Augur's Mitts;197;Tailoring;238268;1;12811:1,14048:10;;0
+C;r1224612;Scarlet Augur's Strap;197;Tailoring;238269;1;12811:1,14048:10;;0
+C;r1224613;Scarlet Augur's Leggings;197;Tailoring;238270;1;12811:1,12938:1,14048:12;;0
+C;r1224614;Scarlet Augur's Soles;197;Tailoring;238271;1;12811:1,14048:10;;0
+C;r1227723;Crusader's Knapsack;197;Tailoring;239147;1;12811:1,14048:14,14227:3,2604:8;;0
+C;r1227724;Crimson Dawnwoven Bag;197;Tailoring;239148;1;12808:2,12811:2,12938:1,14048:24,2604:4;;0
+C;r1229504;Faction Banner;197;Tailoring;279972;1;2320:1,2996:1;63:trivial;1
+C;r1230117;First Aid Kit;129;First Aid;279968;1;1251:3,159:1;;0
+C;r1230643;Enchanted Lute;333;Enchanting;279976;1;10940:1,4470:1;73:trivial;1
+C;r1231128;Enchant Weapon - Grand Crusader;333;Enchanting;;1;12811:2,12938:1,14344:5,20725:2;;0
+C;r1231139;Enchant 2H Weapon - Grand Arcanist;333;Enchanting;;1;12811:4,12938:1,14344:10,20725:4;;0
+C;r1231164;Enchant Weapon - Grand Sorcerer;333;Enchanting;;1;12811:3,12938:1,14344:6,20725:2;;0
+C;r1232172;Enchant 2H Weapon - Grand Inquisitor;333;Enchanting;;1;12811:6,12938:1,14344:10,20725:4;;0
+C;r1244431;Minor Healing Potion;129;First Aid;118;1;2447:1,2678:1,3371:1;1:optimal;1
+C;r1244432;Lesser Healing Potion;129;First Aid;858;1;2450:1,2678:2,3371:1;;0
+C;r1244433;Healing Potion;129;First Aid;929;1;2453:1,2692:1,3372:1;;0
+C;r1244434;Greater Healing Potion;129;First Aid;1710;1;2692:3,3357:1,3372:1;;0
+C;r1244435;Superior Healing Potion;129;First Aid;3928;1;3713:1,8838:1,8925:1;;0
+C;r1244436;Major Healing Potion;129;First Aid;13446;1;13464:1,3713:3,8925:1;;0
+C;r1245320;Dust to Motes;333;Enchanting;247786;3;10940:1;73:trivial;1
+C;r1245321;Novice's Practice Wand;333;Enchanting;247789;1;247786:1,4470:1;73:trivial;1
+C;r1248458;Enchant Bracer - Minor Intellect;333;Enchanting;;1;10938:1;;0
+C;r1248459;Enchant Bracer - Minor Healing Power;333;Enchanting;;1;10938:2;;0
+C;r1248460;Enchant Bracer - Lesser Agility;333;Enchanting;;1;11134:1;;0
+C;r1248461;Twisted Nether Wand;333;Enchanting;249144;1;11174:1,11176:1,11291:1;;0
+C;r1248497;Enchant Bracer - Agility;333;Enchanting;;1;11137:1;;0
+C;r1248498;Enchant Bracer - Lesser Healing Power;333;Enchanting;;1;11134:2;;0
+C;r1248500;Enchant Bracer - Greater Agility;333;Enchanting;;1;11174:1,11176:3;;0
+C;r1248505;Lesser Eternal Wand;333;Enchanting;249232;1;11176:1,11291:1,16202:1;;0
+C;r1248509;Dreambough Wand;333;Enchanting;249234;1;11137:1,11174:2,11291:1;;0
+C;r1248510;Enchant 2H Weapon - Lesser Agility;333;Enchanting;;1;11137:2,11139:1,11174:1;;0
+C;r1248511;Enchant 2H Weapon - Lesser Strength;333;Enchanting;;1;11137:1,11139:1,11174:2;;0
+C;r1248515;Greater Eternal Wand;333;Enchanting;249237;1;11291:1,16203:2,16204:1;;0
+C;r1248528;Enchant Gloves - Advanced Skinning;333;Enchanting;;1;11176:2,15407:1;;0
+C;r1248599;Enchant Bracer - Superior Agility;333;Enchanting;;1;14344:1,16203:3,16204:3;;0
+C;r1248607;Enchant 2H Weapon - Mighty Spell Power;333;Enchanting;;1;12808:4,16203:6,20725:4,248819:4,248820:2,7076:4;;0
+C;r1248636;Enchant 2H Weapon - Mighty Healing Power;333;Enchanting;;1;16203:6,20725:4,248819:4,248820:4,249274:4,249726:4;;0
+C;r1248640;Enchant Gloves - Superior Strength;333;Enchanting;;1;16203:8,20725:4,7076:4;;0
+C;r1248645;Enchant Gloves - Natural Power;333;Enchanting;;1;14344:5,20725:2,248822:4;;0
+C;r1248650;Brilliant Wand;333;Enchanting;249385;1;11291:1,14344:2,16203:1,16204:3;;0
+C;r1248661;Enchant Bracer - Superior Intellect;333;Enchanting;;1;16203:10;;0
+C;r1248665;Enchant Bracer - Superior Deflection;333;Enchanting;;1;14344:3;;0
+C;r1248668;Enchant 2H Weapon - Strength;333;Enchanting;;1;12363:4,14344:8,16203:10,16204:8;;0
+C;r1248703;Glimmering Staff;333;Enchanting;249392;1;10940:5,10978:2,11082:1,11084:4,11291:4,249391:3;;0
+C;r1248739;Soulstaff;333;Enchanting;249393;1;10978:1,11082:1,11083:6,11084:2,11291:4,1210:2;;0
+C;r1248745;Orb of Mystic Insight;333;Enchanting;249394;1;10940:5,10978:2,11082:2;;0
+C;r1248748;Orb of Souls;333;Enchanting;249395;1;10978:2,11082:2,11083:2;;0
+C;r1248752;Mystic Mushroom;333;Enchanting;249396;1;10939:2,10940:5,10978:1,4605:1;;0
+C;r1248754;Tenets of the Silver Hand;333;Enchanting;249397;1;10939:1,10940:2,11084:1,3013:5;;0
+C;r1248755;Polished Driftwood Icon;333;Enchanting;249398;1;10939:2,10940:3,11084:1,4470:1;;0
+C;r1248757;Enchant Weapon - Insight;333;Enchanting;;1;10940:10,11082:4,11084:4,249391:4,249399:4;;0
+C;r1248760;Enchant Weapon - Recovery;333;Enchanting;;10;11082:6,11083:6,11084:4,249391:4,2775:4;;0
+C;r1248805;Enchant Weapon - Revelation;333;Enchanting;;10;11082:2,11083:8,11084:6,249409:4,249410:4;;0
+C;r1248974;Talons of Wrath;333;Enchanting;249441;1;11175:4,11176:6,11178:2,11291:1,249409:1,249430:2;;0
+C;r1249006;Libram of Invocation;333;Enchanting;249442;1;11175:3,11176:4,11178:3,2289:4,249409:1,249430:2;;0
+C;r1249015;Totem of Ancestral Protection;333;Enchanting;249443;1;11175:2,11176:2,11178:4,11291:2,249410:2,249432:4;;0
+C;r1249019;Enchant Necklace - Strength;333;Enchanting;;1;11175:4,11176:10,11178:4,249410:4,249425:4;;0
+C;r1249057;Enchant Necklace - Spell Power;333;Enchanting;;1;11175:5,11176:8,11178:3,249409:4,249430:4;;0
+C;r1249058;Enchant Necklace - Healing Power;333;Enchanting;;1;11175:3,11176:4,11178:5,249391:4,249424:4;;0
+C;r1249059;Enchant Necklace - Agility;333;Enchanting;;1;11175:2,11176:6,11178:8,249410:4,249430:4;;0
+C;r1249060;Enchant Necklace - Deflection;333;Enchanting;;1;11175:8,11176:2,11178:2,249409:4,249430:4;;0
+C;r1249061;Radiant Staff;333;Enchanting;249453;1;11175:4,11176:6,11177:2,11178:6,11291:4,249409:2,249430:4;;0
+C;r1249064;Dreamstaff;333;Enchanting;249454;1;11175:6,11176:8,11177:4,11178:4,11291:4,249409:2,249430:4;;0
+C;r1249069;Truesilver Conduit;333;Enchanting;249455;1;11175:2,11176:3,11177:1,11178:3,11291:2,249409:1,249430:2;;0
+C;r1249070;Twisting Essence Jar;333;Enchanting;249456;1;11135:12,11175:12,249409:1,249430:2,6037:4;;0
+C;r1249071;Enchant Chest - Absorption;333;Enchanting;;1;11175:4,11176:10,11178:2;;0
+C;r1249107;Frozen Heart of the Mountain;333;Enchanting;249469;1;11382:1,12808:1,14343:3;;0
+C;r1249112;Molten Heart of the Mountain;333;Enchanting;249470;1;11382:1,14343:3,7076:1;;0
+C;r1249114;Dormant Heart of the Mountain;333;Enchanting;249473;1;11382:1,14343:3,7080:1;;0
+C;r1249128;Idol of the Dream;333;Enchanting;220606;1;11291:4,14344:2,16203:4,16204:6,249409:2,249430:4,249431:8;;0
+C;r1249152;Libram of Holy Alacrity;333;Enchanting;228175;1;10308:4,14344:4,16203:3,16204:4,249409:2,249430:4,249431:8;;0
+C;r1249154;Totem of Thunder;333;Enchanting;228176;1;11291:4,14344:1,16203:8,16204:10,249409:2,249430:4,249431:8;;0
+C;r1257013;Linen Reagent Bag;197;Tailoring;253664;1;2320:6,2996:6;63:easy;1
+C;r1257017;Woolen Reagent Bag;197;Tailoring;253667;1;2321:1,249409:1,2997:3;;0
+C;r1257368;Novice Arcanist's Sash;197;Tailoring;253885;1;2321:2,2455:2,2996:8;63:trivial;1
+C;r1257369;Novice Ardent's Sash;197;Tailoring;253887;1;118:2,2321:2,2996:12;63:trivial;1
+C;r1257370;Pristine Boots;197;Tailoring;253889;1;2321:2,249409:2,249427:1,2997:8;;0
+C;r1257371;Silky Boots;197;Tailoring;253891;1;2321:2,249409:2,2997:8,3182:1;;0
+C;r1257372;Flame Boots;197;Tailoring;253893;1;2321:2,249409:2,2997:8,6371:1;;0
+C;r1257373;Shadow Boots;197;Tailoring;253895;1;1210:1,2321:2,249409:2,2997:8;;0
+C;r1257374;Pearly Boots;197;Tailoring;253897;1;2321:2,249409:2,2997:8,5498:1;;0
+C;r1257375;Shining Boots;197;Tailoring;253899;1;2321:2,249391:1,249409:2,2997:8;;0
+C;r1257376;Filigreed Pristine Gown;197;Tailoring;253901;1;2321:4,249409:2,249427:2,2997:8;;0
+C;r1257377;Filigreed Silky Gown;197;Tailoring;253903;1;2321:4,249409:2,2997:8,3182:2;;0
+C;r1257378;Filigreed Flame Gown;197;Tailoring;253905;1;2321:4,249409:2,2997:8,6371:2;;0
+C;r1257379;Filigreed Shadow Gown;197;Tailoring;253907;1;1210:2,2321:4,249409:2,2997:8;;0
+C;r1257380;Filigreed Pearly Gown;197;Tailoring;253909;1;2321:4,249409:2,2997:8,5498:2;;0
+C;r1257381;Filigreed Shining Gown;197;Tailoring;253911;1;2321:4,249391:2,249409:2,2997:8;;0
+C;r1257382;Pristine Gloves;197;Tailoring;253913;1;2321:4,249409:3,249427:2,2997:6;;0
+C;r1257383;Silky Gloves;197;Tailoring;253915;1;2321:4,249409:3,2997:6,3182:2;;0
+C;r1257384;Flame Gloves;197;Tailoring;253917;1;2321:4,249409:3,2997:6,6371:2;;0
+C;r1257385;Shadow Gloves;197;Tailoring;253919;1;1210:2,2321:4,249409:3,2997:6;;0
+C;r1257386;Pearly Gloves;197;Tailoring;253921;1;2321:4,249409:3,2997:6,5498:2;;0
+C;r1257387;Shining Gloves;197;Tailoring;253923;1;2321:4,249391:2,249409:3,2997:6;;0
+C;r1257388;Pristine Sash;197;Tailoring;253925;1;2321:4,249409:3,249427:3,4305:8;;0
+C;r1257389;Silky Sash;197;Tailoring;253927;1;2321:4,249409:3,3182:3,4305:8;;0
+C;r1257390;Flame Sash;197;Tailoring;253929;1;2321:4,249409:3,4305:8,6371:3;;0
+C;r1257391;Shadow Sash;197;Tailoring;253931;1;1210:3,2321:4,249409:3,4305:8;;0
+C;r1257392;Pearly Sash;197;Tailoring;253933;1;2321:4,249409:3,4305:8,5498:3;;0
+C;r1257393;Shining Sash;197;Tailoring;253935;1;2321:4,249391:3,249409:3,4305:8;;0
+C;r1257394;Filigreed Pristine Leggings;197;Tailoring;253937;1;2321:4,249409:2,249427:4,4305:8;;0
+C;r1257395;Filigreed Silky Leggings;197;Tailoring;253939;1;2321:4,249409:2,3182:4,4305:8;;0
+C;r1257396;Filigreed Flame Leggings;197;Tailoring;253941;1;2321:4,249409:2,4305:8,6371:4;;0
+C;r1257397;Filigreed Shadow Leggings;197;Tailoring;253943;1;1210:4,2321:4,249409:2,4305:8;;0
+C;r1257398;Filigreed Pearly Leggings;197;Tailoring;253945;1;2321:4,249409:2,4305:8,5498:4;;0
+C;r1257399;Filigreed Shining Leggings;197;Tailoring;253947;1;2321:4,249391:4,249409:2,4305:8;;0
+C;r1257400;Pristine Circlet;197;Tailoring;253949;1;11082:2,249409:4,249427:4,2842:1,4291:2,4305:10;;0
+C;r1257401;Silky Circlet;197;Tailoring;253951;1;11082:2,249409:4,2842:1,3182:4,4291:2,4305:10;;0
+C;r1257402;Flame Circlet;197;Tailoring;253953;1;11082:2,249409:4,2842:1,4291:2,4305:10,6371:4;;0
+C;r1257403;Shadow Circlet;197;Tailoring;253955;1;11082:2,1210:4,249409:4,2842:1,4291:2,4305:10;;0
+C;r1257404;Pearly Circlet;197;Tailoring;253957;1;11082:2,249409:4,2842:1,4291:2,4305:10,5498:4;;0
+C;r1257405;Shining Circlet;197;Tailoring;253959;1;11082:2,249391:4,249409:4,2842:1,4291:2,4305:10;;0
+C;r1257406;Pristine Gown;197;Tailoring;253961;1;11082:2,249409:6,249427:6,2842:2,4291:2,4305:12;;0
+C;r1257407;Silky Gown;197;Tailoring;253963;1;11082:2,249409:6,2842:2,3182:6,4291:2,4305:12;;0
+C;r1257408;Flame Gown;197;Tailoring;253965;1;11082:2,249409:6,2842:2,4291:2,4305:12,6371:6;;0
+C;r1257409;Shadow Gown;197;Tailoring;253967;1;11082:2,1210:6,249409:6,2842:2,4291:2,4305:12;;0
+C;r1257410;Pearly Gown;197;Tailoring;253969;1;11082:2,249409:6,2842:2,4291:2,4305:12,5498:6;;0
+C;r1257411;Shining Gown;197;Tailoring;253971;1;11082:2,249391:6,249409:6,2842:2,4291:2,4305:12;;0
+C;r1257412;Silk Reagent Bag;197;Tailoring;253973;1;2321:3,249409:3,4234:2,4305:3;;0
+C;r1257413;Filigreed Pristine Circlet;197;Tailoring;253975;1;2321:4,249409:2,249427:6,4305:8;;0
+C;r1257414;Filigreed Silky Circlet;197;Tailoring;253977;1;2321:4,249409:2,3182:6,4305:8;;0
+C;r1257415;Filigreed Flame Circlet;197;Tailoring;253979;1;2321:4,249409:2,4305:8,6371:6;;0
+C;r1257416;Filigreed Shadow Circlet;197;Tailoring;253981;1;1210:6,2321:4,249409:2,4305:8;;0
+C;r1257417;Filigreed Pearly Circlet;197;Tailoring;253983;1;2321:4,249409:2,4305:8,5498:6;;0
+C;r1257418;Filigreed Shining Circlet;197;Tailoring;253985;1;2321:4,249391:6,249409:2,4305:8;;0
+C;r1257419;Pristine Leggings;197;Tailoring;253987;1;11082:3,2321:3,249409:8,249427:8,2842:2,4305:14;;0
+C;r1257420;Silky Leggings;197;Tailoring;253989;1;11082:3,2321:3,249409:8,2842:2,3182:8,4305:14;;0
+C;r1257421;Flame Leggings;197;Tailoring;253991;1;11082:3,2321:3,249409:8,2842:2,4305:14,6371:8;;0
+C;r1257422;Shadow Leggings;197;Tailoring;253993;1;11082:3,1210:8,2321:3,249409:8,2842:2,4305:14;;0
+C;r1257423;Pearly Leggings;197;Tailoring;253995;1;11082:3,2321:3,249409:8,2842:2,4305:14,5498:8;;0
+C;r1257424;Shining Leggings;197;Tailoring;253997;1;11082:3,2321:3,249391:8,249409:8,2842:2,4305:14;;0
+C;r1257425;Earthen Leggings;197;Tailoring;253999;1;2321:2,4305:4,7067:1;;0
+C;r1257426;Gilded Slippers;197;Tailoring;254001;1;249409:2,249430:2,3577:2,4339:8,8343:4;;0
+C;r1257427;Frothing Slippers;197;Tailoring;254003;1;249409:2,249430:2,4339:8,7079:2,8343:4;;0
+C;r1257428;Fiery Slippers;197;Tailoring;254005;1;249409:2,249430:2,4339:8,7077:2,8343:4;;0
+C;r1257429;Black Slippers;197;Tailoring;254007;1;249409:2,249430:2,4339:8,7971:2,8343:4;;0
+C;r1257430;Golden Slippers;197;Tailoring;254009;1;13926:2,249409:2,249430:2,4339:8,8343:4;;0
+C;r1257431;Radiant Slippers;197;Tailoring;254011;1;11178:2,249409:2,249430:2,4339:8,8343:4;;0
+C;r1257432;Earthen Silk Slippers;197;Tailoring;254013;1;2321:2,4234:2,4305:4,7067:1;;0
+C;r1257433;Earthen Silk Hood;197;Tailoring;254015;1;2321:2,4305:4,7067:2;;0
+C;r1257434;Earthen Silk Gloves;197;Tailoring;254017;1;4291:2,4305:5,7067:2;;0
+C;r1257435;Earthen Silk Cuffs;197;Tailoring;254019;1;4291:1,4305:4,7067:1;;0
+C;r1257436;Gilded Handwraps;197;Tailoring;254021;1;249409:1,249430:2,3577:4,4339:12,8343:4;;0
+C;r1257437;Frothing Handwraps;197;Tailoring;254023;1;249409:1,249430:2,4339:12,7079:4,8343:4;;0
+C;r1257438;Fiery Handwraps;197;Tailoring;254025;1;249409:1,249430:2,4339:12,7077:4,8343:4;;0
+C;r1257439;Black Handwraps;197;Tailoring;254027;1;249409:1,249430:2,4339:12,7971:4,8343:4;;0
+C;r1257440;Golden Handwraps;197;Tailoring;254029;1;13926:4,249409:1,249430:2,4339:12,8343:4;;0
+C;r1257441;Radiant Handwraps;197;Tailoring;254031;1;11178:4,249409:1,249430:2,4339:12,8343:4;;0
+C;r1257442;Earthen Silk Shoulders;197;Tailoring;254033;1;4291:3,4305:6,7067:2;;0
+C;r1257443;Mageweave Reagent Bag;197;Tailoring;254035;1;249409:1,249430:1,4339:4,8343:2;;0
+C;r1257444;Gilded Cord;197;Tailoring;254037;1;249409:4,249430:6,3577:12,4339:28,8343:4;;0
+C;r1257445;Frothing Cord;197;Tailoring;254039;1;249409:4,249430:6,4339:28,7079:12,8343:4;;0
+C;r1257446;Fiery Cord;197;Tailoring;254041;1;249409:4,249430:6,4339:28,7077:12,8343:4;;0
+C;r1257447;Black Cord;197;Tailoring;254043;1;249409:4,249430:6,4339:28,7971:12,8343:4;;0
+C;r1257448;Golden Cord;197;Tailoring;254045;1;13926:12,249409:4,249430:6,4339:28,8343:4;;0
+C;r1257449;Radiant Cord;197;Tailoring;254047;1;11178:12,249409:4,249430:6,4339:28,8343:4;;0
+C;r1257450;Nethergeld Shoulders;197;Tailoring;254049;1;11175:2,249409:3,249430:4,3577:8,4339:16,8343:3;;0
+C;r1257451;Netherfroth Shoulders;197;Tailoring;254051;1;11175:2,249409:3,249430:4,4339:16,7079:8,8343:3;;0
+C;r1257452;Netherflame Shoulders;197;Tailoring;254053;1;11175:2,249409:3,249430:4,4339:16,7077:8,8343:3;;0
+C;r1257453;Netherpearl Shoulders;197;Tailoring;254055;1;11175:2,249409:3,249430:4,4339:16,7971:8,8343:3;;0
+C;r1257454;Nethershine Shoulders;197;Tailoring;254057;1;11175:2,13926:8,249409:3,249430:4,4339:16,8343:3;;0
+C;r1257455;Netherlight Shoulders;197;Tailoring;254059;1;11175:2,11178:8,249409:3,249430:4,4339:16,8343:3;;0
+C;r1257456;Nethergeld Cuffs;197;Tailoring;254061;1;11175:4,249409:4,249430:6,3577:10,4339:18,8343:3;;0
+C;r1257457;Netherfroth Cuffs;197;Tailoring;254063;1;11175:4,249409:4,249430:6,4339:18,7079:10,8343:3;;0
+C;r1257458;Netherflame Cuffs;197;Tailoring;254065;1;11175:4,249409:4,249430:6,4339:18,7077:10,8343:3;;0
+C;r1257459;Netherpearl Cuffs;197;Tailoring;254067;1;11175:4,249409:4,249430:6,4339:18,7971:10,8343:3;;0
+C;r1257460;Nethershine Cuffs;197;Tailoring;254069;1;11175:4,13926:10,249409:4,249430:6,4339:18,8343:3;;0
+C;r1257461;Netherlight Cuffs;197;Tailoring;254071;1;11175:4,11178:10,249409:4,249430:6,4339:18,8343:3;;0
+C;r1257462;Ghostweave Cord;197;Tailoring;254073;1;14048:4,14227:1,14341:1,9210:1;;0
+C;r1257463;Earthenweave Gloves;197;Tailoring;254075;1;14048:6,14341:1,7076:1;;0
+C;r1257464;Earthenweave Cord;197;Tailoring;254077;1;14048:4,14341:1,7076:2;;0
+C;r1257465;Runecloth Reagent Bag;197;Tailoring;254079;1;14048:5,14341:1,249431:1,8170:2;;0
+C;r1257466;Gilded Waistcord;197;Tailoring;254081;1;14048:8,249409:5,249430:8,3577:12,8343:4;;0
+C;r1257467;Frothing Waistcord;197;Tailoring;254083;1;14048:8,249409:5,249430:8,7079:12,8343:4;;0
+C;r1257468;Fiery Waistcord;197;Tailoring;254085;1;14048:8,249409:5,249430:8,7077:12,8343:4;;0
+C;r1257469;Black Waistcord;197;Tailoring;254087;1;14048:8,249409:5,249430:8,7971:12,8343:4;;0
+C;r1257470;Golden Waistcord;197;Tailoring;254089;1;13926:12,14048:8,249409:5,249430:8,8343:4;;0
+C;r1257471;Radiant Waistcord;197;Tailoring;254091;1;11178:12,14048:8,249409:5,249430:8,8343:4;;0
+C;r1257472;Earthenweave Boots;197;Tailoring;254093;1;14048:4,14341:1,7076:2,8170:2;;0
+C;r1257473;Gilded Gloves;197;Tailoring;254095;1;14048:8,249409:4,249430:4,3577:4,8343:4;;0
+C;r1257474;Frothing Gloves;197;Tailoring;254097;1;14048:8,249409:4,249430:4,7079:4,8343:4;;0
+C;r1257475;Fiery Gloves;197;Tailoring;254099;1;14048:8,249409:4,249430:4,7077:4,8343:4;;0
+C;r1257476;Black Gloves;197;Tailoring;254101;1;14048:8,249409:4,249430:4,7971:4,8343:4;;0
+C;r1257477;Golden Gloves;197;Tailoring;254103;1;13926:4,14048:8,249409:4,249430:4,8343:4;;0
+C;r1257478;Radiant Gloves;197;Tailoring;254105;1;11178:4,14048:8,249409:4,249430:4,8343:4;;0
+C;r1257479;Gilded Sandals;197;Tailoring;254107;1;14048:10,249409:6,249427:4,249430:10,3577:14,8343:4;;0
+C;r1257480;Frothing Sandals;197;Tailoring;254109;1;14048:10,249409:6,249427:4,249430:10,7079:14,8343:4;;0
+C;r1257481;Fiery Sandals;197;Tailoring;254111;1;14048:10,249409:6,249427:4,249430:10,7077:14,8343:4;;0
+C;r1257482;Black Sandals;197;Tailoring;254113;1;14048:10,249409:6,249427:4,249430:10,7971:14,8343:4;;0
+C;r1257483;Golden Sandals;197;Tailoring;254115;1;13926:14,14048:10,249409:6,249427:4,249430:10,8343:4;;0
+C;r1257484;Radiant Sandals;197;Tailoring;254117;1;11178:14,14048:10,249409:6,249427:4,249430:10,8343:4;;0
+C;r1257485;Earthenweave Mantle;197;Tailoring;254119;1;14048:6,14341:1,7076:1;;0
+C;r1257486;Earthenweave Vest;197;Tailoring;254121;1;14048:8,14341:1,7076:1;;0
+C;r1257487;Runecloth Cuffs;197;Tailoring;254123;1;14048:5,14227:1,14341:1;;0
+C;r1257488;Earthenweave Leggings;197;Tailoring;254125;1;14048:6,14341:1,7076:2;;0
+C;r1257489;Ghostweave Mantle;197;Tailoring;254127;1;14048:5,14227:1,14341:1,9210:3;;0
+C;r1257490;Ghostweave Boots;197;Tailoring;254129;1;14048:4,14227:1,14341:1,8170:2,9210:2;;0
+C;r1257491;Earthenweave Cuffs;197;Tailoring;254131;1;14048:5,14341:1,7076:1;;0
+C;r1257492;Mooncloth Reagent Bag;197;Tailoring;254133;1;14048:4,14341:1,14342:1,249409:1,249430:1,249431:10;;0
+C;r1257493;Ghostweave Hood;197;Tailoring;254135;1;14048:6,14227:2,14341:1,9210:3;;0
+C;r1257494;Earthenweave Crown;197;Tailoring;254137;1;14048:6,14341:1,7076:3;;0
+C;r1257495;Bottomless Reagent Bag;197;Tailoring;254139;1;14048:8,14341:2,14342:12,14344:2,249427:5,249428:5,249429:5;;0
+C;r1259341;Potent Anti-Venom;129;First Aid;255715;3;255645:1;;0
+C;r1259342;Simple Poultice;129;First Aid;255716;3;2678:1,2723:1,3174:1;;0
+C;r1259343;Clever Poultice;129;First Aid;255717;3;1468:1,2686:1,3713:1;;0
+C;r1259344;Superior Poultice;129;First Aid;255718;3;2596:1,2692:1,7070:1;;0
+C;r1259345;Powerful Poultice;129;First Aid;255719;3;2594:1,2692:1,7080:1;;0
+C;r1259347;Woolen Tourniquet;129;First Aid;255720;1;2321:2,2592:2;;0
+C;r1259348;Leather Tourniquet;129;First Aid;255721;1;4291:2,4304:2;;0
+C;r1259349;Surgical Tourniquet;129;First Aid;255722;1;14047:2,8170:2,8343:2;;0
+C;r1262996;Toxin Study;129;First Aid;279940;1;4470:2,6452:1,8544:2;;0
+C;r1263001;Plague Doctor's Laboratory;129;First Aid;279951;1;14530:5,4470:2,6453:2;;0
+C;r1263032;Spinning Wheel;197;Tailoring;279943;1;2321:3,4305:5,4470:2;;0
+C;r1263056;Arcane Salvager;333;Enchanting;279985;1;11137:2,11174:1;;0
+C;r1263080;Loom;197;Tailoring;279959;1;14048:4,273131:1,4470:4;;0
+C;r1263082;Arcane Forge;333;Enchanting;279987;1;14344:2,16203:4,273128:1;;0
+C;r1263425;Faction Banner;197;Tailoring;279973;1;2320:1,2996:1;;0
+C;r1292941;Manaflare Pants;197;Tailoring;273904;1;14048:22,14341:8,14342:3,274030:5;;0
+C;r1292942;Manaflare Gloves;197;Tailoring;273905;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292943;Manaflare Mantle;197;Tailoring;273906;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292944;Manaflare Boots;197;Tailoring;273907;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292957;Pants of Conviction;197;Tailoring;273920;1;14048:22,14341:8,14342:3,274030:5;;0
+C;r1292958;Gloves of Conviction;197;Tailoring;273921;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292959;Mantle of Conviction;197;Tailoring;273922;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292960;Treads of Conviction;197;Tailoring;273923;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292961;Leggings of Conviction;197;Tailoring;273924;1;14048:22,14341:8,14342:3,274030:5;;0
+C;r1292962;Handguards of Conviction;197;Tailoring;273925;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292963;Pauldrons of Conviction;197;Tailoring;273926;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292964;Boots of Conviction;197;Tailoring;273927;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292977;Demonheart Leggings;197;Tailoring;273940;1;14048:22,14341:8,14342:3,274030:5;;0
+C;r1292978;Demonheart Gloves;197;Tailoring;273941;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292979;Demonheart Spaulders;197;Tailoring;273942;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1292980;Demonheart Boots;197;Tailoring;273943;1;14048:16,14341:8,14342:2,274030:3;;0
+C;r1294054;Enchant Gloves - Lotus Claw;333;Enchanting;;1;14343:2,16202:4,16204:12,248822:1;;0
+C;r1297120;Venomspew Gloves;197;Tailoring;275604;1;14048:4,14341:6,14343:1,7082:3;;0
+C;r1297121;Venomspew Cord;197;Tailoring;275605;1;14048:6,14341:6,14343:1,7082:3;;0
+C;r1297122;Venomspew Footpads;197;Tailoring;275606;1;14048:5,14341:6,14343:1,7082:3;;0
+C;r1297123;Swarmtender's Gloves;197;Tailoring;275607;1;14048:4,14341:6,14343:1,7080:3;;0
+C;r1297124;Swarmtender's Cord;197;Tailoring;275608;1;14048:6,14341:6,14343:1,7080:3;;0
+C;r1297125;Swarmtender's Footpads;197;Tailoring;275609;1;14048:5,14341:6,14343:1,7080:3;;0
+C;r1301439;Cloudy Stormsewn Vest;197;Tailoring;277010;1;2320:2,2996:5;;0
+C;r1301440;Cloudy Stormsewn Cuffs;197;Tailoring;277011;1;2320:3,2996:3;;0
+C;r1301441;Cloudy Stormsewn Handwraps;197;Tailoring;277012;1;2320:4,2996:4;;0
+C;r1301442;Cloudy Stormsewn Cord;197;Tailoring;277013;1;2320:3,2996:3;;0
+C;r1301443;Cloudy Stormsewn Leggings;197;Tailoring;277014;1;2320:2,2996:5;;0
+C;r1301444;Cloudy Stormsewn Shoes;197;Tailoring;277015;1;2320:3,2996:4;;0
+C;r1301463;Azure Stormsewn Vest;197;Tailoring;277034;1;2320:2,2996:5;;0
+C;r1301464;Azure Stormsewn Cuffs;197;Tailoring;277035;1;2320:3,2996:3;;0
+C;r1301465;Azure Stormsewn Handwraps;197;Tailoring;277036;1;2320:4,2996:4;;0
+C;r1301466;Azure Stormsewn Cord;197;Tailoring;277037;1;2320:3,2996:3;;0
+C;r1301468;Azure Stormsewn Leggings;197;Tailoring;277038;1;2320:2,2996:5;;0
+C;r1301469;Azure Stormsewn Shoes;197;Tailoring;277039;1;2320:3,2996:4;;0
+C;r1301532;Cloudy Stormsewn Cowl;197;Tailoring;277046;1;11134:2,2324:8,4305:7,8343:1;;0
+C;r1301533;Cloudy Stormsewn Epaulets;197;Tailoring;277047;1;11134:1,2324:6,4305:5,8343:1;;0
+C;r1301540;Azure Stormsewn Cowl;197;Tailoring;277054;1;11134:2,4305:7,6260:4,8343:1;;0
+C;r1301541;Azure Stormsewn Epaulets;197;Tailoring;277055;1;11134:1,4305:5,6260:3,8343:1;;0
+C;r1306520;Torch of Light;333;Enchanting;279246;1;14344:6,16202:5,20725:1,274030:2;;0
+C;r1306521;Steadfast Libram;333;Enchanting;279247;1;16203:2,16204:12,20725:1,274030:1;;0
+C;r1306522;Libram of Infusion;333;Enchanting;279248;1;16203:2,16204:12,20725:1,274030:1;;0
+C;r1306523;Totem of Urgency;333;Enchanting;279249;1;16203:2,16204:12,20725:1,274030:1;;0
+C;r1306524;Idol of Swiftness;333;Enchanting;279250;1;16203:2,16204:12,20725:1,274030:1;;0
+C;r1306525;Idol of the Ursine Twins;333;Enchanting;279251;1;16203:2,16204:12,20725:1,274030:1;;0
+C;r1306540;Robes of Fiery Devastation;197;Tailoring;279266;1;14048:9,14342:3,274030:3;;0
+C;r1306541;Mana-infused Cord;197;Tailoring;279267;1;14048:7,14342:2,274030:2;;0
+C;r1306542;Rime-encrusted Boots;197;Tailoring;279268;1;14048:7,14342:2,274030:2;;0
+C;r1306543;Fel Cape;197;Tailoring;279269;1;14048:5,14342:1,274030:1;;0
+C;r1306544;Cloak of Earth and Sky;197;Tailoring;279270;1;14048:5,14342:1,274030:1;;0
+C;r1306545;Felblood Soul Bag;197;Tailoring;279271;1;14048:6,14256:8;;0
+C;r1328948;Enchant Boots - Speed;333;Enchanting;;1;11175:2,11176:8,11178:2,12361:1;;0
+C;r13378;Enchant Shield - Minor Stamina;333;Enchanting;;1;10940:1,10998:1;;0
+C;r13380;Enchant 2H Weapon - Lesser Spirit;333;Enchanting;;1;10940:3,10998:1;;0
+C;r13419;Enchant Cloak - Minor Agility;333;Enchanting;;1;10998:1;;0
+C;r13421;Enchant Cloak - Lesser Protection;333;Enchanting;;1;10940:3,10978:1;;0
+C;r13464;Enchant Shield - Lesser Protection;333;Enchanting;;1;10940:1,10978:1;;0
+C;r13485;Enchant Shield - Lesser Spirit;333;Enchanting;;1;10940:2,10998:1;;0
+C;r13501;Enchant Bracer - Lesser Stamina;333;Enchanting;;1;11083:1;;0
+C;r13503;Enchant Weapon - Lesser Striking;333;Enchanting;;1;11083:1,11084:1;;0
+C;r13522;Enchant Cloak - Lesser Shadow Resistance;333;Enchanting;;1;10998:1,6048:1;;0
+C;r13529;Enchant 2H Weapon - Lesser Impact;333;Enchanting;;1;11083:1,11084:1;;0
+C;r13536;Enchant Bracer - Lesser Strength;333;Enchanting;;1;11083:1;;0
+C;r13538;Enchant Chest - Lesser Absorption;333;Enchanting;;1;10940:1,10998:1,11084:1;;0
+C;r13607;Enchant Chest - Intellect;333;Enchanting;;1;11082:1;;0
+C;r13612;Enchant Gloves - Mining;333;Enchanting;;1;11083:1,2772:1;;0
+C;r13617;Enchant Gloves - Herbalism;333;Enchanting;;1;11083:1,3356:1;;0
+C;r13620;Enchant Gloves - Fishing;333;Enchanting;;1;11083:1,6370:1;;0
+C;r13622;Enchant Bracer - Lesser Intellect;333;Enchanting;;1;11082:1;;0
+C;r13626;Enchant Chest - Minor Stats;333;Enchanting;;1;10998:1,11083:1,11084:1;;0
+C;r13628;Runed Golden Rod;333;Enchanting;11130;1;11082:1,11083:1,11128:1,5500:1;;0
+C;r13631;Enchant Shield - Lesser Stamina;333;Enchanting;;1;11134:1;;0
+C;r13635;Enchant Cloak - Defense;333;Enchanting;;1;11083:1,11138:1;;0
+C;r13637;Enchant Boots - Lesser Agility;333;Enchanting;;1;11083:1;;0
+C;r13640;Enchant Chest - Greater Stamina;333;Enchanting;;1;11083:2;;0
+C;r13642;Enchant Bracer - Spirit;333;Enchanting;;1;11134:1;;0
+C;r13644;Enchant Boots - Lesser Stamina;333;Enchanting;;1;11083:2;;0
+C;r13646;Enchant Bracer - Lesser Deflection;333;Enchanting;;1;11083:1,11134:1;;0
+C;r13648;Enchant Bracer - Stamina;333;Enchanting;;1;11083:3;;0
+C;r13653;Enchant Weapon - Lesser Beastslayer;333;Enchanting;;1;11138:1,5637:1;;0
+C;r13655;Enchant Weapon - Lesser Elemental Slayer;333;Enchanting;;1;11138:1,7067:1;;0
+C;r13657;Enchant Cloak - Fire Resistance;333;Enchanting;;1;11134:1,7068:1;;0
+C;r13659;Enchant Shield - Spirit;333;Enchanting;;1;11134:1,11137:1;;0
+C;r13661;Enchant Bracer - Strength;333;Enchanting;;1;11137:1;;0
+C;r13663;Enchant Chest - Greater Intellect;333;Enchanting;;1;11134:1;;0
+C;r13687;Enchant Boots - Lesser Spirit;333;Enchanting;;1;11134:2;;0
+C;r13689;Enchant Shield - Lesser Block;333;Enchanting;;1;11135:1,11137:1,11139:1;;0
+C;r13693;Enchant Weapon - Striking;333;Enchanting;;1;11135:1,11139:1;;0
+C;r13695;Enchant 2H Weapon - Impact;333;Enchanting;;1;11137:2,11139:1;;0
+C;r13698;Enchant Gloves - Skinning;333;Enchanting;;1;11137:1,7392:1;;0
+C;r13700;Enchant Chest - Lesser Stats;333;Enchanting;;1;11135:1,11137:1,11139:1;;0
+C;r13702;Runed Truesilver Rod;333;Enchanting;11145;1;11135:1,11137:1,11144:1,7971:1;;0
+C;r13746;Enchant Cloak - Greater Defense;333;Enchanting;;1;11137:1;;0
+C;r13794;Enchant Cloak - Resistance;333;Enchanting;;1;11174:1;;0
+C;r13815;Enchant Gloves - Agility;333;Enchanting;;1;11137:1;;0
+C;r13817;Enchant Shield - Stamina;333;Enchanting;;1;11137:2;;0
+C;r13822;Enchant Bracer - Intellect;333;Enchanting;;1;11174:1;;0
+C;r13836;Enchant Boots - Stamina;333;Enchanting;;1;11137:2;;0
+C;r13841;Enchant Gloves - Advanced Mining;333;Enchanting;;1;11137:2,6037:1;;0
+C;r13846;Enchant Bracer - Greater Spirit;333;Enchanting;;1;11137:1,11174:1;;0
+C;r13858;Enchant Chest - Superior Stamina;333;Enchanting;;1;11137:3;;0
+C;r13868;Enchant Gloves - Advanced Herbalism;333;Enchanting;;1;11137:2,8838:1;;0
+C;r13882;Enchant Cloak - Lesser Agility;333;Enchanting;;1;11174:1;;0
+C;r13887;Enchant Gloves - Strength;333;Enchanting;;1;11137:2,11174:1;;0
+C;r13890;Enchant Boots - Minor Speed;333;Enchanting;;1;11174:1,11177:1,7909:1;;0
+C;r13898;Enchant Weapon - Fiery Weapon;333;Enchanting;;1;11177:2,7078:1;;0
+C;r13905;Enchant Shield - Greater Spirit;333;Enchanting;;1;11174:2,11176:1;;0
+C;r13915;Enchant Weapon - Demonslaying;333;Enchanting;;1;11176:1,11177:1,9224:1;;0
+C;r13917;Enchant Chest - Superior Intellect;333;Enchanting;;1;11175:1;;0
+C;r13931;Enchant Bracer - Deflection;333;Enchanting;;1;11174:2,11176:1;;0
+C;r13933;Enchant Shield - Frost Resistance;333;Enchanting;;1;11178:1,3829:1;;0
+C;r13935;Enchant Boots - Agility;333;Enchanting;;1;11175:1;;0
+C;r13937;Enchant 2H Weapon - Greater Impact;333;Enchanting;;1;11176:1,11178:1;;0
+C;r13939;Enchant Bracer - Greater Strength;333;Enchanting;;1;11174:2,11176:1;;0
+C;r13941;Enchant Chest - Stats;333;Enchanting;;1;11175:1,11176:1,11178:1;;0
+C;r13943;Enchant Weapon - Greater Striking;333;Enchanting;;1;11175:1,11178:1;;0
+C;r13945;Enchant Bracer - Greater Stamina;333;Enchanting;;1;11176:3;;0
+C;r13947;Enchant Gloves - Riding Skill;333;Enchanting;;1;11176:2,11178:1;;0
+C;r13948;Enchant Gloves - Minor Haste;333;Enchanting;;1;11178:1,8153:1;;0
+C;r14293;Lesser Magic Wand;333;Enchanting;11287;1;10938:1,4470:1;73:optimal;1
+C;r14807;Greater Magic Wand;333;Enchanting;11288;1;10938:2,4470:1;73:optimal;1
+C;r14809;Lesser Mystic Wand;333;Enchanting;11289;1;11134:1,11291:1;;0
+C;r14810;Greater Mystic Wand;333;Enchanting;217287;1;11134:1,11137:1,11291:1;;0
+C;r15596;Smoking Heart of the Mountain;333;Enchanting;11811;1;11382:1,14343:3,7078:1;;0
+C;r17180;Enchanted Thorium;333;Enchanting;12655;1;11176:3,12359:1;;0
+C;r17181;Enchanted Leather;333;Enchanting;12810;1;16202:1,8170:1;;0
+C;r18401;Bolt of Runecloth;197;Tailoring;14048;1;14047:5;;0
+C;r18402;Runecloth Belt;197;Tailoring;13856;1;14048:3,14341:1;;0
+C;r18403;Frostweave Tunic;197;Tailoring;13869;1;14048:5,14341:1,7079:2;;0
+C;r18404;Frostweave Robe;197;Tailoring;13868;1;14048:5,14341:1,7079:2;;0
+C;r18405;Runecloth Bag;197;Tailoring;14046;1;14048:5,14341:1,249409:2,249430:4,8170:2;;0
+C;r18406;Runecloth Robe;197;Tailoring;13858;1;14048:5,14227:1,14341:1;;0
+C;r18407;Runecloth Tunic;197;Tailoring;13857;1;14048:5,14227:1,14341:1;;0
+C;r18408;Cindercloth Vest;197;Tailoring;14042;1;14048:5,14341:1,7077:3;;0
+C;r18409;Runecloth Cloak;197;Tailoring;13860;1;14048:4,14227:1,14341:1;;0
+C;r18410;Ghostweave Belt;197;Tailoring;14143;1;14048:3,14227:1,14341:1,9210:2;;0
+C;r18411;Frostweave Gloves;197;Tailoring;13870;1;14048:3,14341:1,7080:1;;0
+C;r18412;Cindercloth Gloves;197;Tailoring;14043;1;14048:4,14341:1,7077:3;;0
+C;r18413;Ghostweave Gloves;197;Tailoring;14142;1;14048:4,14227:1,14341:1,9210:2;;0
+C;r18414;Brightcloth Robe;197;Tailoring;14100;1;14048:5,14341:1,3577:2;;0
+C;r18415;Brightcloth Gloves;197;Tailoring;14101;1;14048:4,14341:1,3577:2;;0
+C;r18416;Ghostweave Vest;197;Tailoring;14141;1;14048:6,14227:1,14341:1,9210:4;;0
+C;r18417;Runecloth Gloves;197;Tailoring;13863;1;14048:4,14341:1,8170:4;;0
+C;r18418;Cindercloth Cloak;197;Tailoring;14044;1;14048:5,14341:1,7078:1;;0
+C;r18419;Felcloth Pants;197;Tailoring;14107;1;14048:5,14256:4,14341:1;;0
+C;r18420;Brightcloth Cloak;197;Tailoring;14103;1;14048:4,14341:1,3577:2;;0
+C;r18421;Wizardweave Leggings;197;Tailoring;14132;1;11176:1,14048:6,14341:1;;0
+C;r18422;Cloak of Fire;197;Tailoring;14134;1;14048:6,14341:1,7068:4,7077:4,7078:4;;0
+C;r18423;Runecloth Boots;197;Tailoring;13864;1;14048:4,14227:2,14341:1,8170:4;;0
+C;r18424;Frostweave Pants;197;Tailoring;13871;1;14048:6,14341:1,7080:1;;0
+C;r18434;Cindercloth Pants;197;Tailoring;14045;1;14048:6,14341:1,7078:1;;0
+C;r18436;Robe of Winter Night;197;Tailoring;14136;1;12808:4,14048:10,14256:12,14341:1,7080:4;;0
+C;r18437;Felcloth Boots;197;Tailoring;14108;1;14048:6,14256:4,14341:1,8170:4;;0
+C;r18438;Runecloth Pants;197;Tailoring;13865;1;14048:6,14227:2,14341:1;;0
+C;r18439;Brightcloth Pants;197;Tailoring;14104;1;14048:6,14227:1,14341:1,3577:4;;0
+C;r18440;Mooncloth Leggings;197;Tailoring;14137;1;14048:6,14341:1,14342:4;;0
+C;r18441;Ghostweave Pants;197;Tailoring;14144;1;14048:6,14341:1,9210:4;;0
+C;r18442;Felcloth Hood;197;Tailoring;14111;1;14048:5,14256:4,14341:1;;0
+C;r18444;Runecloth Headband;197;Tailoring;13866;1;14048:4,14227:2,14341:1;;0
+C;r18445;Mooncloth Bag;197;Tailoring;14155;1;14048:4,14341:1,14342:1,249409:4,249430:2,249431:10;;0
+C;r18446;Wizardweave Robe;197;Tailoring;14128;1;11176:2,14048:8,14341:1;;0
+C;r18447;Mooncloth Vest;197;Tailoring;14138;1;14048:6,14341:1,14342:4;;0
+C;r18448;Mooncloth Shoulders;197;Tailoring;14139;1;14048:5,14341:1,14342:5;;0
+C;r18449;Runecloth Shoulders;197;Tailoring;13867;1;14048:7,14227:2,14341:1,8170:4;;0
+C;r18450;Wizardweave Turban;197;Tailoring;14130;1;11176:4,14048:6,14341:1,7910:1;;0
+C;r18451;Felcloth Robe;197;Tailoring;14106;1;12662:4,14048:8,14256:8,14341:2;;0
+C;r18452;Mooncloth Circlet;197;Tailoring;14140;1;12800:1,12810:2,14048:4,14341:2,14342:6;;0
+C;r18453;Felcloth Shoulders;197;Tailoring;14112;1;12662:4,14048:7,14256:6,14341:2,8170:4;;0
+C;r18454;Gloves of Spell Mastery;197;Tailoring;14146;1;12364:4,12810:6,13926:4,14048:10,14341:2,14342:8,249431:10,9210:8;;0
+C;r18455;Bottomless Bag;197;Tailoring;14156;1;14048:8,14341:2,14342:12,14344:2,249428:5,249429:5,249431:8;;0
+C;r18456;Truefaith Vestments;197;Tailoring;14154;1;12811:2,13926:2,14048:12,14341:2,14342:8,249431:10,9210:8;;0
+C;r18457;Robe of the Archmage;197;Tailoring;14152;1;14048:12,14341:2,249431:10,7076:8,7078:8,7080:8,7082:8;;0
+C;r18458;Robe of the Void;197;Tailoring;14153;1;12662:20,12808:8,14048:12,14256:40,14341:2,249431:10,7078:8;;0
+C;r18560;Mooncloth;197;Tailoring;14342;1;14256:2;;0
+C;r18629;Runecloth Bandage;129;First Aid;14529;1;14047:1;;0
+C;r18630;Heavy Runecloth Bandage;129;First Aid;14530;1;14047:2;;0
+C;r19435;Mooncloth Boots;197;Tailoring;15802;1;14048:6,14341:1,14342:4,7971:2;;0
+C;r20008;Enchant Bracer - Greater Intellect;333;Enchanting;;1;16202:2;;0
+C;r20009;Enchant Bracer - Superior Spirit;333;Enchanting;;1;11176:7,16202:2;;0
+C;r20010;Enchant Bracer - Superior Strength;333;Enchanting;;1;16203:6,16204:6;;0
+C;r20011;Enchant Bracer - Superior Stamina;333;Enchanting;;1;16204:15;;0
+C;r20012;Enchant Gloves - Greater Agility;333;Enchanting;;1;16202:2,16204:2;;0
+C;r20013;Enchant Gloves - Greater Strength;333;Enchanting;;1;16203:4,16204:4;;0
+C;r20014;Enchant Cloak - Greater Resistance;333;Enchanting;;1;16202:1,7075:1,7077:1,7079:1,7081:1,7972:1;;0
+C;r20015;Enchant Cloak - Superior Defense;333;Enchanting;;1;16204:8;;0
+C;r20016;Enchant Shield - Superior Spirit;333;Enchanting;;1;16203:2,16204:4;;0
+C;r20017;Enchant Shield - Greater Stamina;333;Enchanting;;1;11176:6;;0
+C;r20020;Enchant Boots - Greater Stamina;333;Enchanting;;1;11176:6;;0
+C;r20023;Enchant Boots - Greater Agility;333;Enchanting;;1;16203:8;;0
+C;r20024;Enchant Boots - Spirit;333;Enchanting;;1;16202:1,16203:2;;0
+C;r20025;Enchant Chest - Greater Stats;333;Enchanting;;1;14344:4,16203:10,16204:15;;0
+C;r20026;Enchant Chest - Major Stamina;333;Enchanting;;1;14343:1,16204:6;;0
+C;r20028;Enchant Chest - Major Intellect;333;Enchanting;;1;14343:1,16203:3;;0
+C;r20029;Enchant Weapon - Icy Chill;333;Enchanting;;1;13467:1,14343:4,7080:1,7082:1;;0
+C;r20030;Enchant 2H Weapon - Superior Impact;333;Enchanting;;1;14344:4,16204:10;;0
+C;r20031;Enchant Weapon - Superior Striking;333;Enchanting;;1;14344:2,16203:10;;0
+C;r20032;Enchant Weapon - Lifestealing;333;Enchanting;;1;12803:6,12808:6,14344:6;;0
+C;r20033;Enchant Weapon - Unholy Weapon;333;Enchanting;;1;12808:4,14344:4;;0
+C;r20034;Enchant Weapon - Crusader;333;Enchanting;;1;12811:2,14344:4;;0
+C;r20035;Enchant 2H Weapon - Major Spirit;333;Enchanting;;1;14344:2,16203:12;;0
+C;r20036;Enchant 2H Weapon - Major Intellect;333;Enchanting;;1;14344:2,16203:12;;0
+C;r20051;Runed Arcanite Rod;333;Enchanting;16207;1;13926:1,14343:4,14344:2,16203:4,16204:10,16206:1;;0
+C;r20848;Flarecore Mantle;197;Tailoring;16980;1;12810:6,14048:12,14341:2,17010:4,17011:4;;0
+C;r20849;Flarecore Gloves;197;Tailoring;16979;1;12810:2,14048:8,14341:2,17010:6,7078:4;;0
+C;r21931;Enchant Weapon - Winter's Might;333;Enchanting;;1;11135:1,11137:1,11139:1,3819:1;;0
+C;r21945;Green Holiday Shirt;197;Tailoring;17723;1;2605:4,4291:1,4305:5;;0
+C;r22749;Enchant Weapon - Spell Power;333;Enchanting;;1;13926:2,14344:4,16203:12,7078:4,7080:4,7082:4;;0
+C;r22750;Enchant Weapon - Healing Power;333;Enchanting;;1;12803:6,12811:1,14344:4,16203:8,7080:6;;0
+C;r22759;Flarecore Wraps;197;Tailoring;18263;1;12810:6,14341:4,14342:6,17010:8,7078:2;;0
+C;r22813;Gordok Ogre Suit;197;Tailoring;18258;1;14048:2,14341:1,18240:1,8170:4;;0
+C;r22866;Belt of the Archmage;197;Tailoring;18405;1;14048:16,14341:6,14342:8,14344:4,249431:10,7078:10,7080:10,9210:8;;0
+C;r22867;Felcloth Gloves;197;Tailoring;18407;1;12662:6,12808:8,14048:12,14256:20,14341:2;;0
+C;r22868;Inferno Gloves;197;Tailoring;18408;1;14048:12,14341:2,7078:10,7910:2;;0
+C;r22869;Mooncloth Gloves;197;Tailoring;18409;1;13926:2,14048:12,14341:2,14342:6;;0
+C;r22870;Cloak of Warding;197;Tailoring;18413;1;12360:1,12809:4,14048:12,14341:2;;0
+C;r22902;Mooncloth Robe;197;Tailoring;18486;1;13926:2,14048:6,14341:2,14342:4;;0
+C;r23662;Wisdom of the Timbermaw;197;Tailoring;19047;1;12803:3,14048:8,14227:2,7076:3;;0
+C;r23663;Mantle of the Timbermaw;197;Tailoring;19050;1;12803:5,14227:2,14342:5,7076:5;;0
+C;r23664;Argent Boots;197;Tailoring;19056;1;12809:2,12810:4,13926:2,14048:6,14227:2;;0
+C;r23665;Argent Shoulders;197;Tailoring;19059;1;12809:2,14227:2,14342:5;;0
+C;r23666;Flarecore Robe;197;Tailoring;19156;1;14227:4,14342:10,17010:2,17011:3,7078:6;;0
+C;r23667;Flarecore Leggings;197;Tailoring;19165;1;14227:4,14342:8,17010:5,17011:3,7078:10;;0
+C;r23787;Powerful Anti-Venom;129;First Aid;19440;3;19441:1;;0
+C;r23799;Enchant Weapon - Strength;333;Enchanting;;1;14344:6,16203:6,16204:4,7076:2;;0
+C;r23800;Enchant Weapon - Agility;333;Enchanting;;1;14344:6,16203:6,16204:4,7082:2;;0
+C;r23801;Enchant Bracer - Mana Regeneration;333;Enchanting;;1;16203:4,16204:16,7080:2;;0
+C;r23802;Enchant Bracer - Healing Power;333;Enchanting;;1;12803:6,14344:2,16203:4,16204:20;;0
+C;r23803;Enchant Weapon - Mighty Spirit;333;Enchanting;;1;14344:10,16203:8,16204:15;;0
+C;r23804;Enchant Weapon - Mighty Intellect;333;Enchanting;;1;14344:15,16203:12,16204:20;;0
+C;r2385;Brown Linen Vest;197;Tailoring;2568;1;2320:1,2996:1;63:easy;1
+C;r2386;Linen Boots;197;Tailoring;2569;1;2318:1,2320:1,2996:3;63:optimal;1
+C;r2387;Linen Cloak;197;Tailoring;2570;1;2320:1,2996:1;63:trivial;1
+C;r2389;Red Linen Robe;197;Tailoring;2572;1;2320:2,2604:2,2996:3;;0
+C;r2392;Red Linen Shirt;197;Tailoring;2575;1;2320:1,2604:1,2996:2;63:medium;1
+C;r2393;White Linen Shirt;197;Tailoring;2576;1;2320:1,2324:1,2996:1;63:trivial;1
+C;r2394;Blue Linen Shirt;197;Tailoring;2577;1;2320:1,2996:2,6260:1;63:medium;1
+C;r2395;Barbaric Linen Vest;197;Tailoring;2578;1;2318:1,2321:1,2996:4;63:optimal;1
+C;r2396;Green Linen Shirt;197;Tailoring;2579;1;2321:1,2605:1,2996:3;63:optimal;1
+C;r2397;Reinforced Linen Cape;197;Tailoring;2580;1;2320:3,2996:2;63:medium;1
+C;r2399;Green Woolen Vest;197;Tailoring;2582;1;2321:2,2605:1,2997:2;63:optimal;1
+C;r2401;Woolen Boots;197;Tailoring;2583;1;2318:2,2321:2,2997:4;;0
+C;r2402;Woolen Cape;197;Tailoring;2584;1;2321:1,2997:1;63:optimal;1
+C;r2403;Gray Woolen Robe;197;Tailoring;2585;1;2321:3,2997:4,4340:1;;0
+C;r2406;Gray Woolen Shirt;197;Tailoring;2587;1;2321:1,2997:2,4340:1;;0
+C;r24091;Bloodvine Vest;197;Tailoring;19682;1;12804:4,14048:4,14227:2,14342:3,19726:5;;0
+C;r24092;Bloodvine Leggings;197;Tailoring;19683;1;12804:4,14048:4,14227:2,14342:4,19726:4;;0
+C;r24093;Bloodvine Boots;197;Tailoring;19684;1;12810:4,14048:4,14227:4,14342:3,19726:3;;0
+C;r24901;Runed Stygian Leggings;197;Tailoring;20538;1;14048:6,14227:2,14256:6,20520:8;;0
+C;r24902;Runed Stygian Belt;197;Tailoring;20539;1;12810:2,14048:2,14227:2,14256:2,20520:6;;0
+C;r24903;Runed Stygian Boots;197;Tailoring;20537;1;12810:2,14048:4,14227:2,14256:4,20520:6;;0
+C;r25072;Enchant Gloves - Threat;333;Enchanting;;1;14344:6,18512:8,20725:4;;0
+C;r25073;Enchant Gloves - Shadow Power;333;Enchanting;;1;12808:6,14344:10,20725:3;;0
+C;r25074;Enchant Gloves - Frost Power;333;Enchanting;;1;14344:10,20725:3,7080:4;;0
+C;r25078;Enchant Gloves - Fire Power;333;Enchanting;;1;14344:10,20725:2,7078:4;;0
+C;r25079;Enchant Gloves - Healing Power;333;Enchanting;;1;12811:1,14344:8,20725:3;;0
+C;r25080;Enchant Gloves - Superior Agility;333;Enchanting;;1;14344:8,20725:3,7082:4;;0
+C;r25081;Enchant Cloak - Greater Fire Resistance;333;Enchanting;;1;14344:8,20725:3,7078:4;;0
+C;r25082;Enchant Cloak - Greater Nature Resistance;333;Enchanting;;1;12803:4,14344:8,20725:2;;0
+C;r25083;Enchant Cloak - Stealth;333;Enchanting;;1;13468:2,14344:8,20725:3;;0
+C;r25084;Enchant Cloak - Subtlety;333;Enchanting;;1;11754:2,14344:6,20725:4;;0
+C;r25086;Enchant Cloak - Dodge;333;Enchanting;;1;12809:8,14344:8,20725:3;;0
+C;r25124;Minor Wizard Oil;333;Enchanting;20744;1;10940:1,17034:1,3371:1;73:trivial;1
+C;r25125;Minor Mana Oil;333;Enchanting;20745;1;11083:1,17034:2,3372:1;;0
+C;r25126;Lesser Wizard Oil;333;Enchanting;20746;1;11137:1,17035:2,3372:1;;0
+C;r25127;Lesser Mana Oil;333;Enchanting;20747;1;11176:1,8831:1,8925:1;;0
+C;r25128;Wizard Oil;333;Enchanting;20750;1;16204:3,4625:2,8925:1;;0
+C;r25129;Brilliant Wizard Oil;333;Enchanting;20749;1;14344:2,18256:1,4625:3;;0
+C;r25130;Brilliant Mana Oil;333;Enchanting;20748;1;14344:2,18256:1,8831:3;;0
+C;r26085;Soul Pouch;197;Tailoring;21340;1;14048:6,14341:1,7972:2,8170:4;;0
+C;r26086;Felcloth Bag;197;Tailoring;21341;1;12810:6,14227:4,14256:12,20520:2;;0
+C;r26087;Core Felcloth Bag;197;Tailoring;21342;1;14227:4,14256:20,17012:16,19726:8,7078:4;;0
+C;r26403;Festival Dress;197;Tailoring;21154;1;14048:4,14341:1,2604:2,4625:2;;0
+C;r26407;Festival Suit;197;Tailoring;21542;1;14048:4,14341:1,2604:2,4625:2;;0
+C;r27658;Enchanted Mageweave Pouch;197;Tailoring;22246;1;11137:4,4339:4,8343:2;;0
+C;r27659;Enchanted Runecloth Bag;197;Tailoring;22248;1;14048:5,14341:2,16203:2;;0
+C;r27660;Big Bag of Enchantment;197;Tailoring;22249;1;12810:4,14048:6,14227:4,14344:4;;0
+C;r27724;Cenarion Herb Bag;197;Tailoring;22251;1;11040:8,14048:5,14341:2,8831:10;;0
+C;r27725;Satchel of Cenarius;197;Tailoring;22252;1;13468:1,14048:6,14227:4,14342:2;;0
+C;r27837;Enchant 2H Weapon - Agility;333;Enchanting;;1;14344:10,16203:6,16204:14,7082:4;;0
+C;r28205;Glacial Gloves;197;Tailoring;22654;1;14048:4,14227:4,22682:5,7080:4;;0
+C;r28207;Glacial Vest;197;Tailoring;22652;1;14048:8,14227:8,22682:7,7080:6;;0
+C;r28208;Glacial Cloak;197;Tailoring;22658;1;14048:4,14227:4,22682:5,7080:2;;0
+C;r28209;Glacial Wrists;197;Tailoring;22655;1;14048:2,14227:4,22682:4,7080:2;;0
+C;r28210;Gaea's Embrace;197;Tailoring;22660;1;12803:4,14227:4,14342:2,19726:1;;0
+C;r28480;Sylvan Vest;197;Tailoring;22756;1;12803:2,14048:4,14227:2,19726:2;;0
+C;r28481;Sylvan Crown;197;Tailoring;22757;1;12803:2,14048:4,14227:2,14342:2;;0
+C;r28482;Sylvan Shoulders;197;Tailoring;22758;1;12803:4,14048:2,14227:2;;0
+C;r2963;Bolt of Linen Cloth;197;Tailoring;2996;1;2589:2;63:trivial;1
+C;r2964;Bolt of Woolen Cloth;197;Tailoring;2997;1;2592:3;63:optimal;1
+C;r30021;Crystal Infused Bandage;129;First Aid;23684;4;14047:10,23567:1;;0
+C;r3275;Linen Bandage;129;First Aid;1251;1;2589:1;1:optimal;1
+C;r3276;Heavy Linen Bandage;129;First Aid;2581;1;2589:2;;0
+C;r3277;Wool Bandage;129;First Aid;3530;1;2592:1;;0
+C;r3278;Heavy Wool Bandage;129;First Aid;3531;1;2592:2;;0
+C;r3755;Linen Bag;197;Tailoring;4238;1;2320:3,2996:3;63:easy;1
+C;r3757;Woolen Bag;197;Tailoring;4240;1;2321:1,2997:3;63:optimal;1
+C;r3758;Green Woolen Bag;197;Tailoring;4241;1;2321:1,2605:1,2997:5;;0
+C;r3813;Small Silk Pack;197;Tailoring;4245;1;2321:3,4234:2,4305:3;;0
+C;r3839;Bolt of Silk Cloth;197;Tailoring;4305;1;4306:4;;0
+C;r3840;Heavy Linen Gloves;197;Tailoring;4307;1;2320:1,2996:2;63:medium;1
+C;r3841;Green Linen Bracers;197;Tailoring;4308;1;2320:2,2605:1,2996:3;63:medium;1
+C;r3842;Handstitched Linen Britches;197;Tailoring;4309;1;2321:2,2996:4;63:optimal;1
+C;r3843;Heavy Woolen Gloves;197;Tailoring;4310;1;2321:1,2997:3;63:optimal;1
+C;r3844;Heavy Woolen Cloak;197;Tailoring;4311;1;2321:2,2997:3,5498:2;;0
+C;r3845;Soft-soled Linen Boots;197;Tailoring;4312;1;2318:2,2321:1,2996:5;63:optimal;1
+C;r3847;Red Woolen Boots;197;Tailoring;4313;1;2318:2,2321:1,2604:2,2997:4;;0
+C;r3848;Double-stitched Woolen Shoulders;197;Tailoring;4314;1;2321:2,2997:3;;0
+C;r3849;Reinforced Woolen Shoulders;197;Tailoring;4315;1;2319:2,2321:2,2997:6;;0
+C;r3850;Heavy Woolen Pants;197;Tailoring;4316;1;2321:4,2997:5;;0
+C;r3851;Phoenix Pants;197;Tailoring;4317;1;2321:3,2997:6,5500:1;;0
+C;r3852;Gloves of Meditation;197;Tailoring;4318;1;2321:3,2997:4,3383:1;;0
+C;r3854;Azure Silk Gloves;197;Tailoring;4319;1;2321:2,4234:2,4305:3,6260:2;;0
+C;r3855;Spidersilk Boots;197;Tailoring;4320;1;2319:4,3182:4,4305:2,5500:1;;0
+C;r3856;Spider Silk Slippers;197;Tailoring;4321;1;2321:2,3182:1,4305:3;;0
+C;r3857;Enchanter's Cowl;197;Tailoring;4322;1;2321:2,4305:3,4337:2;;0
+C;r3858;Shadow Hood;197;Tailoring;4323;1;3824:1,4291:1,4305:4;;0
+C;r3859;Azure Silk Vest;197;Tailoring;4324;1;4305:5,6260:4;;0
+C;r3860;Boots of the Enchanter;197;Tailoring;4325;1;4291:1,4305:4,4337:2;;0
+C;r3861;Long Silken Cloak;197;Tailoring;4326;1;3827:1,4291:1,4305:4;;0
+C;r3862;Icy Cloak;197;Tailoring;4327;1;3829:1,4291:2,4337:2,4339:3;;0
+C;r3863;Spider Belt;197;Tailoring;4328;1;4305:4,4337:2,7071:1;;0
+C;r3864;Star Belt;197;Tailoring;4329;1;3864:1,4234:4,4291:1,4339:4,7071:1;;0
+C;r3865;Bolt of Mageweave;197;Tailoring;4339;1;4338:5;;0
+C;r3866;Stylish Red Shirt;197;Tailoring;4330;1;2321:1,2604:2,2997:3;;0
+C;r3868;Phoenix Gloves;197;Tailoring;4331;1;2321:4,2324:2,2997:4,5500:1;;0
+C;r3869;Bright Yellow Shirt;197;Tailoring;4332;1;2321:1,4305:1,4341:1;;0
+C;r3870;Dark Silk Shirt;197;Tailoring;4333;1;2321:1,4305:2,4340:2;;0
+C;r3871;Formal White Shirt;197;Tailoring;4334;1;2321:1,2324:2,4305:3;;0
+C;r3872;Rich Purple Silk Shirt;197;Tailoring;4335;1;4291:1,4305:4,4342:1;;0
+C;r3873;Black Swashbuckler's Shirt;197;Tailoring;4336;1;2325:1,4291:1,4305:5;;0
+C;r3914;Brown Linen Pants;197;Tailoring;4343;1;2320:1,2996:2;63:medium;1
+C;r3915;Brown Linen Shirt;197;Tailoring;4344;1;2320:1,2996:1;63:trivial;1
+C;r428424;Phoenix Bindings;197;Tailoring;210781;1;2321:2,2997:6,814:2;;0
+C;r429351;Extraplanar Spidersilk Boots;197;Tailoring;210795;1;211422:1,4320:1;;0
+C;r430409;Blackfathom Mana Oil;333;Enchanting;211848;1;10939:1,10940:5,3372:1;;0
+C;r435481;Enchant Weapon - Dismantle;333;Enchanting;;1;11174:4,11177:2,5637:2;;0
+C;r435610;Gneuro-Linked Arcano-Filament Monocle;197;Tailoring;215111;1;11137:10,213369:1,213372:1,213379:5,4339:10;;0
+C;r435827;Hyperconductive Arcano-Filament;197;Tailoring;213379;1;213378:5,4339:2,8343:5;;0
+C;r435841;Invoker's Cord;197;Tailoring;215366;1;1210:1,2321:1,4305:3,4340:1;;0
+C;r435848;Invoker's Mantle;197;Tailoring;215365;1;2321:1,4305:4,4340:4,6260:4;;0
+C;r435903;Enchant Chest - Retricutioner;333;Enchanting;;1;11176:2,11177:1;;0
+C;r439085;Crimson Silk Robe;197;Tailoring;217245;1;2604:4,3827:2,4291:1,4305:8,7068:4;;0
+C;r439086;Black Mageweave Vest;197;Tailoring;217246;1;4291:3,4339:2;;0
+C;r439088;Black Mageweave Leggings;197;Tailoring;217247;1;4291:3,4339:2;;0
+C;r439091;Earthen Silk Belt;197;Tailoring;217248;1;4234:4,4291:2,4305:5,7067:4,7071:1;;0
+C;r439093;Crimson Silk Shoulders;197;Tailoring;217250;1;2604:2,4291:2,4305:5,6371:2;;0
+C;r439094;Long Silken Cloak;197;Tailoring;217252;1;3827:1,4291:1,4305:4;;0
+C;r439097;Boots of the Enchanter;197;Tailoring;217253;1;4291:1,4305:4,4337:2;;0
+C;r439098;Crimson Silk Belt;197;Tailoring;217255;1;2604:2,4291:1,4305:4,7071:1;;0
+C;r439100;Earthen Vest;197;Tailoring;217256;1;2321:2,4305:3,7067:1;;0
+C;r439102;Enchanter's Cowl;197;Tailoring;217257;1;2321:2,4305:3,4337:2;;0
+C;r439134;Greater Mystic Wand;333;Enchanting;217287;1;11135:1,11137:1,11291:1;;0
+C;r439156;Sigil of Innovation;333;Enchanting;217308;1;11137:5;;0
+C;r446193;Fractured Mind Pauldrons;197;Tailoring;220750;1;14048:8,14256:8,220688:1,221021:10;;0
+C;r446194;Mantle of Insanity;197;Tailoring;220749;1;12803:4,14048:10,220688:1,221021:10;;0
+C;r446195;Shoulderpads of the Deranged;197;Tailoring;220751;1;14048:3,14256:6,220688:1,221021:10,7080:1;;0
+C;r446243;Sigil of Living Dreams;333;Enchanting;221028;1;11176:5;;0
+C;r448624;Scroll of Spatial Mending;333;Enchanting;220792;1;10940:4,4470:1;;0
+C;r44950;Green Winter Clothes;197;Tailoring;34087;1;14048:4,14341:1,2605:2,2997:1;;0
+C;r44958;Red Winter Clothes;197;Tailoring;34085;1;14048:4,14341:1,2604:2,2997:1;;0
+C;r461692;Synthetic Gordok Ogre Suit;197;Tailoring;227855;1;14048:2,14341:1,18240:1,8170:4;;0
+C;r461708;Incandescent Mooncloth Robe;197;Tailoring;227861;1;13926:2,14048:6,14341:2,14342:4;;0
+C;r461727;Leather-Reinforced Runecloth Bag;197;Tailoring;227844;1;14048:5,14341:1,15407:1,8170:2;;0
+C;r461747;Incandescent Mooncloth Vest;197;Tailoring;227860;1;14048:6,14341:1,14342:4;;0
+C;r461750;Incandescent Mooncloth Circlet;197;Tailoring;227863;1;12800:1,12810:2,14048:4,14341:2,14342:6;;0
+C;r461752;Incandescent Mooncloth Leggings;197;Tailoring;227864;1;14048:6,14341:1,14342:4;;0
+C;r462282;Embroidered Belt of the Archmage;197;Tailoring;228476;1;14048:16,14341:6,14342:10,14344:6,7078:12,7080:12,9210:10;;0
+C;r463866;Sigil of Flowing Waters;333;Enchanting;228978;1;16204:1;;0
+C;r463869;Conductive Shield Coating;333;Enchanting;228980;1;16204:2,4625:1,8925:1;;0
+C;r463871;Enchant Shield - Law of Nature;333;Enchanting;;1;12811:1,14344:4,16203:12,7076:1,7078:4,7080:4;;0
+C;r463972;Bottomless Bag;197;Tailoring;228994;1;14048:8,14341:2,14342:12,14344:2,17012:2;;0
+C;r470349;Dense Runecloth Bandage;129;First Aid;232433;1;14530:2;;0
+C;r471400;Magnificent Trollshine;333;Enchanting;232611;1;14344:2,18256:1,8151:3,8152:3;;0
+C;r6521;Pearl-clasped Cloak;197;Tailoring;5542;1;2321:2,2997:3,5498:1;;0
+C;r6686;Red Linen Bag;197;Tailoring;5762;1;2321:1,2604:1,2996:4;63:optimal;1
+C;r6688;Red Woolen Bag;197;Tailoring;5763;1;2321:1,2604:1,2997:5;;0
+C;r6690;Lesser Wizard's Robe;197;Tailoring;5766;1;2321:2,3182:2,4305:2;;0
+C;r6692;Robes of Arcana;197;Tailoring;5770;1;2321:2,3182:2,4305:4;;0
+C;r6693;Green Silk Pack;197;Tailoring;5764;1;2321:3,2605:1,4234:3,4305:5;;0
+C;r6695;Black Silk Pack;197;Tailoring;5765;1;2321:4,2325:1,4305:6;;0
+C;r7418;Enchant Bracer - Inferior Stamina;333;Enchanting;;1;247786:1;73:trivial;1
+C;r7420;Enchant Chest - Inferior Stamina;333;Enchanting;;2;10940:1;73:medium;1
+C;r7421;Runed Copper Rod;333;Enchanting;6218;1;247786:1,6217:1;73:trivial;1
+C;r7426;Enchant Chest - Minor Absorption;333;Enchanting;;1;10938:1;73:optimal;1
+C;r7428;Enchant Bracer - Minor Deflect;333;Enchanting;;1;10938:1;73:optimal;1
+C;r7443;Enchant Chest - Minor Intellect;333;Enchanting;;1;10938:1;73:optimal;1
+C;r7454;Enchant Cloak - Minor Resistance;333;Enchanting;;1;10938:1,10940:1;73:optimal;1
+C;r7457;Enchant Bracer - Minor Stamina;333;Enchanting;;1;10940:2;73:optimal;1
+C;r7623;Brown Linen Robe;197;Tailoring;6238;1;2320:1,2996:3;63:medium;1
+C;r7624;White Linen Robe;197;Tailoring;6241;1;2320:1,2324:1,2996:3;63:medium;1
+C;r7629;Red Linen Vest;197;Tailoring;6239;1;2320:1,2604:1,2996:3;;0
+C;r7630;Blue Linen Vest;197;Tailoring;6240;1;2320:1,2996:3,6260:1;63:medium;1
+C;r7633;Blue Linen Robe;197;Tailoring;6242;1;2320:2,2996:4,6260:2;63:optimal;1
+C;r7636;Green Woolen Robe;197;Tailoring;6243;1;2321:2,2605:1,2997:3;;0
+C;r7639;Blue Overalls;197;Tailoring;6263;1;2321:2,2997:4,6260:2;;0
+C;r7643;Greater Adept's Robe;197;Tailoring;6264;1;2321:3,2604:3,2997:5;;0
+C;r7745;Enchant 2H Weapon - Minor Impact;333;Enchanting;;1;10940:1,10978:1;;0
+C;r7748;Enchant Chest - Lesser Stamina;333;Enchanting;;1;10938:1,10940:1;73:optimal;1
+```
+
+### Notes (optional) / Anmerkungen (optional)
+
+_No response_

@@ -1,0 +1,239 @@
+### Data / Daten
+
+```text
+RMPART;1/1
+RMDATA;1;enUS;1.60.1.71309;1.5.5
+T;3033;Turak Runetotem;Thunder Bluff;1456;0.7644;0.2760;Horde;
+S;3033;Barkskin;unavailable;12600;;;44;;
+S;3033;Bash;unavailable;14400;;;46;;
+S;3033;Challenging Roar;unavailable;4050;;;28;;
+S;3033;Claw;unavailable;23400;;;58;;
+S;3033;Cower;unavailable;20700;;;52;;
+S;3033;Dash;unavailable;14400;;;46;;
+S;3033;Demoralizing Roar;unavailable;20700;;;52;;
+S;3033;Dire Bear Form;unavailable;9000;;;40;;
+S;3033;Entangling Roots;unavailable;23400;;;58;;
+S;3033;Faerie Fire;unavailable;21600;;;54;;
+S;3033;Feline Grace;unavailable;9000;;;40;;
+S;3033;Ferocious Bite;unavailable;22500;;;56;;
+S;3033;Frenzied Regeneration;unavailable;7200;;;36;;
+S;3033;Healing Touch;unavailable;22500;;;56;;
+S;3033;Hibernate;unavailable;23400;;;58;;
+S;3033;Hurricane;unavailable;25200;;;60;;
+S;3033;Innervate;unavailable;9000;;;40;;
+S;3033;Insect Swarm;unavailable;25200;;;60;;
+S;3033;Lacerate;unavailable;23400;;;58;;
+S;3033;Mark of the Wild;unavailable;25200;;;60;;
+S;3033;Maul;unavailable;23400;;;58;;
+S;3033;Moonfire;unavailable;23400;;;58;;
+S;3033;Nature's Grasp;unavailable;23400;;;58;;
+S;3033;Poised;unavailable;5400;;;32;;
+S;3033;Pounce;unavailable;22500;;;56;;
+S;3033;Primal Bite;unavailable;25200;;;60;;
+S;3033;Prowl;unavailable;25200;;;60;;
+S;3033;Rake;unavailable;21600;;;54;;
+S;3033;Ravage;unavailable;23400;;;58;;
+S;3033;Rebirth;unavailable;25200;;;60;;
+S;3033;Regrowth;unavailable;25200;;;60;;
+S;3033;Rejuvenation;unavailable;23400;;;58;;
+S;3033;Revive;unavailable;25200;;;60;;
+S;3033;Rip;unavailable;25200;;;60;;
+S;3033;Shred;unavailable;21600;;;54;;
+S;3033;Soothe Animal;unavailable;21600;;;54;;
+S;3033;Starfire;unavailable;23400;;;58;;
+S;3033;Swipe;unavailable;21600;;;54;;
+S;3033;Thorns;unavailable;21600;;;54;;
+S;3033;Track Humanoids;unavailable;5400;;;32;;
+S;3033;Tranquility;unavailable;25200;;;60;;
+S;3033;Travel Form;unavailable;4140;;;30;;
+S;3033;Wild Growth;unavailable;25200;;;60;;
+S;3033;Wrath;unavailable;21600;;;54;;
+T;3399;Zamja;Orgrimmar;1454;0.5758;0.5375;Horde;185
+S;3399;Spider Sausage;unavailable;4000;Cooking;200;;17222;
+T;3404;Jandi;Orgrimmar;1454;0.5551;0.3975;Horde;182
+S;3404;Artisan Herbalism;unavailable;50000;Herbalism;200;;;
+S;3404;Expert Herbalism;available;5000;Herbalism;125;;;
+T;3494;Tinkerwiz;The Barrens;1413;0.6271;0.3631;Horde;202
+S;3494;Apprentice Engineer;available;10;;;1;;
+S;3494;Arclight Spanner;unavailable;150;Engineering;50;;6219;
+S;3494;Coarse Blasting Powder;unavailable;250;Engineering;75;;4364;
+S;3494;Coarse Dynamite;unavailable;250;Engineering;75;;4365;
+S;3494;Copper Modulator;unavailable;225;Engineering;65;;4363;
+S;3494;Copper Tube;unavailable;150;Engineering;50;;4361;
+S;3494;Crafted Heavy Shot;unavailable;250;Engineering;75;;8068;
+S;3494;Crude Scope;unavailable;200;Engineering;60;;4405;
+S;3494;Handful of Copper Bolts;unavailable;115;Engineering;30;;4359;
+S;3494;Reagent Bot;unavailable;100;Engineering;20;;279950;
+S;3494;Rough Boomstick;unavailable;150;Engineering;50;;4362;
+S;3494;Rough Copper Bomb;unavailable;130;Engineering;30;;4360;
+T;11870;Archibald;Undercity;1458;0.5719;0.3257;Horde;
+S;11870;Polearms;available;10000;;;20;;
+C;r10840;Mageweave Bandage;129;First Aid;8544;1;4338:1;;0
+C;r10841;Heavy Mageweave Bandage;129;First Aid;8545;1;4338:2;;0
+C;r1225758;Prowler Steak;185;Cooking;238637;2;12202:2,239016:1;;0
+C;r1225759;Filet o' Flank;185;Cooking;238638;2;12203:2,239016:1;;0
+C;r1225760;Sunrise Omelette;185;Cooking;238639;2;12207:2,239016:1;;0
+C;r1225762;Specklefin Feast;185;Cooking;238641;1;12184:4,239017:1,4603:12,6362:3;;0
+C;r1225763;Grand Lobster Banquet;185;Cooking;238642;1;13888:12,239017:1,3404:3,3712:4;;0
+C;r1229737;Basic Campfire;185;Cooking;279981;1;4470:1;0:trivial,127:trivial,140:trivial;1
+C;r1230117;First Aid Kit;129;First Aid;279968;1;1251:3,159:1;;0
+C;r1244431;Minor Healing Potion;129;First Aid;118;1;2447:1,2678:1,3371:1;;0
+C;r1244432;Lesser Healing Potion;129;First Aid;858;1;2450:1,2678:2,3371:1;;0
+C;r1244433;Healing Potion;129;First Aid;929;1;2453:1,2692:1,3372:1;;0
+C;r1244434;Greater Healing Potion;129;First Aid;1710;1;2692:3,3357:1,3372:1;;0
+C;r1244435;Superior Healing Potion;129;First Aid;3928;1;3713:1,8838:1,8925:1;;0
+C;r1244436;Major Healing Potion;129;First Aid;13446;1;13464:1,3713:3,8925:1;;0
+C;r1247741;Spinefin Halibut;185;Cooking;8957;1;8959:1;;0
+C;r1249957;Peace Tea;185;Cooking;249865;1;159:1,2447:2;;0
+C;r1249958;Royal Tea;185;Cooking;249866;1;1179:1,785:2;;0
+C;r1249959;Root Tea;185;Cooking;249867;1;1205:1,3357:2;;0
+C;r1249960;Triage Tea;185;Cooking;249868;1;1708:1,3818:2;;0
+C;r1249961;Sunny Tea;185;Cooking;249869;1;1645:1,8838:2;;0
+C;r1249962;Sage's Tea;185;Cooking;249870;1;13465:2,8766:1;;0
+C;r1249963;Venomous Smoothie;185;Cooking;249871;1;1475:1,159:1,2678:1;;0
+C;r1249964;Slimy Smoothie;185;Cooking;249872;1;1179:1,2678:2,3174:1;;0
+C;r1249965;Mrrggl Smrrthle;185;Cooking;249873;1;1205:1,1468:1,2692:2;;0
+C;r1249966;Calcified Smoothie;185;Cooking;249874;1;1708:1,2692:3,5637:1;;0
+C;r1249967;Spicy Smoothie;185;Cooking;249875;1;1645:1,3713:3,4402:1;;0
+C;r1249968;Wicked Smoothie;185;Cooking;249876;1;3713:4,8146:1,8766:1;;0
+C;r1250142;Savory Stag Sliders;185;Cooking;250065;1;2692:3,5471:2;;0
+C;r1250143;Soaring Pamplona;185;Cooking;250066;1;3404:3,3713:3;;0
+C;r1250144;Bat Hachee;185;Cooking;250067;1;12223:3,3713:2;;0
+C;r1250145;Savory Turtle Stew;185;Cooking;250068;1;3712:3,3713:3;;0
+C;r1250146;Flank au Poivre;185;Cooking;250069;1;12203:3,3713:3;;0
+C;r1250147;Bear Bruscitti;185;Cooking;250070;1;3713:3,3730:3;;0
+C;r1250148;Steaming Stag Steak;185;Cooking;250071;1;3713:4,5471:3;;0
+C;r1250149;Swiftstrike Steak;185;Cooking;250072;1;12202:3,3713:2;;0
+C;r1250150;Raging Raptor Ribs;185;Cooking;250073;1;12184:2,2692:3;;0
+C;r1250151;Bear Brisket;185;Cooking;250074;1;2692:3,3730:2;;0
+C;r1250152;Prehistoric Pulled Raptor;185;Cooking;250075;1;12184:3,3713:4;;0
+C;r1250153;Raptor Rouladen;185;Cooking;250076;1;12184:2,2692:4;;0
+C;r1250154;Twice-Spiced Raptor Slice;185;Cooking;250077;1;12184:1,2678:2;;0
+C;r1250155;Giant Scrambled Eggs;185;Cooking;250078;1;12207:2,2692:4;;0
+C;r1250156;Tasty Raptor Bites;185;Cooking;250079;1;2678:4,3685:1;0:trivial,127:trivial,140:trivial;1
+C;r1250157;Breakfast Omelette;185;Cooking;250080;1;2678:4,6889:1;;0
+C;r1250158;Clam Linguine;185;Cooking;250081;1;3713:4,7974:3;;0
+C;r1252566;Savory Whimsyfin Delight;185;Cooking;251525;1;251524:1,2678:1;;0
+C;r1255241;Cleansing Stew;185;Cooking;252683;1;12207:1,252948:1,5471:1;;0
+C;r1259341;Potent Anti-Venom;129;First Aid;255715;3;255645:1;;0
+C;r1259342;Simple Poultice;129;First Aid;255716;3;2678:1,2723:1,3174:1;;0
+C;r1259343;Clever Poultice;129;First Aid;255717;3;1468:1,2686:1,3713:1;;0
+C;r1259344;Superior Poultice;129;First Aid;255718;3;2596:1,2692:1,7070:1;;0
+C;r1259345;Powerful Poultice;129;First Aid;255719;3;2594:1,2692:1,7080:1;;0
+C;r1259347;Woolen Tourniquet;129;First Aid;255720;1;2321:2,2592:2;;0
+C;r1259348;Leather Tourniquet;129;First Aid;255721;1;4291:2,4304:2;;0
+C;r1259349;Surgical Tourniquet;129;First Aid;255722;1;14047:2,8170:2,8343:2;;0
+C;r1262978;Cookie's Feast;185;Cooking;279957;1;12037:2,12204:1,3713:1;;0
+C;r1262996;Toxin Study;129;First Aid;279940;1;4470:2,6452:1,8544:2;;0
+C;r1263001;Plague Doctor's Laboratory;129;First Aid;279951;1;14530:5,4470:2,6453:2;;0
+C;r1263067;Iron Oven;185;Cooking;279982;1;10284:10,159:5,3713:4;;0
+C;r1270632;Critter Cookie;185;Cooking;263507;1;10284:5;;0
+C;r1270633;Skywall Souffle;185;Cooking;263509;1;2678:1,6889:1;;0
+C;r1270635;Pincer Bites;185;Cooking;263512;1;2675:1,2678:1;;0
+C;r1283400;Journeyman Campfire;185;Cooking;279961;1;11291:1;;0
+C;r1291341;Expert Campfire;185;Cooking;279974;1;272941:1;;0
+C;r1294014;Sweetpaw Jam;185;Cooking;267341;1;249796:3,3713:1;;0
+C;r1295805;Briny Seafood Stew;185;Cooking;274971;1;12206:1,2692:1,730:2;;0
+C;r1295834;Plain Ol' Paletusk;185;Cooking;274976;1;2678:1,769:2;;0
+C;r13028;Goldthorn Tea;185;Cooking;10841;4;159:1,3821:1;;0
+C;r1319313;Plated Armorfish;185;Cooking;286152;1;13890:1,3713:1;;0
+C;r15853;Lean Wolf Steak;185;Cooking;12209;1;1015:1,2678:1;;0
+C;r15855;Roast Raptor;185;Cooking;12210;1;12184:1,2692:1;;0
+C;r15856;Hot Wolf Ribs;185;Cooking;13851;1;12203:1,2692:1;;0
+C;r15861;Jungle Stew;185;Cooking;12212;2;12202:1,159:1,4536:2;;0
+C;r15863;Carrion Surprise;185;Cooking;12213;1;12037:1,2692:1;;0
+C;r15865;Mystery Stew;185;Cooking;12214;1;12037:1,2596:1;;0
+C;r15906;Dragonbreath Chili;185;Cooking;12217;1;12037:1,2692:1,4402:1;;0
+C;r15910;Heavy Kodo Stew;185;Cooking;12215;2;12204:2,159:1,3713:1;;0
+C;r15915;Spiced Chili Crab;185;Cooking;12216;1;12206:1,2692:2;;0
+C;r15933;Monster Omelet;185;Cooking;12218;1;12207:1,3713:2;;0
+C;r15935;Crispy Bat Wing;185;Cooking;12224;1;12223:1,2678:1;0:trivial,127:trivial,140:trivial;1
+C;r18238;Spotted Yellowtail;185;Cooking;6887;1;4603:1;;0
+C;r18239;Cooked Glossy Mightfish;185;Cooking;13927;1;13754:1,3713:1;;0
+C;r18240;Grilled Squid;185;Cooking;13928;1;13755:1,3713:1;;0
+C;r18241;Filet of Redgill;185;Cooking;13930;1;13758:1;;0
+C;r18242;Hot Smoked Bass;185;Cooking;13929;1;13756:1,2692:2;;0
+C;r18243;Nightfin Soup;185;Cooking;13931;1;13759:1,159:1;;0
+C;r18244;Poached Sunscale Salmon;185;Cooking;13932;1;13760:1;;0
+C;r18245;Lobster Stew;185;Cooking;13933;1;13888:1,159:1;;0
+C;r18246;Mightfish Steak;185;Cooking;13934;1;13893:1,2692:1,3713:1;;0
+C;r18247;Baked Salmon;185;Cooking;13935;1;13889:1,3713:1;;0
+C;r18629;Runecloth Bandage;129;First Aid;14529;1;14047:1;;0
+C;r18630;Heavy Runecloth Bandage;129;First Aid;14530;1;14047:2;;0
+C;r20626;Undermine Clam Chowder;185;Cooking;16766;2;1179:1,2692:1,7974:2;;0
+C;r20916;Mithril Headed Trout;185;Cooking;8364;1;8365:1;;0
+C;r21143;Gingerbread Cookie;185;Cooking;17197;1;17194:1,6889:1;;0
+C;r21144;Egg Nog;185;Cooking;17198;1;1179:1,17194:1,17196:1,6889:1;;0
+C;r21175;Spider Sausage;185;Cooking;17222;1;12205:2;;0
+C;r22480;Tender Wolf Steak;185;Cooking;18045;1;12208:1,3713:1;;0
+C;r22761;Runn Tum Tuber Surprise;185;Cooking;18254;1;18255:1,3713:1;;0
+C;r23787;Powerful Anti-Venom;129;First Aid;19440;3;19441:1;;0
+C;r24418;Heavy Crocolisk Stew;185;Cooking;20074;1;3667:2,3713:1;;0
+C;r24801;Smoked Desert Dumplings;185;Cooking;20452;1;20424:1,3713:1;;0
+C;r2538;Charred Wolf Meat;185;Cooking;2679;1;2672:1;0:trivial,127:trivial,140:trivial;1
+C;r2539;Spiced Wolf Meat;185;Cooking;2680;1;2672:1,2678:1;0:trivial,127:trivial,140:trivial;1
+C;r2540;Roasted Boar Meat;185;Cooking;2681;1;769:1;0:trivial,127:trivial,140:trivial;1
+C;r2541;Coyote Steak;185;Cooking;2684;1;2673:1;0:trivial,127:easy,140:trivial;1
+C;r2542;Goretusk Liver Pie;185;Cooking;724;1;2678:1,723:1;;0
+C;r2543;Westfall Stew;185;Cooking;733;1;729:1,730:1,731:1;;0
+C;r2544;Crab Cake;185;Cooking;2683;1;2674:1,2678:1;0:easy,127:medium,140:easy;1
+C;r2545;Cooked Crab Claw;185;Cooking;2682;1;2675:1,2678:1;;0
+C;r2546;Dry Pork Ribs;185;Cooking;2687;1;2677:1,2678:1;0:easy,127:medium,140:easy;1
+C;r2547;Redridge Goulash;185;Cooking;1082;1;1080:1,1081:1;;0
+C;r2548;Succulent Pork Ribs;185;Cooking;2685;1;2677:2,2692:1;;0
+C;r2549;Seasoned Wolf Kabob;185;Cooking;1017;3;1015:2,2678:1;;0
+C;r25659;Dirge's Kickin' Chimaerok Chops;185;Cooking;21023;5;21024:1,2692:1,8150:1,9061:1;;0
+C;r25704;Smoked Sagefish;185;Cooking;21072;1;21071:1,2678:1;0:easy,127:medium,140:easy;1
+C;r25954;Sagefish Delight;185;Cooking;21217;1;21153:1,2692:1;;0
+C;r2795;Beer Basted Boar Ribs;185;Cooking;2888;1;2886:1,2894:1;;0
+C;r30021;Crystal Infused Bandage;129;First Aid;23684;4;14047:10,23567:1;;0
+C;r3275;Linen Bandage;129;First Aid;1251;1;2589:1;1:optimal;1
+C;r3276;Heavy Linen Bandage;129;First Aid;2581;1;2589:2;;0
+C;r3277;Wool Bandage;129;First Aid;3530;1;2592:1;;0
+C;r3278;Heavy Wool Bandage;129;First Aid;3531;1;2592:2;;0
+C;r3370;Crocolisk Steak;185;Cooking;3662;1;2678:1,2924:1;;0
+C;r3371;Blood Sausage;185;Cooking;3220;2;3172:1,3173:1,3174:1;;0
+C;r3372;Murloc Fin Soup;185;Cooking;3663;1;1468:2,2692:1;;0
+C;r3373;Crocolisk Gumbo;185;Cooking;3664;1;2692:1,3667:1;;0
+C;r3376;Curiously Tasty Omelet;185;Cooking;3665;1;2692:1,3685:1;;0
+C;r3377;Gooey Spider Cake;185;Cooking;3666;1;2251:2,2692:1;;0
+C;r3397;Big Bear Steak;185;Cooking;3726;1;2692:1,3730:1;;0
+C;r3398;Hot Lion Chops;185;Cooking;3727;1;2692:1,3731:1;0:optimal,127:optimal,140:optimal;1
+C;r3399;Tasty Lion Steak;185;Cooking;3728;1;3713:1,3731:2;;0
+C;r3400;Soothing Turtle Bisque;185;Cooking;3729;1;3712:1,3713:1;;0
+C;r4094;Barbecued Buzzard Wing;185;Cooking;4457;1;2692:1,3404:1;;0
+C;r470349;Dense Runecloth Bandage;129;First Aid;232433;1;14530:2;;0
+C;r470359;Darkclaw Bisque;185;Cooking;232436;1;13888:1,227813:1;;0
+C;r470370;Smoked Redgill;185;Cooking;232438;1;13758:1;;0
+C;r6412;Kaldorei Spider Kabob;185;Cooking;5472;1;5465:1;;0
+C;r6413;Scorpid Surprise;185;Cooking;5473;1;5466:1;0:trivial,127:trivial,140:trivial;1
+C;r6414;Roasted Kodo Meat;185;Cooking;5474;2;2678:1,5467:1;;0
+C;r6415;Fillet of Frenzy;185;Cooking;5476;2;2678:1,5468:1;;0
+C;r6416;Strider Stew;185;Cooking;5477;2;4536:1,5469:1;0:trivial,127:easy,140:trivial;1
+C;r6417;Dig Rat Stew;185;Cooking;5478;2;5051:1;;0
+C;r6418;Crispy Lizard Tail;185;Cooking;5479;2;2692:1,5470:1;0:medium,127:optimal,140:medium;1
+C;r6419;Lean Venison;185;Cooking;5480;2;2678:4,5471:1;;0
+C;r6499;Boiled Clams;185;Cooking;5525;1;159:1,5503:1;0:trivial,127:easy,140:trivial;1
+C;r6500;Goblin Deviled Clams;185;Cooking;5527;1;2692:1,5504:1;0:optimal,127:optimal,140:optimal;1
+C;r6501;Clam Chowder;185;Cooking;5526;1;1179:1,2678:1,5503:1;;0
+C;r7213;Giant Clam Scorcho;185;Cooking;6038;1;2692:1,4655:1;;0
+C;r7751;Brilliant Smallfish;185;Cooking;6290;1;6291:1;0:trivial,127:trivial,140:trivial;1
+C;r7752;Slitherskin Mackerel;185;Cooking;787;1;6303:1;;0
+C;r7753;Longjaw Mud Snapper;185;Cooking;4592;1;6289:1;0:trivial,127:easy,140:trivial;1
+C;r7754;Loch Frenzy Delight;185;Cooking;6316;1;2678:1,6317:1;;0
+C;r7755;Bristle Whisker Catfish;185;Cooking;4593;1;6308:1;0:medium,127:optimal,140:medium;1
+C;r7827;Rainbow Fin Albacore;185;Cooking;5095;1;6361:1;0:trivial,127:easy,140:trivial;1
+C;r7828;Rockscale Cod;185;Cooking;4594;1;6362:1;;0
+C;r7928;Silk Bandage;129;First Aid;6450;1;4306:1;;0
+C;r7929;Heavy Silk Bandage;129;First Aid;6451;1;4306:2;;0
+C;r7934;Anti-Venom;129;First Aid;6452;3;1475:1;;0
+C;r7935;Strong Anti-Venom;129;First Aid;6453;3;1288:1;;0
+C;r8238;Savory Deviate Delight;185;Cooking;6657;1;2678:1,6522:1;;0
+C;r8604;Herb Baked Egg;185;Cooking;6888;1;2678:1,6889:1;0:trivial,127:trivial,140:trivial;1
+C;r8607;Smoked Bear Meat;185;Cooking;6890;1;3173:1;;0
+C;r9513;Thistle Tea;185;Cooking;7676;1;159:1,2452:1;;0
+```
+
+### Notes (optional) / Anmerkungen (optional)
+
+_No response_
