@@ -41,8 +41,25 @@ end
 ---------------------------------------------------------------------------
 -- Data
 ---------------------------------------------------------------------------
--- "a/b/c/d" for a recipe: crafted item first (learn level is reliable there), then the spell
+-- Levels of a recipe { learn, yellow, green, grey }.
+-- First the Forever client's own table (Data/ForeverLevels.lua); its learn level is often left at 1,
+-- then the Classic data's learn level is taken if the Classic colours are the same, else estimated.
+-- Without a Forever entry: the Classic data, crafted item first (learn level is reliable there), then the spell.
 function CP:Levels(recipeID, out)
+    local F = ns.ForeverLevels and ns.ForeverLevels.spells[recipeID]
+    if F then
+        local learn, est = F[2], nil
+        if learn <= 1 and F[3] > 1 then
+            local c = self:ClassicLevels(recipeID, out)
+            if c and not c.est and c[2] == F[3] and c[4] == F[5] then learn = c[1]
+            else learn, est = math.max(1, F[3] - math.max(5, F[4] - F[3])), true end
+        end
+        return { learn, F[3], F[4], F[5], forever = true, est = est }
+    end
+    return self:ClassicLevels(recipeID, out)
+end
+
+function CP:ClassicLevels(recipeID, out)
     local SL = ns.SkillLevels
     if not SL then return end
     local e = out and SL.byItem[out]

@@ -17,6 +17,7 @@
 - If the RecipeManager part of an item tooltip fails, the first error of a session is printed once (please report it) instead of failing silently.
 
 ### New
+- Skill-up colours (yellow, green, grey) of all 2,512 recipes now come from the WoW Forever client's own data instead of Classic values. Forever changed them for 604 recipes, e.g. Fine Leather Boots turn grey at 125 instead of 150. They agree with every colour players reported from their Forever clients.
 - Restock reminder: a few minutes before a watched Limited Supply recipe that you saw sold out is expected back, a warning shows the vendor, zone and time, and the arrow points there. Once per restock, on by default (settings: "Restock reminder"). You go there and open the vendor yourself.
 - Data sent by players from their WoW Forever clients is now part of RecipeManager: Forever recipes such as the healing potions of First Aid with their real reagents, and trainer recipes of trainers you have not visited yet (e.g. Reagent Bot at the engineering trainer in the Barrens). Thanks to khelbenlaforge and eniac1986! You can send yours too: settings, "Share data".
 

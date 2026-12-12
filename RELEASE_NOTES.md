@@ -5,6 +5,9 @@
 - **Vendor check** (every 5 s) does almost nothing as long as nothing changes, and nothing at all in combat, on a flight path or in an instance.
 - **Profession window** and **Auctionator scans**: bursts of updates are bundled.
 
+### Skill-up colours from WoW Forever
+Yellow, green and grey of all 2,512 recipes now come from the Forever client's own data. Forever changed them for 604 recipes compared with Classic.
+
 ### Restock reminder (new)
 A few minutes before a watched Limited Supply recipe you saw sold out is expected back, a warning shows vendor, zone and time, and the arrow points there. Once per restock; you go there and open the vendor yourself. Settings: "Restock reminder".
 

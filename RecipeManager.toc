@@ -38,6 +38,7 @@ Data\TrainerSpells.lua
 Data\SeasonalVendors.lua
 Data\SoDRecipes.lua
 Data\CommunityData.lua
+Data\ForeverLevels.lua
 Core.lua
 Family.lua
 Database.lua
