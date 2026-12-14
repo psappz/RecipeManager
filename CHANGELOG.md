@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.7 (not released yet)
+## 1.5.7
 
 ### Fixed
 - Transactions tab: a recipe bought by dragging it from the vendor window into your bags (instead of right-clicking it) was not recorded, and neither was a purchase made through another addon that bypasses the game's buy function. RecipeManager now counts the vendor's recipes when you open the window and records whatever arrives in your bags while it is open. Buying back from the buyback tab does not count as a purchase (thanks to devinvisible for the report).
