@@ -96,29 +96,94 @@ function T:NoteBuy(id, qty, price, npc, vendorName)
     p.price, p.npc, p.vendor, p.t = price, npc, vendorName, GetTime()
 end
 
+-- Not every purchase passes BuyMerchantItem: a recipe dragged from the merchant into the bags is bought
+-- by the game without it, and an addon that kept its own copy of the function bypasses the hook too.
+-- So while a merchant window is open, its recipes are counted and the bags show what arrived.
+local shelf -- [itemID] = { count, price, vendor, npc } of the open merchant's recipes; nil when closed
+
+local function merchantPrice(i)
+    if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
+        local t = C_MerchantFrame.GetItemInfo(i)
+        if t then return t.price, t.stackCount end
+    end
+    if GetMerchantItemInfo then
+        local _, _, price, quantity = GetMerchantItemInfo(i)
+        return price, quantity
+    end
+end
+
+local function scanShelf()
+    if not (GetMerchantNumItems and GetMerchantItemLink) then return end
+    shelf = shelf or {}
+    local M = RM.Merchant
+    local npc, vendor = M and M.lastNpc, M and M.lastNpcName
+    if not vendor and UnitName then vendor = UnitName("npc") end
+    for i = 1, GetMerchantNumItems() or 0 do
+        local id = itemFromLink(GetMerchantItemLink(i))
+        if id and isRecipe(id) then
+            local price, stack = merchantPrice(i)
+            if price and stack and stack > 1 then price = math.floor(price / stack) end
+            local e = shelf[id]
+            if not e then
+                -- counted once, when first seen at this visit; later scans only refresh the price
+                shelf[id] = { count = GetItemCount(id), price = price, vendor = vendor, npc = npc }
+            else
+                e.price, e.vendor, e.npc = price or e.price, vendor or e.vendor, npc or e.npc
+            end
+        end
+    end
+end
+
+local function addBought(id, n, price, npc, vendor)
+    local s = store()
+    for _ = 1, n do
+        local tx = { id = s.nextId, item = id, t = time(), buyer = me(), holder = me(), price = price,
+            npc = npc, vendor = vendor, state = "open" }
+        s.nextId = s.nextId + 1
+        step(tx, "bought", vendor, price)
+        table.insert(s.list, tx)
+    end
+end
+
+local function buybackTab()
+    return MerchantFrame and MerchantFrame.selectedTab == 2
+end
+
 local function confirmBuys()
+    local changed = false
     for id, p in pairs(pending) do
         local now = GetItemCount(id)
         local delta = now - p.before
         if delta > 0 then
-            local s = store()
-            for _ = 1, delta do
-                local tx = { id = s.nextId, item = id, t = time(), buyer = me(), holder = me(), price = p.price,
-                    npc = p.npc, vendor = p.vendor, state = "open" }
-                s.nextId = s.nextId + 1
-                step(tx, "bought", p.vendor, p.price)
-                table.insert(s.list, tx)
-            end
+            addBought(id, delta, p.price, p.npc, p.vendor)
             p.before = now
-            RM:Fire("TX_CHANGED")
+            changed = true
         elseif delta < 0 then
             p.before = now   -- something left the bags (mailed, sold): count new arrivals from here
         end
+        -- the merchant count follows, so the same arrival is not counted a second time below
+        if shelf and shelf[id] then shelf[id].count = now end
         if GetTime() - p.t > 10 then pending[id] = nil end
     end
+    if shelf then
+        local buyback = buybackTab()
+        for id, e in pairs(shelf) do
+            local now = GetItemCount(id)
+            if now > e.count and not buyback then
+                addBought(id, now - e.count, e.price, e.npc, e.vendor)
+                changed = true
+            end
+            e.count = now   -- sold to the vendor, bought back or bought: count new arrivals from here
+        end
+    end
+    if changed then RM:Fire("TX_CHANGED") end
 end
 RM:On("BAG_UPDATE_DELAYED", confirmBuys)
-RM:On("MERCHANT_CLOSED", function() C_Timer.After(1, confirmBuys) end)
+RM:On("MERCHANT_SHOW", function() shelf = nil pcall(scanShelf) end)
+RM:On("MERCHANT_UPDATE", function() if shelf then pcall(scanShelf) end end)
+RM:On("MERCHANT_CLOSED", function()
+    C_Timer.After(1, function() confirmBuys() shelf = nil wipe(pending) end)
+end)
 
 ---------------------------------------------------------------------------
 -- Mail: to one of my characters = new holder; to another player = done (cash on delivery)
