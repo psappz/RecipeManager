@@ -15,11 +15,14 @@ function R:InScope(skillLine)
 end
 
 -- the twink with this profession and the highest skill in it
-function R:TwinkWithProfession(skillLine)
+-- The twink with the highest skill in that profession; with itemID only twinks that do not know the
+-- recipe yet.
+function R:TwinkWithProfession(skillLine, itemID)
     local best, bestSkill
     for _, name in ipairs(RM.Prof:Twinks()) do
         local c = RM.realm.chars[name]
         local sk = c.twink ~= false and c.profs and c.profs[skillLine]
+        if sk and itemID and RM.Prof:Knows(itemID, name) then sk = nil end
         if sk then
             local n = tonumber(type(sk) == "table" and (sk.rank or sk.skill) or sk) or 0
             if not best or n > bestSkill then best, bestSkill = name, n end
@@ -78,6 +81,14 @@ compute = function(self, itemID, npc)
     if season then s.season, s.offSeason = season, not running end
     if s.known then
         s.state, s.text, s.color = "known", L["known"], "|cff9d9d9d"
+        -- I know it, but a BoE recipe can still be for a twink with the profession who does not
+        local tw, twSkill
+        if s.bind == "BoE" then tw, twSkill = self:TwinkWithProfession(rec.skillLine, itemID) end
+        if tw then
+            s.state, s.twink, s.twinkSkill = "twink", tw, skillNumber(twSkill)
+            s.text = string.format(L["for %s (%d)"], tw, skillNumber(twSkill) or 0)
+            s.color = "|cff8fd0ff"
+        end
     elseif s.mySkill and (not s.req or s.mySkill >= s.req) then
         s.state, s.text, s.color = "learnable", L["learnable"], "|cff1eff00"
     elseif s.mySkill then
@@ -85,7 +96,7 @@ compute = function(self, itemID, npc)
         s.text = string.format(L["pre-buy from skill %d (%d)"], s.req or 0, s.mySkill)
         s.color = "|cffe0c060"
     else
-        local tw, twSkill = self:TwinkWithProfession(rec.skillLine)
+        local tw, twSkill = self:TwinkWithProfession(rec.skillLine, itemID)
         if tw and s.bind == "BoE" then
             s.state, s.twink, s.twinkSkill = "twink", tw, skillNumber(twSkill)
             s.text = string.format(L["for %s (%d)"], tw, twSkill or 0)
@@ -103,7 +114,7 @@ end
 -- Can the character (or, for a BoE recipe, a twink) learn it now or within the set number of points?
 function R:LearnableSoon(s)
     local ahead = math.max(0, tonumber(RM.settings.learnAhead) or 0)
-    if s.known then return false end
+    if s.state == "known" then return false end   -- known by me and no twink who could use it
     local skill
     if s.state == "learnable" or s.state == "presale" then skill = s.mySkill
     elseif s.state == "twink" then skill = s.twinkSkill end
@@ -114,7 +125,8 @@ end
 function R:ShouldWarn(s)
     local set = RM.settings
     if s.offSeason then return false end
-    if set.warnLearnableOnly and not self:LearnableSoon(s) then return false end
+    -- a hot BoE recipe is worth buying to resell even if none of my characters learns it
+    if set.warnLearnableOnly and not self:LearnableSoon(s) and not (s.hot and s.bind == "BoE") then return false end
     -- a BoE recipe that one of my characters already has in bags, bank or mail is not worth a warning
     -- already owned (Syndicator): no warning, unless it is worth a lot (hot or very lucrative)
     if set.skipOwned and s.bind == "BoE" and not s.known and not (s.hot or s.lux) and RM.Int and RM.Int:Owned(s.id) then return false end
