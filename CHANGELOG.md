@@ -8,6 +8,7 @@
 ### Changed
 - A recipe you already know is still worth the warning and the arrow when one of your twinks with that profession can learn it (bind on equip), and the vendor list shows it "for <twink>". Twinks who already know a recipe are no longer suggested for it.
 - A hot recipe that is not bind on pickup is worth the warning and the arrow even with "only recipes I can learn" switched on: it is worth buying to resell.
+- Recipes on your watchlist (star, also used by the automatic purchase) always get the warning and the arrow, even if you already know them or "only recipes I can learn" is switched on. Bind-on-pickup recipes only while this character can still learn them.
 
 ## 1.5.7
 

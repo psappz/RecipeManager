@@ -443,6 +443,7 @@ local function buildDetail(page, top)
         local s = sel()
         if not s then return end
         db().watch[s.itemID] = (not db().watch[s.itemID]) or nil
+        RM:Fire("WATCH_CHANGED")
         UI:Refresh()
     end)
     return d
@@ -664,7 +665,7 @@ function UI:BuildRecipePage(page)
 
     W.sortHint = L["Click: sort ascending - click again: descending"]
     page.table = W:Table(page, {
-        { "star", "", 22, "CENTER", L["TIP_WATCH"], function(item) db().watch[item.itemID] = (not db().watch[item.itemID]) or nil UI:Refresh() end },
+        { "star", "", 22, "CENTER", L["TIP_WATCH"], function(item) db().watch[item.itemID] = (not db().watch[item.itemID]) or nil RM:Fire("WATCH_CHANGED") UI:Refresh() end },
         { "name", L["Recipe"], 228, nil, L["TIP_RECIPE"] }, { "skill", L["Skill"], 38, "RIGHT", L["TIP_SKILL"] },
         { "prof", L["Profession"], 90, nil, L["TIP_PROF"] },
         { "source", L["Source / Vendor"], 160, nil, L["TIP_SOURCE"] },

@@ -30,4 +30,11 @@ hot = true s = status()
 expect(R:ShouldWarn(s), "hot BoE, known by all: no warning/arrow")
 bind = "BoP" s = status()
 expect(not R:ShouldWarn(s), "hot BoP, known: warned")
-return Done("known/twink/hot ok")
+-- on the watchlist (automatic purchase): BoE always, BoP only while learnable
+RM.db.watch = { [21099] = true }
+hot = false bind = "BoE" s = status()
+expect(R:ShouldWarn(s), "watched BoE recipe known by all: no warning/arrow")
+bind = "BoP" s = status()
+expect(not R:ShouldWarn(s), "watched BoP recipe already known: warned")
+RM.db.watch = nil
+return Done("known/twink/hot/watch ok")

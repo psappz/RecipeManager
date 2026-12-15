@@ -20,6 +20,7 @@ local relevance = {}        -- [npc] = { list or false, limited, gen, time }
 local function clearRelevance() wipe(relevance) end
 RM:On("BAG_UPDATE_DELAYED", clearRelevance)
 RM:Listen("SETTINGS_CHANGED", clearRelevance)
+RM:Listen("WATCH_CHANGED", clearRelevance)     -- a recipe put on or taken off the watchlist
 
 function PX:BuildIndex()
     worldIndex = {}

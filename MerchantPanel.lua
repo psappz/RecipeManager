@@ -193,6 +193,7 @@ function MP:Build(host)
         if not d.id or not RM.db then return end
         RM.db.watch = RM.db.watch or {}
         RM.db.watch[d.id] = (not RM.db.watch[d.id]) or nil
+        RM:Fire("WATCH_CHANGED")
         MP:Refresh()
         if RM.Merchant.UpdateHighlight then RM.Merchant:UpdateHighlight() end
     end)

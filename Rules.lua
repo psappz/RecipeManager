@@ -125,6 +125,12 @@ end
 function R:ShouldWarn(s)
     local set = RM.settings
     if s.offSeason then return false end
+    -- on my watchlist (and so for automatic purchase): always, as long as it is of use. A BoP recipe
+    -- only if this character can learn it; a known BoE recipe can still go to a twink or be resold.
+    if RM.db and RM.db.watch and RM.db.watch[s.id] then
+        if s.bind == "BoP" then return s.state == "learnable" or s.state == "presale" end
+        return true
+    end
     -- a hot BoE recipe is worth buying to resell even if none of my characters learns it
     if set.warnLearnableOnly and not self:LearnableSoon(s) and not (s.hot and s.bind == "BoE") then return false end
     -- a BoE recipe that one of my characters already has in bags, bank or mail is not worth a warning
