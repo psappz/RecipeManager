@@ -142,6 +142,9 @@ function R:ShouldWarn(s)
         return s.state == "learnable" or s.state == "presale"
     end
     if set.warnLimitedOnly then return false end
+    -- focus professions chosen: everything else (twinks, resale) only for those professions
+    local focus = RM.char and RM.char.focus
+    if focus and next(focus) and not focus[s.skillLine] then return false end
     if not set.warnProfessions then return s.hot end
     if s.state == "learnable" or s.state == "presale" then return s.inScope end
     if s.state == "twink" then return true end

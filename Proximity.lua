@@ -13,6 +13,25 @@ local RELEVANCE_TTL = 60    -- seasons and holidays; everything else invalidates
 local worldIndex            -- [continent] = { { npc, wx, wy, point }, ... }
 local indexGen              -- RM.Data.vendorGen the index was built for
 local lastAlert = {}
+local DISMISSED_QUIET = 3600  -- a vendor whose arrow you closed stays quiet for an hour
+local dismissed = {}        -- [npc] = time the arrow to it was closed by hand
+local lastAny = 0           -- time of the last warning at any vendor
+
+-- Pause (minimap icon ctrl-click, /rm pause): no warnings, no arrow, no reminders until resumed or
+-- the next login. Everything else keeps working.
+PX.paused = false
+function PX:SetPaused(v)
+    self.paused = v and true or false
+    RM:Print(self.paused and L["Warnings paused. Ctrl-click the minimap icon to resume."] or L["Warnings resumed."])
+    RM:Fire("PAUSE_CHANGED", self.paused)
+end
+
+-- the arrow was closed by hand: no new warning for a while, and none for that vendor for an hour
+RM:Listen("ARROW_DISMISSED", function(npc)
+    local now = time()
+    lastAny = now
+    if npc then dismissed[npc] = now end
+end)
 
 -- Relevance per vendor, kept while the recipe status is unchanged (RM.Rules.gen), the bags are
 -- unchanged (own recipes are skipped) and at most RELEVANCE_TTL seconds
@@ -97,9 +116,15 @@ function PX:Check()
     self:UpdateZoneDot()
     local npc, d, point = self:Nearest(RM.settings.warnDistance)
     if not npc then return end
+    if self.paused then return end
     local now = time()
     if lastAlert[npc] and now - lastAlert[npc] < REALERT then return end
-    lastAlert[npc] = now
+    if dismissed[npc] and now - dismissed[npc] < DISMISSED_QUIET then return end
+    -- at most one warning every n minutes (setting), across all vendors: in a city the nearest
+    -- vendor changes all the time
+    local gap = (tonumber(RM.settings.alertCooldown) or 5) * 60
+    if now - lastAny < gap then return end
+    lastAlert[npc], lastAny = now, now
     local list, limited = self:Relevant(npc)
     local v = RM.Data.vendors[npc]
     local text

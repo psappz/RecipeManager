@@ -27,6 +27,8 @@ local function setupMinimap()
         OnClick = function(_, button)
             if button == "RightButton" then
                 RM.UI:Toggle("settings")
+            elseif IsControlKeyDown() then
+                RM.Proximity:SetPaused(not RM.Proximity.paused)
             elseif IsShiftKeyDown() then
                 RM.UI:Toggle()
             else
@@ -37,6 +39,8 @@ local function setupMinimap()
             tt:AddLine("RecipeManager")
             tt:AddLine(L["Click: arrow to the nearest relevant vendor"], 1, 1, 1)
             tt:AddLine(L["Shift-click: dialog - right-click: settings"], 1, 1, 1)
+            tt:AddLine(L["Ctrl-click: pause or resume warnings"], 1, 1, 1)
+            if RM.Proximity.paused then tt:AddLine(L["Warnings are paused."], 1, 0.3, 0.3) end
         end,
     })
     DBIcon:Register(ADDON, obj, RM.settings.minimap)
@@ -55,6 +59,12 @@ local function setupMinimap()
     end
 end
 
+RM:Listen("PAUSE_CHANGED", function(paused)
+    local b = DBIcon and DBIcon:GetMinimapButton(ADDON)
+    if b and b.icon then b.icon:SetDesaturated(paused) end
+    if paused then RM.Arrow:Hide() end
+end)
+
 RM:Listen("ZONE_DOT", function(has)
     if dots.zone then dots.zone:SetShown(has and true or false) end
 end)
@@ -70,6 +80,7 @@ SlashCmdList.RECIPEMANAGER = function(msg)
     if msg == "" then RM.UI:Toggle()
     elseif msg == "arrow" then pointToNearest()
     elseif msg == "hide" then RM.Arrow:Hide()
+    elseif msg == "pause" then RM.Proximity:SetPaused(not RM.Proximity.paused)
     elseif msg == "settings" or msg == "config" then RM.UI:Toggle("settings")
     elseif msg == "export" then RM:Export()
     elseif msg == "merchant" then RM.Merchant:Diagnose()

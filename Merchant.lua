@@ -560,6 +560,7 @@ function M:RestockReminders()
     local watch = RM.db.watch
     if not watch or not next(watch) then return end
     if InCombatLockdown() or IsInInstance() then return end   -- later, not lost
+    if RM.Proximity and RM.Proximity.paused then return end    -- later, not lost
     local now = time()
     local done = RM.db.restockReminded or {}
     RM.db.restockReminded = done

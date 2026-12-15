@@ -69,6 +69,7 @@ local GLOBAL_DEFAULTS = {
     autoBuyMax = 5,           -- ... up to this vendor price per recipe (gold)
     autoBuyQty = 3,           -- ... and at most this many of one recipe per vendor visit
     sound = true,
+    alertCooldown = 5,        -- minutes: at most one proximity warning in that time
     restockReminder = true,   -- remind me when a watched, sold-out Limited Supply recipe is expected back
     hotFactor = 2.0,          -- AH price of the recipe > hotFactor x vendor price
     hotMinMargin = 5000,      -- hot / very lucrative only with at least this net margin (copper), default 50 silver

@@ -8,7 +8,13 @@
 ### Changed
 - A recipe you already know is still worth the warning and the arrow when one of your twinks with that profession can learn it (bind on equip), and the vendor list shows it "for <twink>". Twinks who already know a recipe are no longer suggested for it.
 - A hot recipe that is not bind on pickup is worth the warning and the arrow even with "only recipes I can learn" switched on: it is worth buying to resell.
+- Focus professions are now strict: with focus professions chosen, warnings and the arrow only come for recipes of those professions (also for twinks and resale), plus Limited Supply and your watchlist.
+- **At most one warning every n minutes** (settings, default 5): after a warning near a vendor, no further warning and no new arrow at any vendor for that time. In cities, where the nearest vendor changes all the time, the arrow no longer keeps popping up.
+- Closing the arrow with a right-click now counts as "not now": that vendor stays quiet for an hour, and the pause above starts again.
 - Recipes on your watchlist (star, also used by the automatic purchase) always get the warning and the arrow, even if you already know them or "only recipes I can learn" is switched on. Bind-on-pickup recipes only while this character can still learn them.
+
+### New
+- **Pause warnings:** ctrl-click the minimap icon (or `/rm pause`) to pause warnings, the arrow and restock reminders until you ctrl-click again or log in next time. The icon turns grey while paused; the rest of the addon keeps working.
 
 ## 1.5.7
 

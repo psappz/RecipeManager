@@ -46,7 +46,11 @@ local function create()
         RM.settings.arrow = { point = p, x = x, y = y }
     end)
     btn:HookScript("OnMouseUp", function(_, button)
-        if button == "RightButton" then A:Hide() end
+        if button == "RightButton" then
+            local npc = target and target.npc
+            A:Hide()
+            RM:Fire("ARROW_DISMISSED", npc)
+        end
     end)
     btn:SetScript("OnEnter", function(self) A:ShowTooltip(self) end)
     btn:SetScript("OnLeave", function() GameTooltip:Hide() end)
