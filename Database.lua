@@ -10,6 +10,23 @@ local L = ns.L
 local DB = {}
 RM.Data = DB
 
+-- QuestieDB, asked for by contract and name (QuestieDB 1.1.12+, contract 6), once, when the data is
+-- built at login. The LibQuestieDB global is only read when GetLibQuestieDB does not exist yet
+-- (older QuestieDB); it is going away. Contract 7 adds correction notifications; RecipeManager uses
+-- them when they are there.
+local QUESTIE_CONTRACT = 6
+local QDB
+local function resolveQuestie()
+    if QDB ~= nil then return QDB end
+    if GetLibQuestieDB then
+        QDB = GetLibQuestieDB(QUESTIE_CONTRACT, "RecipeManager") or false   -- false: QuestieDB says why
+    else
+        QDB = rawget(_G, "LibQuestieDB") or false
+        DB.questieLegacy = true
+    end
+    return QDB
+end
+
 -- Item subclass of class 9 (Recipe) -> profession skill line ID
 DB.SKILL_BY_SUBCLASS = {
     [1] = 165, -- Leatherworking
@@ -45,7 +62,7 @@ local function isRepVendor(npc)
 end
 
 local function loadAreaToUiMap()
-    local support = LibQuestieDB.Support
+    local support = QDB and QDB.Support
     if type(support) ~= "table" or type(support.Get) ~= "function" then return {} end
     local ok, zdb = pcall(support.Get, "ZoneDB")
     if not ok or not zdb or not zdb.private then return {} end
@@ -58,17 +75,19 @@ local function loadAreaToUiMap()
     return type(m) == "table" and m or {}
 end
 
--- Picks the QuestieDB entities: LibQuestieDB.Item etc. first, the ItemDB/NpcDB/... globals only as a
--- fallback, and only when they really are QuestieDB's (another addon may use the same global names).
+-- Picks the QuestieDB entities from the library. Only with an old QuestieDB (no GetLibQuestieDB)
+-- the ItemDB/NpcDB/... globals are a fallback, and only when they really are QuestieDB's (another
+-- addon may use the same global names).
 local function entity(name)
-    local lib = type(LibQuestieDB) == "table" and LibQuestieDB[name]
+    local lib = type(QDB) == "table" and QDB[name]
     if type(lib) == "table" and type(lib.GetAllIds) == "function" then return lib end
-    local g = _G[name .. "DB"]
+    if not DB.questieLegacy then return nil end
+    local g = rawget(_G, name .. "DB")
     if type(g) == "table" and type(g.GetAllIds) == "function" then return g end
 end
 
 function DB:QuestieAvailable()
-    if type(LibQuestieDB) ~= "table" then return false end
+    if type(resolveQuestie()) ~= "table" then return false end
     for _, name in ipairs({ "Item", "Npc", "Object", "Quest" }) do Q[name] = entity(name) end
     return Q.Item ~= nil and Q.Npc ~= nil
 end
@@ -114,19 +133,40 @@ function DB:IsSoDItem(id)
     return id ~= nil and id >= 200000 and id < 245000
 end
 
--- Builds the extract in small slices so login does not stall.
+-- Corrections published after the first build (contract 7): rebuild once, a few seconds after the
+-- last notification, and only for the types RecipeManager reads.
+function DB:WatchCorrections()
+    if self.watchingCorrections or not (QDB and QDB.RegisterCorrectionsChangedCallback) then return end
+    self.watchingCorrections = true
+    local pending = false
+    QDB.RegisterCorrectionsChangedCallback("RecipeManager", function(changed)
+        if not (changed and (changed.Item or changed.Npc)) or pending then return end
+        pending = true
+        C_Timer.After(3, function() pending = false DB:Build() end)
+    end)
+end
+
+-- Builds the extract in small slices so login does not stall. Called again when another addon
+-- (usually Questie) publishes corrections to items or NPCs after the first build.
 function DB:Build(onDone)
+    if self.building then self.rebuildPending = true return end
     if not self:QuestieAvailable() then
         RM:Print(L["QuestieDB is missing or disabled. RecipeManager stays inactive."])
         return
     end
-    if LibQuestieDB.RequireContract then
-        local ok, msg = LibQuestieDB.RequireContract(1)
+    -- GetLibQuestieDB already checked the contract; RequireContract only for an old QuestieDB
+    if self.questieLegacy and QDB.RequireContract then
+        local ok, msg = QDB.RequireContract(1)
         if not ok then
             RM:Print(msg or L["QuestieDB version not supported."])
             return
         end
     end
+    if self.ready then   -- rebuild: start from empty tables, the learned vendors are merged again
+        wipe(self.recipes) wipe(self.vendors) wipe(self.vendorsByMap)   -- in place: others keep references
+        self.vendorGen = (self.vendorGen or 0) + 1
+    end
+    self.building = true
     local areaToUi = loadAreaToUiMap()
     local ids = Q.Item.GetAllIds()
     local i, n = 1, #ids
@@ -170,9 +210,14 @@ function DB:Build(onDone)
         if i > n then
             ticker:Cancel()
             self:MergeLearned(areaToUi)
-            self.ready = true
+            self.ready, self.building = true, false
             if onDone then onDone() end
             RM:Fire("DATA_READY")
+            self:WatchCorrections()
+            if self.rebuildPending then
+                self.rebuildPending = false
+                C_Timer.After(1, function() self:Build() end)
+            end
         end
     end)
 end

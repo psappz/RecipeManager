@@ -163,9 +163,11 @@ end
 P.SnapshotSoon = snapshotSoon
 
 -- Auctionator tells us when its database changed
+local auctionatorHooked = false   -- DATA_READY comes again after a rebuild
 local function hookAuctionator()
+    if auctionatorHooked then return end
     if Auctionator and Auctionator.API and Auctionator.API.v1 and Auctionator.API.v1.RegisterForDBUpdate then
-        pcall(Auctionator.API.v1.RegisterForDBUpdate, "RecipeManager", function() snapshotSoon(3) end)
+        auctionatorHooked = pcall(Auctionator.API.v1.RegisterForDBUpdate, "RecipeManager", function() snapshotSoon(3) end)
     end
 end
 RM:Listen("DATA_READY", function()

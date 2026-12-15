@@ -2,6 +2,10 @@
 
 ## 1.5.9
 
+### Changed
+- QuestieDB is now asked for by contract (`GetLibQuestieDB`, contract 6, QuestieDB 1.1.12 or newer) instead of reading the `LibQuestieDB` global, which QuestieDB is phasing out. Older QuestieDB versions still work through the global.
+- When Questie publishes corrections to items or NPCs after login (QuestieDB contract 7), RecipeManager rebuilds its recipe and vendor list once, so corrected vendors and recipes are no longer missed.
+
 ### Data
 - More data from players' WoW Forever clients: 8 profession trainers with 23 trainer recipes (e.g. Thunder Bluff) and 3,398 skill-up colour observations. All of them agree with RecipeManager's Forever skill-up data. Thanks again to eniac1986!
 
