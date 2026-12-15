@@ -445,11 +445,18 @@ end
 
 -- Known by the current character? (tooltip "Already known"), cached until something is learned
 local knownCache = {}
+-- "Already known" in the recipe item's tooltip. nil = cannot tell yet: the item is not loaded or its
+-- tooltip is incomplete. Only a complete tooltip is kept, so "not known" from missing data is never
+-- remembered (it made learned recipes look learnable until the next relog).
 function DB:KnownByPlayer(itemID)
     if knownCache[itemID] ~= nil then return knownCache[itemID] end
     if not (C_TooltipInfo and C_TooltipInfo.GetItemByID) then return nil end
+    if C_Item and C_Item.IsItemDataCachedByID and not C_Item.IsItemDataCachedByID(itemID) then
+        if C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(itemID) end
+        return nil
+    end
     local data = C_TooltipInfo.GetItemByID(itemID)
-    if not data or not data.lines then return nil end
+    if not data or not data.lines or #data.lines < 2 then return nil end
     local known = false
     for _, line in ipairs(data.lines) do
         if line.leftText == ITEM_SPELL_KNOWN then known = true break end

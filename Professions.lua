@@ -102,14 +102,18 @@ function P:StoreReagents(recipeID)
 end
 
 -- Does character `name` know the recipe item?
+-- Known if the character's learned list (read in the profession window) has it, or, for the
+-- current character, if the tooltip says "Already known". Either is enough: the tooltip does not
+-- always show the line (e.g. Smoked Sagefish in Forever), and the list is only as fresh as the last
+-- visit to the profession window.
 function P:Knows(itemID, name)
-    if (not name or name == RM.playerName) then
-        local k = RM.Data:KnownByPlayer(itemID)
-        if k ~= nil then return k end
-    end
     local c = RM.realm.chars[name or RM.playerName]
     local bare = RM.Data:BareName(itemID)
-    return bare and c and c.known and c.known[bare] or false
+    if bare and c and c.known and c.known[bare] then return true end
+    if not name or name == RM.playerName then
+        return RM.Data:KnownByPlayer(itemID) or false
+    end
+    return false
 end
 
 -- Twinks: same account, same realm (= ruleset), same faction, ticked as twink

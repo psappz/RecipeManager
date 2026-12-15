@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.8
+
+### Fixed
+- Recipes you have already learned could be recommended by the warning and the arrow as learnable (e.g. Smoked Sagefish in Cooking). Two causes: the item tooltip in WoW Forever does not always show "Already known", and when the game had not loaded the recipe item yet, its incomplete tooltip was remembered as "not known" until the next login. Now a recipe counts as known if either your learned recipes (read when you open the profession window) or the tooltip say so, and an incomplete tooltip is never remembered.
+
 ## 1.5.7
 
 ### Fixed
