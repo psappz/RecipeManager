@@ -1,0 +1,499 @@
+### Data / Daten
+
+```text
+RMPART;1/2
+RMDATA;1;enUS;1.60.1.71427;1.5.7
+T;2798;Pand Stonebinder;Thunder Bluff;1456;0.2939;0.2186;Horde;129
+S;2798;Heavy Wool Bandage;unavailable;900;First Aid;115;;3531;
+S;2798;Silk Bandage;unavailable;4500;First Aid;150;;6450;
+S;2798;Woolen Tourniquet;unavailable;1080;First Aid;120;;255720;
+T;3026;Aska Mistrunner;Thunder Bluff;1456;0.5101;0.5306;Horde;185
+S;3026;Spider Sausage;unavailable;3600;Cooking;200;;17222;
+T;3033;Turak Runetotem;Thunder Bluff;1456;0.7630;0.2775;Horde;
+S;3033;Barkskin;unavailable;12600;;;44;;
+S;3033;Bash;unavailable;14400;;;46;;
+S;3033;Claw;unavailable;23400;;;58;;
+S;3033;Cower;unavailable;20700;;;52;;
+S;3033;Dash;unavailable;14400;;;46;;
+S;3033;Demoralizing Roar;unavailable;20700;;;52;;
+S;3033;Entangling Roots;unavailable;23400;;;58;;
+S;3033;Faerie Fire;unavailable;21600;;;54;;
+S;3033;Ferocious Bite;unavailable;22500;;;56;;
+S;3033;Healing Touch;unavailable;22500;;;56;;
+S;3033;Hibernate;unavailable;23400;;;58;;
+S;3033;Hurricane;unavailable;25200;;;60;;
+S;3033;Insect Swarm;unavailable;25200;;;60;;
+S;3033;Lacerate;unavailable;23400;;;58;;
+S;3033;Mark of the Wild;unavailable;25200;;;60;;
+S;3033;Maul;unavailable;23400;;;58;;
+S;3033;Moonfire;unavailable;23400;;;58;;
+S;3033;Nature's Grasp;unavailable;23400;;;58;;
+S;3033;Pounce;unavailable;22500;;;56;;
+S;3033;Primal Bite;unavailable;25200;;;60;;
+S;3033;Prowl;unavailable;25200;;;60;;
+S;3033;Rake;unavailable;21600;;;54;;
+S;3033;Ravage;unavailable;23400;;;58;;
+S;3033;Rebirth;unavailable;25200;;;60;;
+S;3033;Regrowth;unavailable;25200;;;60;;
+S;3033;Rejuvenation;unavailable;23400;;;58;;
+S;3033;Revive;unavailable;25200;;;60;;
+S;3033;Rip;unavailable;25200;;;60;;
+S;3033;Shred;unavailable;21600;;;54;;
+S;3033;Soothe Animal;unavailable;21600;;;54;;
+S;3033;Starfire;unavailable;23400;;;58;;
+S;3033;Swipe;unavailable;21600;;;54;;
+S;3033;Thorns;unavailable;21600;;;54;;
+S;3033;Tranquility;unavailable;25200;;;60;;
+S;3033;Wild Growth;unavailable;25200;;;60;;
+S;3033;Wrath;unavailable;21600;;;54;;
+T;3399;Zamja;Orgrimmar;1454;0.5758;0.5375;Horde;185
+S;3399;Spider Sausage;unavailable;4000;Cooking;200;;17222;
+T;3404;Jandi;Orgrimmar;1454;0.5534;0.3981;Horde;182
+S;3404;Artisan Herbalism;available;50000;Herbalism;200;;;
+T;3494;Tinkerwiz;The Barrens;1413;0.6271;0.3631;Horde;202
+S;3494;Apprentice Engineer;available;10;;;1;;
+S;3494;Arclight Spanner;unavailable;150;Engineering;50;;6219;
+S;3494;Coarse Blasting Powder;unavailable;250;Engineering;75;;4364;
+S;3494;Coarse Dynamite;unavailable;250;Engineering;75;;4365;
+S;3494;Copper Modulator;unavailable;225;Engineering;65;;4363;
+S;3494;Copper Tube;unavailable;150;Engineering;50;;4361;
+S;3494;Crafted Heavy Shot;unavailable;250;Engineering;75;;8068;
+S;3494;Crude Scope;unavailable;200;Engineering;60;;4405;
+S;3494;Handful of Copper Bolts;unavailable;115;Engineering;30;;4359;
+S;3494;Reagent Bot;unavailable;100;Engineering;20;;279950;
+S;3494;Rough Boomstick;unavailable;150;Engineering;50;;4362;
+S;3494;Rough Copper Bomb;unavailable;130;Engineering;30;;4360;
+T;3690;Kar Stormsinger;Mulgore;1412;0.4674;0.6197;Horde;
+S;3690;Journeyman Riding;unavailable;9000000;;;60;;
+T;11044;Doctor Martin Felben;Undercity;1458;0.4667;0.7440;Horde;171
+S;11044;Apprentice Alchemist;available;10;;;1;;
+S;11044;Cerulean Dye;unavailable;150;Alchemy;40;;249409;
+S;11044;Elixir of Minor Fortitude;unavailable;250;Alchemy;50;;2458;
+S;11044;Elixir of Minor Strength;unavailable;50;Alchemy;15;;2454;
+S;11044;Mana Well;unavailable;100;Alchemy;20;;279956;
+S;11044;Minor Mana Potion;unavailable;100;Alchemy;25;;2455;
+S;11044;Minor Rejuvenation Potion;unavailable;150;Alchemy;40;;2456;
+S;11044;Minor Troll's Blood Elixir;unavailable;50;Alchemy;15;;3382;
+S;11044;Sulfuric Acid;unavailable;150;Alchemy;40;;249410;
+T;11047;Kray;Thunder Bluff;1456;0.4714;0.3442;Horde;171
+S;11047;Cerulean Dye;unavailable;135;Alchemy;40;;249409;
+S;11047;Elixir of Minor Fortitude;unavailable;225;Alchemy;50;;2458;
+S;11047;Elixir of Minor Strength;unavailable;45;Alchemy;15;;2454;
+S;11047;Mana Well;unavailable;90;Alchemy;20;;279956;
+S;11047;Minor Mana Potion;unavailable;90;Alchemy;25;;2455;
+S;11047;Minor Rejuvenation Potion;unavailable;135;Alchemy;40;;2456;
+S;11047;Minor Troll's Blood Elixir;unavailable;45;Alchemy;15;;3382;
+S;11047;Sulfuric Acid;unavailable;135;Alchemy;40;;249410;
+T;11870;Archibald;Undercity;1458;0.5719;0.3257;Horde;
+S;11870;Polearms;available;10000;;;20;;
+T;12025;Malvor;Moonglade;1450;0.4553;0.4696;Horde;182
+S;12025;Artisan Herbalism;unavailable;50000;Herbalism;200;;;
+T;12042;Loganaar;Moonglade;1450;0.5239;0.4056;Horde;
+S;12042;Barkskin;unavailable;14000;;;44;;
+S;12042;Bash;unavailable;16000;;;46;;
+S;12042;Claw;unavailable;26000;;;58;;
+S;12042;Cower;unavailable;23000;;;52;;
+S;12042;Dash;unavailable;16000;;;46;;
+S;12042;Demoralizing Roar;unavailable;23000;;;52;;
+S;12042;Dire Bear Form;unavailable;10000;;;40;;
+S;12042;Entangling Roots;unavailable;26000;;;58;;
+S;12042;Faerie Fire;unavailable;24000;;;54;;
+S;12042;Feline Grace;unavailable;10000;;;40;;
+S;12042;Ferocious Bite;unavailable;25000;;;56;;
+S;12042;Healing Touch;unavailable;25000;;;56;;
+S;12042;Hibernate;unavailable;26000;;;58;;
+S;12042;Hurricane;unavailable;28000;;;60;;
+S;12042;Innervate;unavailable;10000;;;40;;
+S;12042;Insect Swarm;unavailable;28000;;;60;;
+S;12042;Lacerate;unavailable;26000;;;58;;
+S;12042;Mark of the Wild;unavailable;28000;;;60;;
+S;12042;Maul;unavailable;26000;;;58;;
+S;12042;Moonfire;unavailable;26000;;;58;;
+S;12042;Nature's Grasp;unavailable;26000;;;58;;
+S;12042;Pounce;unavailable;25000;;;56;;
+S;12042;Primal Bite;unavailable;28000;;;60;;
+S;12042;Prowl;unavailable;28000;;;60;;
+S;12042;Rake;unavailable;24000;;;54;;
+S;12042;Ravage;unavailable;26000;;;58;;
+S;12042;Rebirth;unavailable;28000;;;60;;
+S;12042;Regrowth;unavailable;28000;;;60;;
+S;12042;Rejuvenation;unavailable;26000;;;58;;
+S;12042;Revive;unavailable;28000;;;60;;
+S;12042;Rip;unavailable;28000;;;60;;
+S;12042;Shred;unavailable;24000;;;54;;
+S;12042;Soothe Animal;unavailable;24000;;;54;;
+S;12042;Starfire;unavailable;26000;;;58;;
+S;12042;Swipe;unavailable;24000;;;54;;
+S;12042;Thorns;unavailable;24000;;;54;;
+S;12042;Tranquility;unavailable;28000;;;60;;
+S;12042;Wild Growth;unavailable;28000;;;60;;
+S;12042;Wrath;unavailable;24000;;;54;;
+C;r10840;Mageweave Bandage;129;First Aid;8544;1;4338:1;213:medium,214:medium,215:medium,216:medium,217:medium,218:medium,219:medium,220:medium,221:medium,222:medium,223:medium,224:medium,225:medium;1
+C;r10841;Heavy Mageweave Bandage;129;First Aid;8545;1;4338:2;;0
+C;r1213593;Speedstone;333;Enchanting;233990;1;20725:6,234004:6,234006:10,234010:10,2452:20;;0
+C;r1213595;Tear of the Dreamer;333;Enchanting;233991;1;20725:4,234003:10,234006:10,234010:10,234012:10;;0
+C;r1213598;Lodestone of Retaliation;333;Enchanting;233992;1;20725:4,234003:10,234007:10,234010:5,234011:10;;0
+C;r1213600;Enchanted Stopwatch;333;Enchanting;233993;1;14344:4,234003:3,234005:6,2459:3;;0
+C;r1213603;Ruby-Encrusted Broach;333;Enchanting;233994;1;20725:6,234003:10,234007:10,234010:5,234011:10,234012:10;;0
+C;r1213607;Scroll: Wrath of the Swarm;333;Enchanting;233995;1;14047:1,16203:1;;0
+C;r1213610;Enchanted Repellent;333;Enchanting;233996;1;16204:2,234011:3,234012:3;;0
+C;r1213616;Enchant Chest - Living Stats;333;Enchanting;;1;13458:10,16203:5,16204:8,20725:2,234010:2,234011:2;;0
+C;r1213622;Enchant Gloves - Holy Power;333;Enchanting;;1;12735:2,13180:5,14344:5,20725:2;300:optimal;1
+C;r1213626;Enchant Gloves - Arcane Power;333;Enchanting;;1;12753:2,14344:5,20725:2;300:optimal;1
+C;r1213628;Enchanted Prayer Tome;333;Enchanting;234000;1;12810:4,20725:3,234003:2,234008:10;;0
+C;r1213633;Enchanted Totem;333;Enchanting;234001;1;12810:3,20725:3,234003:2,234012:10;;0
+C;r1213635;Enchanted Mushroom;333;Enchanting;234002;1;12810:3,20725:2,234010:4,234011:4,234012:20;;0
+C;r1216005;Libram of Righteousness;333;Enchanting;234477;1;12810:4,20725:3,234003:2,234008:10;;0
+C;r1216007;Libram of the Exorcist;333;Enchanting;234475;1;12810:4,20725:3,234003:2,234008:10;;0
+C;r1216010;Libram of Sanctity;333;Enchanting;234476;1;12810:4,20725:3,234003:2,234008:10;;0
+C;r1216014;Totem of Pyroclastic Thunder;333;Enchanting;234480;1;12810:3,20725:3,234003:2,234012:10;;0
+C;r1216016;Totem of Thunderous Strikes;333;Enchanting;234478;1;12810:3,20725:3,234003:2,234012:10;;0
+C;r1216018;Totem of Flowing Magma;333;Enchanting;234479;1;12810:3,20725:3,234003:2,234012:10;;0
+C;r1216020;Idol of Sidereal Wrath;333;Enchanting;234474;1;12810:3,20725:2,234010:4,234011:4,234012:20;;0
+C;r1216022;Idol of Feline Ferocity;333;Enchanting;234469;1;12810:3,20725:2,234010:4,234011:4,234012:20;;0
+C;r1216024;Idol of Ursin Power;333;Enchanting;234468;1;12810:3,20725:2,234010:4,234011:4,234012:20;;0
+C;r1217189;Enchant Bracer - Spell Power;333;Enchanting;;1;14344:2,16203:4,16204:20,7078:2,7080:2,7082:2;;0
+C;r1217203;Enchant Bracer - Agility;333;Enchanting;;1;16203:2,16204:10,20725:2,7082:2;;0
+C;r1219577;Enchant Off-Hand - Superior Intellect;333;Enchanting;;9;16204:18,20725:2,7082:2;;0
+C;r1219578;Enchant Off-Hand - Excellent Spirit;333;Enchanting;;12;16204:18,20725:2,7080:2;;0
+C;r1219579;Enchant Off-Hand - Wisdom;333;Enchanting;;6;14344:6,16204:18,7080:1,7082:1;300:optimal;1
+C;r1219580;Enchant 2H Weapon - Spellblasting;333;Enchanting;;65;12938:1,16204:24,20725:3,8831:6;300:optimal;1
+C;r1219581;Enchant Shield - Excellent Stamina;333;Enchanting;;12;14344:6,16204:18,7076:2;;0
+C;r1219587;Enchant Cloak - Agility;333;Enchanting;;5;16203:3,16204:9,7078:1;300:optimal;1
+C;r1220623;Enchant Shield - Critical Strike;333;Enchanting;;1;12938:1,14344:5,16204:15;;0
+C;r1220624;Enchant Bracer - Greater Spellpower;333;Enchanting;;16;12808:12,16203:3,16204:9,8831:2;300:optimal;1
+C;r1225758;Prowler Steak;185;Cooking;238637;2;12202:2,239016:1;;0
+C;r1225759;Filet o' Flank;185;Cooking;238638;2;12203:2,239016:1;;0
+C;r1225760;Sunrise Omelette;185;Cooking;238639;2;12207:2,239016:1;;0
+C;r1225762;Specklefin Feast;185;Cooking;238641;1;12184:4,239017:1,4603:12,6362:3;;0
+C;r1225763;Grand Lobster Banquet;185;Cooking;238642;1;13888:12,239017:1,3404:3,3712:4;;0
+C;r1229705;Incense Candle;182;Herbalism;279962;1;2447:1,765:1;206:trivial,217:trivial;1
+C;r1229737;Basic Campfire;185;Cooking;279981;1;4470:1;0:trivial,127:trivial,140:trivial,141:trivial,142:trivial,143:trivial,144:trivial,145:trivial,146:trivial,147:trivial,148:trivial,149:trivial,150:trivial,151:trivial,152:trivial,153:trivial,154:trivial,155:trivial,156:trivial,157:trivial,158:trivial,159:trivial,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r1230117;First Aid Kit;129;First Aid;279968;1;1251:3,159:1;0:trivial,100:trivial,101:trivial,102:trivial,103:trivial,104:trivial,105:trivial,106:trivial,107:trivial,108:trivial,109:trivial,110:trivial,111:trivial,112:trivial,113:trivial,114:trivial,213:trivial,214:trivial,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial,35:trivial,36:trivial,37:trivial,38:trivial,39:trivial,40:trivial,41:trivial,42:trivial,43:trivial,44:trivial,45:trivial,46:trivial,47:trivial,48:trivial,49:trivial,50:trivial,51:trivial,52:trivial,53:trivial,54:trivial,55:trivial,56:trivial,57:trivial,58:trivial,59:trivial,60:trivial,61:trivial,62:trivial,63:trivial,64:trivial,65:trivial,66:trivial,67:trivial,68:trivial,69:trivial,70:trivial,71:trivial,72:trivial,73:trivial,74:trivial,75:trivial,76:trivial,77:trivial,78:trivial,79:trivial,80:trivial,81:trivial,82:trivial,83:trivial,84:trivial,85:trivial,86:trivial,87:trivial,88:trivial,89:trivial,90:trivial,91:trivial,92:trivial,93:trivial,94:trivial,95:trivial,96:trivial,97:trivial,98:trivial,99:trivial;1
+C;r1230643;Enchanted Lute;333;Enchanting;279976;1;10940:1,4470:1;300:trivial;1
+C;r1231128;Enchant Weapon - Grand Crusader;333;Enchanting;;1;12811:2,12938:1,14344:5,20725:2;;0
+C;r1231139;Enchant 2H Weapon - Grand Arcanist;333;Enchanting;;1;12811:4,12938:1,14344:10,20725:4;;0
+C;r1231164;Enchant Weapon - Grand Sorcerer;333;Enchanting;;1;12811:3,12938:1,14344:6,20725:2;;0
+C;r1232172;Enchant 2H Weapon - Grand Inquisitor;333;Enchanting;;1;12811:6,12938:1,14344:10,20725:4;;0
+C;r1244431;Minor Healing Potion;129;First Aid;118;1;2447:1,2678:1,3371:1;0:trivial,100:trivial,101:trivial,102:trivial,103:trivial,104:trivial,105:trivial,106:trivial,107:trivial,108:trivial,109:trivial,110:trivial,111:trivial,112:trivial,113:trivial,114:trivial,213:trivial,214:trivial,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial,35:optimal,36:optimal,37:optimal,38:optimal,39:optimal,40:optimal,41:optimal,42:optimal,43:optimal,44:optimal,45:optimal,46:optimal,47:optimal,48:optimal,49:optimal,50:optimal,51:optimal,52:optimal,53:optimal,54:optimal,55:medium,56:medium,57:medium,58:medium,59:medium,60:medium,61:medium,62:medium,63:medium,64:medium,65:medium,66:medium,67:medium,68:medium,69:medium,70:medium,71:medium,72:medium,73:medium,74:medium,75:easy,76:easy,77:easy,78:easy,79:easy,80:easy,81:easy,82:easy,83:easy,84:easy,85:easy,86:easy,87:easy,88:easy,89:easy,90:easy,91:easy,92:easy,93:easy,94:easy,95:trivial,96:trivial,97:trivial,98:trivial,99:trivial;1
+C;r1244432;Lesser Healing Potion;129;First Aid;858;1;2450:1,2678:2,3371:1;0:easy,100:medium,101:medium,102:medium,103:medium,104:medium,105:easy,106:easy,107:easy,108:easy,109:easy,110:easy,111:easy,112:easy,113:easy,114:easy,213:trivial,214:trivial,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial,63:optimal,64:optimal,65:optimal,66:optimal,67:optimal,68:optimal,69:optimal,70:optimal,71:optimal,72:optimal,73:optimal,74:optimal,75:optimal,76:optimal,77:optimal,78:optimal,79:optimal,80:optimal,81:optimal,82:optimal,83:optimal,84:optimal,85:medium,86:medium,87:medium,88:medium,89:medium,90:medium,91:medium,92:medium,93:medium,94:medium,95:medium,96:medium,97:medium,98:medium,99:medium;1
+C;r1244433;Healing Potion;129;First Aid;929;1;2453:1,2692:1,3372:1;114:optimal,213:trivial,214:trivial,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial;1
+C;r1244434;Greater Healing Potion;129;First Aid;1710;1;2692:3,3357:1,3372:1;213:easy,214:easy,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial;1
+C;r1244435;Superior Healing Potion;129;First Aid;3928;1;3713:1,8838:1,8925:1;222:optimal,223:optimal,224:optimal,225:optimal;1
+C;r1244436;Major Healing Potion;129;First Aid;13446;1;13464:1,3713:3,8925:1;;0
+C;r1245320;Dust to Motes;333;Enchanting;247786;3;10940:1;300:trivial;1
+C;r1245321;Novice's Practice Wand;333;Enchanting;247789;1;247786:1,4470:1;300:trivial;1
+C;r1247741;Spinefin Halibut;185;Cooking;8957;1;8959:1;;0
+C;r1248458;Enchant Bracer - Minor Intellect;333;Enchanting;;1;10938:1;;0
+C;r1248459;Enchant Bracer - Minor Healing Power;333;Enchanting;;1;10938:2;;0
+C;r1248460;Enchant Bracer - Lesser Agility;333;Enchanting;;1;11134:1;;0
+C;r1248461;Twisted Nether Wand;333;Enchanting;249144;1;11174:1,11176:1,11291:1;;0
+C;r1248497;Enchant Bracer - Agility;333;Enchanting;;1;11137:1;;0
+C;r1248498;Enchant Bracer - Lesser Healing Power;333;Enchanting;;1;11134:2;;0
+C;r1248500;Enchant Bracer - Greater Agility;333;Enchanting;;1;11174:1,11176:3;300:trivial;1
+C;r1248505;Lesser Eternal Wand;333;Enchanting;249232;1;11176:1,11291:1,16202:1;;0
+C;r1248509;Dreambough Wand;333;Enchanting;249234;1;11137:1,11174:2,11291:1;;0
+C;r1248510;Enchant 2H Weapon - Lesser Agility;333;Enchanting;;1;11137:2,11139:1,11174:1;;0
+C;r1248511;Enchant 2H Weapon - Lesser Strength;333;Enchanting;;1;11137:1,11139:1,11174:2;;0
+C;r1248515;Greater Eternal Wand;333;Enchanting;249237;1;11291:1,16203:2,16204:1;;0
+C;r1248528;Enchant Gloves - Advanced Skinning;333;Enchanting;;1;11176:2,15407:1;;0
+C;r1248599;Enchant Bracer - Superior Agility;333;Enchanting;;1;14344:1,16203:3,16204:3;;0
+C;r1248607;Enchant 2H Weapon - Mighty Spell Power;333;Enchanting;;1;12808:4,16203:6,20725:4,248819:4,248820:2,7076:4;300:optimal;1
+C;r1248636;Enchant 2H Weapon - Mighty Healing Power;333;Enchanting;;1;16203:6,20725:4,248819:4,248820:4,249274:4,249726:4;300:optimal;1
+C;r1248640;Enchant Gloves - Superior Strength;333;Enchanting;;1;16203:8,20725:4,7076:4;300:optimal;1
+C;r1248645;Enchant Gloves - Natural Power;333;Enchanting;;1;14344:5,20725:2,248822:4;300:optimal;1
+C;r1248650;Brilliant Wand;333;Enchanting;249385;1;11291:1,14344:2,16203:1,16204:3;;0
+C;r1248661;Enchant Bracer - Superior Intellect;333;Enchanting;;1;16203:10;300:optimal;1
+C;r1248665;Enchant Bracer - Superior Deflection;333;Enchanting;;1;14344:3;300:optimal;1
+C;r1248668;Enchant 2H Weapon - Strength;333;Enchanting;;1;12363:4,14344:8,16203:10,16204:8;;0
+C;r1248703;Glimmering Staff;333;Enchanting;249392;1;10940:5,10978:2,11082:1,11084:4,11291:4,249391:3;;0
+C;r1248739;Soulstaff;333;Enchanting;249393;1;10978:1,11082:1,11083:6,11084:2,11291:4,1210:2;;0
+C;r1248745;Orb of Mystic Insight;333;Enchanting;249394;1;10940:5,10978:2,11082:2;;0
+C;r1248748;Orb of Souls;333;Enchanting;249395;1;10978:2,11082:2,11083:2;;0
+C;r1248752;Mystic Mushroom;333;Enchanting;249396;1;10939:2,10940:5,10978:1,4605:1;;0
+C;r1248754;Tenets of the Silver Hand;333;Enchanting;249397;1;10939:1,10940:2,11084:1,3013:5;;0
+C;r1248755;Polished Driftwood Icon;333;Enchanting;249398;1;10939:2,10940:3,11084:1,4470:1;300:trivial;1
+C;r1248757;Enchant Weapon - Insight;333;Enchanting;;1;10940:10,11082:4,11084:4,249391:4,249399:4;300:trivial;1
+C;r1248760;Enchant Weapon - Recovery;333;Enchanting;;10;11082:6,11083:6,11084:4,249391:4,2775:4;300:trivial;1
+C;r1248805;Enchant Weapon - Revelation;333;Enchanting;;10;11082:2,11083:8,11084:6,249409:4,249410:4;300:trivial;1
+C;r1248974;Talons of Wrath;333;Enchanting;249441;1;11175:4,11176:6,11178:2,11291:1,249409:1,249430:2;;0
+C;r1249006;Libram of Invocation;333;Enchanting;249442;1;11175:3,11176:4,11178:3,2289:4,249409:1,249430:2;;0
+C;r1249015;Totem of Ancestral Protection;333;Enchanting;249443;1;11175:2,11176:2,11178:4,11291:2,249410:2,249432:4;;0
+C;r1249019;Enchant Necklace - Strength;333;Enchanting;;1;11175:4,11176:10,11178:4,249410:4,249425:4;300:trivial;1
+C;r1249057;Enchant Necklace - Spell Power;333;Enchanting;;1;11175:5,11176:8,11178:3,249409:4,249430:4;300:trivial;1
+C;r1249058;Enchant Necklace - Healing Power;333;Enchanting;;1;11175:3,11176:4,11178:5,249391:4,249424:4;300:trivial;1
+C;r1249059;Enchant Necklace - Agility;333;Enchanting;;1;11175:2,11176:6,11178:8,249410:4,249430:4;300:trivial;1
+C;r1249060;Enchant Necklace - Deflection;333;Enchanting;;1;11175:8,11176:2,11178:2,249409:4,249430:4;300:trivial;1
+C;r1249061;Radiant Staff;333;Enchanting;249453;1;11175:4,11176:6,11177:2,11178:6,11291:4,249409:2,249430:4;;0
+C;r1249064;Dreamstaff;333;Enchanting;249454;1;11175:6,11176:8,11177:4,11178:4,11291:4,249409:2,249430:4;;0
+C;r1249069;Truesilver Conduit;333;Enchanting;249455;1;11175:2,11176:3,11177:1,11178:3,11291:2,249409:1,249430:2;;0
+C;r1249070;Twisting Essence Jar;333;Enchanting;249456;1;11135:12,11175:12,249409:1,249430:2,6037:4;;0
+C;r1249071;Enchant Chest - Absorption;333;Enchanting;;1;11175:4,11176:10,11178:2;300:trivial;1
+C;r1249107;Frozen Heart of the Mountain;333;Enchanting;249469;1;11382:1,12808:1,14343:3;;0
+C;r1249112;Molten Heart of the Mountain;333;Enchanting;249470;1;11382:1,14343:3,7076:1;300:medium;1
+C;r1249114;Dormant Heart of the Mountain;333;Enchanting;249473;1;11382:1,14343:3,7080:1;;0
+C;r1249128;Idol of the Dream;333;Enchanting;220606;1;11291:4,14344:2,16203:4,16204:6,249409:2,249430:4,249431:8;;0
+C;r1249152;Libram of Holy Alacrity;333;Enchanting;228175;1;10308:4,14344:4,16203:3,16204:4,249409:2,249430:4,249431:8;;0
+C;r1249154;Totem of Thunder;333;Enchanting;228176;1;11291:4,14344:1,16203:8,16204:10,249409:2,249430:4,249431:8;;0
+C;r1249957;Peace Tea;185;Cooking;249865;1;159:1,2447:2;;0
+C;r1249958;Royal Tea;185;Cooking;249866;1;1179:1,785:2;;0
+C;r1249959;Root Tea;185;Cooking;249867;1;1205:1,3357:2;;0
+C;r1249960;Triage Tea;185;Cooking;249868;1;1708:1,3818:2;;0
+C;r1249961;Sunny Tea;185;Cooking;249869;1;1645:1,8838:2;;0
+C;r1249962;Sage's Tea;185;Cooking;249870;1;13465:2,8766:1;;0
+C;r1249963;Venomous Smoothie;185;Cooking;249871;1;1475:1,159:1,2678:1;;0
+C;r1249964;Slimy Smoothie;185;Cooking;249872;1;1179:1,2678:2,3174:1;;0
+C;r1249965;Mrrggl Smrrthle;185;Cooking;249873;1;1205:1,1468:1,2692:2;;0
+C;r1249966;Calcified Smoothie;185;Cooking;249874;1;1708:1,2692:3,5637:1;;0
+C;r1249967;Spicy Smoothie;185;Cooking;249875;1;1645:1,3713:3,4402:1;;0
+C;r1249968;Wicked Smoothie;185;Cooking;249876;1;3713:4,8146:1,8766:1;;0
+C;r1250142;Savory Stag Sliders;185;Cooking;250065;1;2692:3,5471:2;0:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r1250143;Soaring Pamplona;185;Cooking;250066;1;3404:3,3713:3;;0
+C;r1250144;Bat Hachee;185;Cooking;250067;1;12223:3,3713:2;;0
+C;r1250145;Savory Turtle Stew;185;Cooking;250068;1;3712:3,3713:3;;0
+C;r1250146;Flank au Poivre;185;Cooking;250069;1;12203:3,3713:3;;0
+C;r1250147;Bear Bruscitti;185;Cooking;250070;1;3713:3,3730:3;;0
+C;r1250148;Steaming Stag Steak;185;Cooking;250071;1;3713:4,5471:3;;0
+C;r1250149;Swiftstrike Steak;185;Cooking;250072;1;12202:3,3713:2;;0
+C;r1250150;Raging Raptor Ribs;185;Cooking;250073;1;12184:2,2692:3;;0
+C;r1250151;Bear Brisket;185;Cooking;250074;1;2692:3,3730:2;;0
+C;r1250152;Prehistoric Pulled Raptor;185;Cooking;250075;1;12184:3,3713:4;;0
+C;r1250153;Raptor Rouladen;185;Cooking;250076;1;12184:2,2692:4;;0
+C;r1250154;Twice-Spiced Raptor Slice;185;Cooking;250077;1;12184:1,2678:2;0:trivial,140:easy,141:easy,142:easy,143:easy,144:easy,145:easy,146:easy,147:easy,148:easy,149:easy,150:trivial,151:trivial,152:trivial,153:trivial,154:trivial,155:trivial,156:trivial,157:trivial,158:trivial,159:trivial,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r1250155;Giant Scrambled Eggs;185;Cooking;250078;1;12207:2,2692:4;;0
+C;r1250156;Tasty Raptor Bites;185;Cooking;250079;1;2678:4,3685:1;0:trivial,127:trivial,140:trivial,141:trivial,142:trivial,143:trivial,144:trivial,145:trivial,146:trivial,147:trivial,148:trivial,149:trivial,150:trivial,151:trivial,152:trivial,153:trivial,154:trivial,155:trivial,156:trivial,157:trivial,158:trivial,159:trivial,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r1250157;Breakfast Omelette;185;Cooking;250080;1;2678:4,6889:1;;0
+C;r1250158;Clam Linguine;185;Cooking;250081;1;3713:4,7974:3;;0
+C;r1252566;Savory Whimsyfin Delight;185;Cooking;251525;1;251524:1,2678:1;;0
+C;r1255241;Cleansing Stew;185;Cooking;252683;1;12207:1,252948:1,5471:1;;0
+C;r1259341;Potent Anti-Venom;129;First Aid;255715;3;255645:1;;0
+C;r1259342;Simple Poultice;129;First Aid;255716;3;2678:1,2723:1,3174:1;0:medium,100:medium,101:medium,102:medium,103:medium,104:medium,105:medium,106:medium,107:medium,108:medium,109:medium,110:medium,111:medium,112:medium,113:medium,114:medium,213:trivial,214:trivial,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial,92:medium,93:medium,94:medium,95:medium,96:medium,97:medium,98:medium,99:medium;1
+C;r1259343;Clever Poultice;129;First Aid;255717;3;1468:1,2686:1,3713:1;;0
+C;r1259344;Superior Poultice;129;First Aid;255718;3;2596:1,2692:1,7070:1;;0
+C;r1259345;Powerful Poultice;129;First Aid;255719;3;2594:1,2692:1,7080:1;;0
+C;r1259347;Woolen Tourniquet;129;First Aid;255720;1;2321:2,2592:2;213:trivial,214:trivial,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial;1
+C;r1259348;Leather Tourniquet;129;First Aid;255721;1;4291:2,4304:2;;0
+C;r1259349;Surgical Tourniquet;129;First Aid;255722;1;14047:2,8170:2,8343:2;;0
+C;r1262978;Cookie's Feast;185;Cooking;279957;1;12037:2,12204:1,3713:1;;0
+C;r1262980;Greenhouse;182;Herbalism;279964;1;4470:2,8831:1,8836:1;;0
+C;r1262996;Toxin Study;129;First Aid;279940;1;4470:2,6452:1,8544:2;;0
+C;r1263001;Plague Doctor's Laboratory;129;First Aid;279951;1;14530:5,4470:2,6453:2;;0
+C;r1263056;Arcane Salvager;333;Enchanting;279985;1;11137:2,11174:1;300:trivial;1
+C;r1263067;Iron Oven;185;Cooking;279982;1;10284:10,159:5,3713:4;;0
+C;r1263070;Seed Hybridizer;182;Herbalism;279947;1;13465:4,14047:2,8925:1;;0
+C;r1263082;Arcane Forge;333;Enchanting;279987;1;14344:2,16203:4,273128:1;300:trivial;1
+C;r1270632;Critter Cookie;185;Cooking;263507;1;10284:5;;0
+C;r1270633;Skywall Souffle;185;Cooking;263509;1;2678:1,6889:1;;0
+C;r1270635;Pincer Bites;185;Cooking;263512;1;2675:1,2678:1;;0
+C;r1283400;Journeyman Campfire;185;Cooking;279961;1;11291:1;;0
+C;r1291341;Expert Campfire;185;Cooking;279974;1;272941:1;;0
+C;r1294014;Sweetpaw Jam;185;Cooking;267341;1;249796:3,3713:1;;0
+C;r1294054;Enchant Gloves - Lotus Claw;333;Enchanting;;1;14343:2,16202:4,16204:12,248822:1;300:trivial;1
+C;r1295805;Briny Seafood Stew;185;Cooking;274971;1;12206:1,2692:1,730:2;0:trivial,200:optimal,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r1295834;Plain Ol' Paletusk;185;Cooking;274976;1;2678:1,769:2;0:trivial,186:optimal,187:optimal,188:optimal,189:optimal,190:optimal,191:optimal,192:optimal,193:optimal,194:optimal,195:optimal,196:optimal,197:optimal,198:optimal,199:optimal,200:medium,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r13028;Goldthorn Tea;185;Cooking;10841;4;159:1,3821:1;;0
+C;r1306520;Torch of Light;333;Enchanting;279246;1;14344:6,16202:5,20725:1,274030:2;;0
+C;r1306521;Steadfast Libram;333;Enchanting;279247;1;16203:2,16204:12,20725:1,274030:1;;0
+C;r1306522;Libram of Infusion;333;Enchanting;279248;1;16203:2,16204:12,20725:1,274030:1;;0
+C;r1306523;Totem of Urgency;333;Enchanting;279249;1;16203:2,16204:12,20725:1,274030:1;;0
+C;r1306524;Idol of Swiftness;333;Enchanting;279250;1;16203:2,16204:12,20725:1,274030:1;;0
+C;r1306525;Idol of the Ursine Twins;333;Enchanting;279251;1;16203:2,16204:12,20725:1,274030:1;;0
+C;r1319313;Plated Armorfish;185;Cooking;286152;1;13890:1,3713:1;;0
+C;r1328948;Enchant Boots - Speed;333;Enchanting;;1;11175:2,11176:8,11178:2,12361:1;300:trivial;1
+C;r13378;Enchant Shield - Minor Stamina;333;Enchanting;;1;10940:1,10998:1;300:trivial;1
+C;r13380;Enchant 2H Weapon - Lesser Spirit;333;Enchanting;;1;10940:3,10998:1;;0
+C;r13419;Enchant Cloak - Minor Agility;333;Enchanting;;1;10998:1;300:trivial;1
+C;r13421;Enchant Cloak - Lesser Protection;333;Enchanting;;1;10940:3,10978:1;300:trivial;1
+C;r13464;Enchant Shield - Lesser Protection;333;Enchanting;;1;10940:1,10978:1;;0
+C;r13485;Enchant Shield - Lesser Spirit;333;Enchanting;;1;10940:2,10998:1;300:trivial;1
+C;r13501;Enchant Bracer - Lesser Stamina;333;Enchanting;;1;11083:1;300:trivial;1
+C;r13503;Enchant Weapon - Lesser Striking;333;Enchanting;;1;11083:1,11084:1;300:trivial;1
+C;r13522;Enchant Cloak - Lesser Shadow Resistance;333;Enchanting;;1;10998:1,6048:1;;0
+C;r13529;Enchant 2H Weapon - Lesser Impact;333;Enchanting;;1;11083:1,11084:1;300:trivial;1
+C;r13536;Enchant Bracer - Lesser Strength;333;Enchanting;;1;11083:1;300:trivial;1
+C;r13538;Enchant Chest - Lesser Absorption;333;Enchanting;;1;10940:1,10998:1,11084:1;300:trivial;1
+C;r13607;Enchant Chest - Intellect;333;Enchanting;;1;11082:1;300:trivial;1
+C;r13612;Enchant Gloves - Mining;333;Enchanting;;1;11083:1,2772:1;;0
+C;r13617;Enchant Gloves - Herbalism;333;Enchanting;;1;11083:1,3356:1;;0
+C;r13620;Enchant Gloves - Fishing;333;Enchanting;;1;11083:1,6370:1;300:trivial;1
+C;r13622;Enchant Bracer - Lesser Intellect;333;Enchanting;;1;11082:1;300:trivial;1
+C;r13626;Enchant Chest - Minor Stats;333;Enchanting;;1;10998:1,11083:1,11084:1;300:trivial;1
+C;r13628;Runed Golden Rod;333;Enchanting;11130;1;11082:1,11083:1,11128:1,5500:1;300:trivial;1
+C;r13631;Enchant Shield - Lesser Stamina;333;Enchanting;;1;11134:1;300:trivial;1
+C;r13635;Enchant Cloak - Defense;333;Enchanting;;1;11083:1,11138:1;300:trivial;1
+C;r13637;Enchant Boots - Lesser Agility;333;Enchanting;;1;11083:1;300:trivial;1
+C;r13640;Enchant Chest - Greater Stamina;333;Enchanting;;1;11083:2;300:trivial;1
+C;r13642;Enchant Bracer - Spirit;333;Enchanting;;1;11134:1;300:trivial;1
+C;r13644;Enchant Boots - Lesser Stamina;333;Enchanting;;1;11083:2;300:trivial;1
+C;r13646;Enchant Bracer - Lesser Deflection;333;Enchanting;;1;11083:1,11134:1;;0
+C;r13648;Enchant Bracer - Stamina;333;Enchanting;;1;11083:3;300:trivial;1
+C;r13653;Enchant Weapon - Lesser Beastslayer;333;Enchanting;;1;11138:1,5637:1;300:trivial;1
+C;r13655;Enchant Weapon - Lesser Elemental Slayer;333;Enchanting;;1;11138:1,7067:1;;0
+C;r13657;Enchant Cloak - Fire Resistance;333;Enchanting;;1;11134:1,7068:1;300:trivial;1
+C;r13659;Enchant Shield - Spirit;333;Enchanting;;1;11134:1,11137:1;300:trivial;1
+C;r13661;Enchant Bracer - Strength;333;Enchanting;;1;11137:1;300:trivial;1
+C;r13663;Enchant Chest - Greater Intellect;333;Enchanting;;1;11134:1;300:trivial;1
+C;r13687;Enchant Boots - Lesser Spirit;333;Enchanting;;1;11134:2;;0
+C;r13689;Enchant Shield - Lesser Block;333;Enchanting;;1;11135:1,11137:1,11139:1;;0
+C;r13693;Enchant Weapon - Striking;333;Enchanting;;1;11135:1,11139:1;300:trivial;1
+C;r13695;Enchant 2H Weapon - Impact;333;Enchanting;;1;11137:2,11139:1;300:trivial;1
+C;r13698;Enchant Gloves - Skinning;333;Enchanting;;1;11137:1,7392:1;300:trivial;1
+C;r13700;Enchant Chest - Lesser Stats;333;Enchanting;;1;11135:1,11137:1,11139:1;300:trivial;1
+C;r13702;Runed Truesilver Rod;333;Enchanting;11145;1;11135:1,11137:1,11144:1,7971:1;300:trivial;1
+C;r13746;Enchant Cloak - Greater Defense;333;Enchanting;;1;11137:1;300:trivial;1
+C;r13794;Enchant Cloak - Resistance;333;Enchanting;;1;11174:1;300:trivial;1
+C;r13815;Enchant Gloves - Agility;333;Enchanting;;1;11137:1;300:trivial;1
+C;r13817;Enchant Shield - Stamina;333;Enchanting;;1;11137:2;300:trivial;1
+C;r13822;Enchant Bracer - Intellect;333;Enchanting;;1;11174:1;300:trivial;1
+C;r13836;Enchant Boots - Stamina;333;Enchanting;;1;11137:2;300:trivial;1
+C;r13841;Enchant Gloves - Advanced Mining;333;Enchanting;;1;11137:2,6037:1;300:trivial;1
+C;r13846;Enchant Bracer - Greater Spirit;333;Enchanting;;1;11137:1,11174:1;;0
+C;r13858;Enchant Chest - Superior Stamina;333;Enchanting;;1;11137:3;300:trivial;1
+C;r13868;Enchant Gloves - Advanced Herbalism;333;Enchanting;;1;11137:2,8838:1;300:trivial;1
+C;r13882;Enchant Cloak - Lesser Agility;333;Enchanting;;1;11174:1;300:trivial;1
+C;r13887;Enchant Gloves - Strength;333;Enchanting;;1;11137:2,11174:1;300:trivial;1
+C;r13890;Enchant Boots - Minor Speed;333;Enchanting;;1;11174:1,11177:1,7909:1;300:trivial;1
+C;r13898;Enchant Weapon - Fiery Weapon;333;Enchanting;;1;11177:2,7078:1;300:medium;1
+C;r13905;Enchant Shield - Greater Spirit;333;Enchanting;;1;11174:2,11176:1;300:trivial;1
+C;r13915;Enchant Weapon - Demonslaying;333;Enchanting;;1;11176:1,11177:1,9224:1;;0
+C;r13917;Enchant Chest - Superior Intellect;333;Enchanting;;1;11175:1;300:trivial;1
+C;r13931;Enchant Bracer - Deflection;333;Enchanting;;1;11174:2,11176:1;300:trivial;1
+C;r13933;Enchant Shield - Frost Resistance;333;Enchanting;;1;11178:1,3829:1;;0
+C;r13935;Enchant Boots - Agility;333;Enchanting;;1;11175:1;300:trivial;1
+C;r13937;Enchant 2H Weapon - Greater Impact;333;Enchanting;;1;11176:1,11178:1;300:trivial;1
+C;r13939;Enchant Bracer - Greater Strength;333;Enchanting;;1;11174:2,11176:1;300:trivial;1
+C;r13941;Enchant Chest - Stats;333;Enchanting;;1;11175:1,11176:1,11178:1;300:easy;1
+C;r13943;Enchant Weapon - Greater Striking;333;Enchanting;;1;11175:1,11178:1;300:easy;1
+C;r13945;Enchant Bracer - Greater Stamina;333;Enchanting;;1;11176:3;300:easy;1
+C;r13947;Enchant Gloves - Riding Skill;333;Enchanting;;1;11176:2,11178:1;300:easy;1
+C;r13948;Enchant Gloves - Minor Haste;333;Enchanting;;1;11178:1,8153:1;300:easy;1
+C;r14293;Lesser Magic Wand;333;Enchanting;11287;1;10938:1,4470:1;300:trivial;1
+C;r14807;Greater Magic Wand;333;Enchanting;11288;1;10938:2,4470:1;300:trivial;1
+C;r14809;Lesser Mystic Wand;333;Enchanting;11289;1;11134:1,11291:1;300:trivial;1
+C;r14810;Greater Mystic Wand;333;Enchanting;217287;1;11134:1,11137:1,11291:1;300:trivial;1
+C;r15596;Smoking Heart of the Mountain;333;Enchanting;11811;1;11382:1,14343:3,7078:1;;0
+C;r15853;Lean Wolf Steak;185;Cooking;12209;1;1015:1,2678:1;0:trivial,170:medium,171:medium,172:medium,173:medium,174:medium,175:medium,176:medium,177:medium,178:medium,179:medium,180:medium,181:medium,182:medium,183:medium,184:medium,185:easy,186:easy,187:easy,188:easy,189:easy,190:easy,191:easy,192:easy,193:easy,194:easy,195:easy,196:easy,197:easy,198:easy,199:easy,200:easy,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r15855;Roast Raptor;185;Cooking;12210;1;12184:1,2692:1;0:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r15856;Hot Wolf Ribs;185;Cooking;13851;1;12203:1,2692:1;0:trivial,300:trivial;1
+C;r15861;Jungle Stew;185;Cooking;12212;2;12202:1,159:1,4536:2;0:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r15863;Carrion Surprise;185;Cooking;12213;1;12037:1,2692:1;0:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r15865;Mystery Stew;185;Cooking;12214;1;12037:1,2596:1;0:trivial,300:trivial;1
+C;r15906;Dragonbreath Chili;185;Cooking;12217;1;12037:1,2692:1,4402:1;;0
+C;r15910;Heavy Kodo Stew;185;Cooking;12215;2;12204:2,159:1,3713:1;0:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r15915;Spiced Chili Crab;185;Cooking;12216;1;12206:1,2692:2;0:easy,284:medium,285:easy,286:easy,287:easy,288:easy,289:easy,290:easy,291:easy,292:easy,293:easy,294:easy,295:easy,296:easy,297:easy,298:easy,299:easy,300:easy;1
+C;r15933;Monster Omelet;185;Cooking;12218;1;12207:1,3713:2;0:easy,284:medium,285:easy,286:easy,287:easy,288:easy,289:easy,290:easy,291:easy,292:easy,293:easy,294:easy,295:easy,296:easy,297:easy,298:easy,299:easy,300:easy;1
+C;r15935;Crispy Bat Wing;185;Cooking;12224;1;12223:1,2678:1;0:trivial,127:trivial,140:trivial,141:trivial,142:trivial,143:trivial,144:trivial,145:trivial,146:trivial,147:trivial,148:trivial,149:trivial,150:trivial,151:trivial,152:trivial,153:trivial,154:trivial,155:trivial,156:trivial,157:trivial,158:trivial,159:trivial,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r17180;Enchanted Thorium;333;Enchanting;12655;1;11176:3,12359:1;300:trivial;1
+C;r17181;Enchanted Leather;333;Enchanting;12810;1;16202:1,8170:1;300:trivial;1
+C;r18238;Spotted Yellowtail;185;Cooking;6887;1;4603:1;0:easy,284:medium,285:easy,286:easy,287:easy,288:easy,289:easy,290:easy,291:easy,292:easy,293:easy,294:easy,295:easy,296:easy,297:easy,298:easy,299:easy,300:easy;1
+C;r18239;Cooked Glossy Mightfish;185;Cooking;13927;1;13754:1,3713:1;0:easy,284:medium,285:easy,286:easy,287:easy,288:easy,289:easy,290:easy,291:easy,292:easy,293:easy,294:easy,295:easy,296:easy,297:easy,298:easy,299:easy,300:easy;1
+C;r18240;Grilled Squid;185;Cooking;13928;1;13755:1,3713:1;0:easy,284:medium,285:medium,286:medium,287:medium,288:medium,289:medium,290:medium,291:medium,292:medium,293:medium,294:medium,295:medium,296:medium,297:medium,298:medium,299:medium,300:easy;1
+C;r18241;Filet of Redgill;185;Cooking;13930;1;13758:1;0:easy,284:medium,285:easy,286:easy,287:easy,288:easy,289:easy,290:easy,291:easy,292:easy,293:easy,294:easy,295:easy,296:easy,297:easy,298:easy,299:easy,300:easy;1
+C;r18242;Hot Smoked Bass;185;Cooking;13929;1;13756:1,2692:2;0:easy,284:medium,285:medium,286:medium,287:medium,288:medium,289:medium,290:medium,291:medium,292:medium,293:medium,294:medium,295:medium,296:medium,297:medium,298:medium,299:medium,300:easy;1
+C;r18243;Nightfin Soup;185;Cooking;13931;1;13759:1,159:1;0:medium,284:optimal,285:optimal,286:optimal,287:optimal,288:optimal,289:optimal,290:medium,291:medium,292:medium,293:medium,294:medium,295:medium,296:medium,297:medium,298:medium,299:medium,300:medium;1
+C;r18244;Poached Sunscale Salmon;185;Cooking;13932;1;13760:1;0:medium,284:optimal,285:optimal,286:optimal,287:optimal,288:optimal,289:optimal,290:medium,291:medium,292:medium,293:medium,294:medium,295:medium,296:medium,297:medium,298:medium,299:medium,300:medium;1
+C;r18245;Lobster Stew;185;Cooking;13933;1;13888:1,159:1;0:optimal,300:optimal;1
+C;r18246;Mightfish Steak;185;Cooking;13934;1;13893:1,2692:1,3713:1;0:optimal,300:optimal;1
+C;r18247;Baked Salmon;185;Cooking;13935;1;13889:1,3713:1;0:optimal,300:optimal;1
+C;r18629;Runecloth Bandage;129;First Aid;14529;1;14047:1;;0
+C;r18630;Heavy Runecloth Bandage;129;First Aid;14530;1;14047:2;;0
+C;r20008;Enchant Bracer - Greater Intellect;333;Enchanting;;1;16202:2;;0
+C;r20009;Enchant Bracer - Superior Spirit;333;Enchanting;;1;11176:7,16202:2;;0
+C;r20010;Enchant Bracer - Superior Strength;333;Enchanting;;1;16203:6,16204:6;300:optimal;1
+C;r20011;Enchant Bracer - Superior Stamina;333;Enchanting;;1;16204:15;300:optimal;1
+C;r20012;Enchant Gloves - Greater Agility;333;Enchanting;;1;16202:2,16204:2;300:medium;1
+C;r20013;Enchant Gloves - Greater Strength;333;Enchanting;;1;16203:4,16204:4;300:optimal;1
+C;r20014;Enchant Cloak - Greater Resistance;333;Enchanting;;1;16202:1,7075:1,7077:1,7079:1,7081:1,7972:1;300:medium;1
+C;r20015;Enchant Cloak - Superior Defense;333;Enchanting;;1;16204:8;300:optimal;1
+C;r20016;Enchant Shield - Superior Spirit;333;Enchanting;;1;16203:2,16204:4;;0
+C;r20017;Enchant Shield - Greater Stamina;333;Enchanting;;1;11176:6;300:medium;1
+C;r20020;Enchant Boots - Greater Stamina;333;Enchanting;;1;11176:6;300:easy;1
+C;r20023;Enchant Boots - Greater Agility;333;Enchanting;;1;16203:8;300:optimal;1
+C;r20024;Enchant Boots - Spirit;333;Enchanting;;1;16202:1,16203:2;300:medium;1
+C;r20025;Enchant Chest - Greater Stats;333;Enchanting;;1;14344:4,16203:10,16204:15;300:optimal;1
+C;r20026;Enchant Chest - Major Stamina;333;Enchanting;;1;14343:1,16204:6;300:medium;1
+C;r20028;Enchant Chest - Major Intellect;333;Enchanting;;1;14343:1,16203:3;300:optimal;1
+C;r20029;Enchant Weapon - Icy Chill;333;Enchanting;;1;13467:1,14343:4,7080:1,7082:1;;0
+C;r20030;Enchant 2H Weapon - Superior Impact;333;Enchanting;;1;14344:4,16204:10;300:optimal;1
+C;r20031;Enchant Weapon - Superior Striking;333;Enchanting;;1;14344:2,16203:10;;0
+C;r20032;Enchant Weapon - Lifestealing;333;Enchanting;;1;12803:6,12808:6,14344:6;;0
+C;r20033;Enchant Weapon - Unholy Weapon;333;Enchanting;;1;12808:4,14344:4;;0
+C;r20034;Enchant Weapon - Crusader;333;Enchanting;;1;12811:2,14344:4;300:optimal;1
+C;r20035;Enchant 2H Weapon - Major Spirit;333;Enchanting;;1;14344:2,16203:12;;0
+C;r20036;Enchant 2H Weapon - Major Intellect;333;Enchanting;;1;14344:2,16203:12;;0
+C;r20051;Runed Arcanite Rod;333;Enchanting;16207;1;13926:1,14343:4,14344:2,16203:4,16204:10,16206:1;300:optimal;1
+C;r20626;Undermine Clam Chowder;185;Cooking;16766;2;1179:1,2692:1,7974:2;0:easy,284:medium,285:easy,286:easy,287:easy,288:easy,289:easy,290:easy,291:easy,292:easy,293:easy,294:easy,295:easy,296:easy,297:easy,298:easy,299:easy,300:easy;1
+C;r20916;Mithril Headed Trout;185;Cooking;8364;1;8365:1;0:trivial,186:optimal,187:optimal,188:optimal,189:optimal,190:optimal,191:optimal,192:optimal,193:optimal,194:optimal,195:optimal,196:optimal,197:optimal,198:optimal,199:optimal,200:optimal,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r21143;Gingerbread Cookie;185;Cooking;17197;1;17194:1,6889:1;;0
+C;r21144;Egg Nog;185;Cooking;17198;1;1179:1,17194:1,17196:1,6889:1;;0
+C;r21175;Spider Sausage;185;Cooking;17222;1;12205:2;;0
+C;r21931;Enchant Weapon - Winter's Might;333;Enchanting;;1;11135:1,11137:1,11139:1,3819:1;;0
+C;r22480;Tender Wolf Steak;185;Cooking;18045;1;12208:1,3713:1;0:easy,284:medium,285:easy,286:easy,287:easy,288:easy,289:easy,290:easy,291:easy,292:easy,293:easy,294:easy,295:easy,296:easy,297:easy,298:easy,299:easy,300:easy;1
+C;r22749;Enchant Weapon - Spell Power;333;Enchanting;;1;13926:2,14344:4,16203:12,7078:4,7080:4,7082:4;;0
+C;r22750;Enchant Weapon - Healing Power;333;Enchanting;;1;12803:6,12811:1,14344:4,16203:8,7080:6;;0
+C;r22761;Runn Tum Tuber Surprise;185;Cooking;18254;1;18255:1,3713:1;;0
+C;r23787;Powerful Anti-Venom;129;First Aid;19440;3;19441:1;;0
+C;r23799;Enchant Weapon - Strength;333;Enchanting;;1;14344:6,16203:6,16204:4,7076:2;;0
+C;r23800;Enchant Weapon - Agility;333;Enchanting;;1;14344:6,16203:6,16204:4,7082:2;300:optimal;1
+C;r23801;Enchant Bracer - Mana Regeneration;333;Enchanting;;1;16203:4,16204:16,7080:2;300:optimal;1
+C;r23802;Enchant Bracer - Healing Power;333;Enchanting;;1;12803:6,14344:2,16203:4,16204:20;300:optimal;1
+C;r23803;Enchant Weapon - Mighty Spirit;333;Enchanting;;1;14344:10,16203:8,16204:15;;0
+C;r23804;Enchant Weapon - Mighty Intellect;333;Enchanting;;1;14344:15,16203:12,16204:20;;0
+C;r24418;Heavy Crocolisk Stew;185;Cooking;20074;1;3667:2,3713:1;0:trivial,159:optimal,160:medium,161:medium,162:medium,163:medium,164:medium,165:medium,166:medium,167:medium,168:medium,169:medium,170:medium,171:medium,172:medium,173:medium,174:medium,175:medium,176:medium,177:medium,178:medium,179:medium,180:easy,181:easy,182:easy,183:easy,184:easy,185:easy,186:easy,187:easy,188:easy,189:easy,190:easy,191:easy,192:easy,193:easy,194:easy,195:easy,196:easy,197:easy,198:easy,199:easy,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r24801;Smoked Desert Dumplings;185;Cooking;20452;1;20424:1,3713:1;;0
+C;r25072;Enchant Gloves - Threat;333;Enchanting;;1;14344:6,18512:8,20725:4;;0
+C;r25073;Enchant Gloves - Shadow Power;333;Enchanting;;1;12808:6,14344:10,20725:3;;0
+C;r25074;Enchant Gloves - Frost Power;333;Enchanting;;1;14344:10,20725:3,7080:4;;0
+C;r25078;Enchant Gloves - Fire Power;333;Enchanting;;1;14344:10,20725:2,7078:4;;0
+C;r25079;Enchant Gloves - Healing Power;333;Enchanting;;1;12811:1,14344:8,20725:3;;0
+C;r25080;Enchant Gloves - Superior Agility;333;Enchanting;;1;14344:8,20725:3,7082:4;;0
+C;r25081;Enchant Cloak - Greater Fire Resistance;333;Enchanting;;1;14344:8,20725:3,7078:4;;0
+C;r25082;Enchant Cloak - Greater Nature Resistance;333;Enchanting;;1;12803:4,14344:8,20725:2;;0
+C;r25083;Enchant Cloak - Stealth;333;Enchanting;;1;13468:2,14344:8,20725:3;;0
+C;r25084;Enchant Cloak - Subtlety;333;Enchanting;;1;11754:2,14344:6,20725:4;;0
+C;r25086;Enchant Cloak - Dodge;333;Enchanting;;1;12809:8,14344:8,20725:3;;0
+C;r25124;Minor Wizard Oil;333;Enchanting;20744;1;10940:1,17034:1,3371:1;300:trivial;1
+C;r25125;Minor Mana Oil;333;Enchanting;20745;1;11083:1,17034:2,3372:1;300:trivial;1
+C;r25126;Lesser Wizard Oil;333;Enchanting;20746;1;11137:1,17035:2,3372:1;300:trivial;1
+C;r25127;Lesser Mana Oil;333;Enchanting;20747;1;11176:1,8831:1,8925:1;300:trivial;1
+C;r25128;Wizard Oil;333;Enchanting;20750;1;16204:3,4625:2,8925:1;300:easy;1
+C;r25129;Brilliant Wizard Oil;333;Enchanting;20749;1;14344:2,18256:1,4625:3;;0
+C;r25130;Brilliant Mana Oil;333;Enchanting;20748;1;14344:2,18256:1,8831:3;;0
+C;r2538;Charred Wolf Meat;185;Cooking;2679;1;2672:1;0:trivial,127:trivial,140:trivial,141:trivial,142:trivial,143:trivial,144:trivial,145:trivial,146:trivial,147:trivial,148:trivial,149:trivial,150:trivial,151:trivial,152:trivial,153:trivial,154:trivial,155:trivial,156:trivial,157:trivial,158:trivial,159:trivial,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r2539;Spiced Wolf Meat;185;Cooking;2680;1;2672:1,2678:1;0:trivial,127:trivial,140:trivial,141:trivial,142:trivial,143:trivial,144:trivial,145:trivial,146:trivial,147:trivial,148:trivial,149:trivial,150:trivial,151:trivial,152:trivial,153:trivial,154:trivial,155:trivial,156:trivial,157:trivial,158:trivial,159:trivial,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r2540;Roasted Boar Meat;185;Cooking;2681;1;769:1;0:trivial,127:trivial,140:trivial,141:trivial,142:trivial,143:trivial,144:trivial,145:trivial,146:trivial,147:trivial,148:trivial,149:trivial,150:trivial,151:trivial,152:trivial,153:trivial,154:trivial,155:trivial,156:trivial,157:trivial,158:trivial,159:trivial,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r2541;Coyote Steak;185;Cooking;2684;1;2673:1;0:trivial,127:easy,140:trivial,141:trivial,142:trivial,143:trivial,144:trivial,145:trivial,146:trivial,147:trivial,148:trivial,149:trivial,150:trivial,151:trivial,152:trivial,153:trivial,154:trivial,155:trivial,156:trivial,157:trivial,158:trivial,159:trivial,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r2542;Goretusk Liver Pie;185;Cooking;724;1;2678:1,723:1;;0
+C;r2543;Westfall Stew;185;Cooking;733;1;729:1,730:1,731:1;;0
+C;r2544;Crab Cake;185;Cooking;2683;1;2674:1,2678:1;0:trivial,127:medium,140:easy,141:easy,142:easy,143:easy,144:easy,145:easy,146:easy,147:easy,148:easy,149:easy,150:easy,151:easy,152:easy,153:easy,154:easy,155:trivial,156:trivial,157:trivial,158:trivial,159:trivial,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r2545;Cooked Crab Claw;185;Cooking;2682;1;2675:1,2678:1;;0
+C;r2546;Dry Pork Ribs;185;Cooking;2687;1;2677:1,2678:1;0:trivial,127:medium,140:easy,141:easy,142:easy,143:easy,144:easy,145:easy,146:easy,147:easy,148:easy,149:easy,150:easy,151:easy,152:easy,153:easy,154:easy,155:easy,156:easy,157:easy,158:easy,159:easy,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r2547;Redridge Goulash;185;Cooking;1082;1;1080:1,1081:1;;0
+C;r2548;Succulent Pork Ribs;185;Cooking;2685;1;2677:2,2692:1;;0
+C;r2549;Seasoned Wolf Kabob;185;Cooking;1017;3;1015:2,2678:1;;0
+C;r25659;Dirge's Kickin' Chimaerok Chops;185;Cooking;21023;5;21024:1,2692:1,8150:1,9061:1;;0
+C;r25704;Smoked Sagefish;185;Cooking;21072;1;21071:1,2678:1;0:trivial,127:medium,140:easy,141:easy,142:easy,143:easy,144:easy,145:easy,146:easy,147:easy,148:easy,149:easy,150:easy,151:easy,152:easy,153:easy,154:easy,155:easy,156:easy,157:easy,158:easy,159:easy,160:trivial,161:trivial,162:trivial,163:trivial,164:trivial,165:trivial,166:trivial,167:trivial,168:trivial,169:trivial,170:trivial,171:trivial,172:trivial,173:trivial,174:trivial,175:trivial,176:trivial,177:trivial,178:trivial,179:trivial,180:trivial,181:trivial,182:trivial,183:trivial,184:trivial,185:trivial,186:trivial,187:trivial,188:trivial,189:trivial,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r25954;Sagefish Delight;185;Cooking;21217;1;21153:1,2692:1;0:trivial,186:optimal,187:optimal,188:optimal,189:optimal,190:optimal,191:optimal,192:optimal,193:optimal,194:optimal,195:optimal,196:optimal,197:optimal,198:optimal,199:optimal,200:optimal,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r27837;Enchant 2H Weapon - Agility;333;Enchanting;;1;14344:10,16203:6,16204:14,7082:4;300:optimal;1
+C;r2795;Beer Basted Boar Ribs;185;Cooking;2888;1;2886:1,2894:1;;0
+C;r30021;Crystal Infused Bandage;129;First Aid;23684;4;14047:10,23567:1;;0
+C;r3275;Linen Bandage;129;First Aid;1251;1;2589:1;0:trivial,100:trivial,101:trivial,102:trivial,103:trivial,104:trivial,105:trivial,106:trivial,107:trivial,108:trivial,109:trivial,10:optimal,110:trivial,111:trivial,112:trivial,113:trivial,114:trivial,11:optimal,12:optimal,13:optimal,14:optimal,15:optimal,16:optimal,17:optimal,18:optimal,19:optimal,1:optimal,20:optimal,213:trivial,214:trivial,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,21:optimal,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial,22:optimal,23:optimal,24:optimal,25:optimal,26:optimal,27:optimal,28:optimal,29:optimal,2:optimal,30:medium,31:medium,32:medium,33:medium,34:medium,35:medium,36:medium,37:medium,38:medium,39:medium,3:optimal,40:medium,41:medium,42:medium,43:medium,44:medium,45:easy,46:easy,47:easy,48:easy,49:easy,4:optimal,50:easy,51:easy,52:easy,53:easy,54:easy,55:easy,56:easy,57:easy,58:easy,59:easy,5:optimal,60:trivial,61:trivial,62:trivial,63:trivial,64:trivial,65:trivial,66:trivial,67:trivial,68:trivial,69:trivial,6:optimal,70:trivial,71:trivial,72:trivial,73:trivial,74:trivial,75:trivial,76:trivial,77:trivial,78:trivial,79:trivial,7:optimal,80:trivial,81:trivial,82:trivial,83:trivial,84:trivial,85:trivial,86:trivial,87:trivial,88:trivial,89:trivial,8:optimal,90:trivial,91:trivial,92:trivial,93:trivial,94:trivial,95:trivial,96:trivial,97:trivial,98:trivial,99:trivial,9:optimal;1
+C;r3276;Heavy Linen Bandage;129;First Aid;2581;1;2589:2;0:trivial,100:trivial,101:trivial,102:trivial,103:trivial,104:trivial,105:trivial,106:trivial,107:trivial,108:trivial,109:trivial,110:trivial,111:trivial,112:trivial,113:trivial,114:trivial,213:trivial,214:trivial,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial,63:medium,64:medium,65:medium,66:medium,67:medium,68:medium,69:medium,70:medium,71:medium,72:medium,73:medium,74:medium,75:easy,76:easy,77:easy,78:easy,79:easy,80:easy,81:easy,82:easy,83:easy,84:easy,85:easy,86:easy,87:easy,88:easy,89:easy,90:easy,91:easy,92:easy,93:easy,94:easy,95:easy,96:easy,97:easy,98:easy,99:easy;1
+C;r3277;Wool Bandage;129;First Aid;3530;1;2592:1;0:medium,100:medium,101:medium,102:medium,103:medium,104:medium,105:medium,106:medium,107:medium,108:medium,109:medium,110:medium,111:medium,112:medium,113:medium,114:medium,213:trivial,214:trivial,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial,92:medium,93:medium,94:medium,95:medium,96:medium,97:medium,98:medium,99:medium;1
+C;r3278;Heavy Wool Bandage;129;First Aid;3531;1;2592:2;213:trivial,214:trivial,215:trivial,216:trivial,217:trivial,218:trivial,219:trivial,220:trivial,221:trivial,222:trivial,223:trivial,224:trivial,225:trivial;1
+C;r3370;Crocolisk Steak;185;Cooking;3662;1;2678:1,2924:1;;0
+C;r3371;Blood Sausage;185;Cooking;3220;2;3172:1,3173:1,3174:1;;0
+C;r3372;Murloc Fin Soup;185;Cooking;3663;1;1468:2,2692:1;;0
+C;r3373;Crocolisk Gumbo;185;Cooking;3664;1;2692:1,3667:1;;0
+C;r3376;Curiously Tasty Omelet;185;Cooking;3665;1;2692:1,3685:1;0:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r3377;Gooey Spider Cake;185;Cooking;3666;1;2251:2,2692:1;;0
+C;r3397;Big Bear Steak;185;Cooking;3726;1;2692:1,3730:1;0:trivial,170:easy,171:easy,172:easy,173:easy,174:easy,175:easy,176:easy,177:easy,178:easy,179:easy,180:easy,181:easy,182:easy,183:easy,184:easy,185:easy,186:easy,187:easy,188:easy,189:easy,190:trivial,191:trivial,192:trivial,193:trivial,194:trivial,195:trivial,196:trivial,197:trivial,198:trivial,199:trivial,200:trivial,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r3398;Hot Lion Chops;185;Cooking;3727;1;2692:1,3731:1;0:trivial,127:optimal,140:optimal,141:optimal,142:optimal,143:optimal,144:optimal,145:optimal,146:optimal,147:optimal,148:optimal,149:optimal,150:optimal,151:optimal,152:optimal,153:optimal,154:optimal,155:optimal,156:optimal,157:optimal,158:optimal,159:optimal,160:optimal,161:optimal,162:optimal,163:optimal,164:optimal,165:optimal,166:optimal,167:optimal,168:optimal,169:optimal,170:optimal,171:optimal,172:optimal,173:optimal,174:optimal,175:medium,176:medium,177:medium,178:medium,179:medium,180:medium,181:medium,182:medium,183:medium,184:medium,185:medium,186:medium,187:medium,188:medium,189:medium,190:medium,191:medium,192:medium,193:medium,194:medium,195:easy,196:easy,197:easy,198:easy,199:easy,200:easy,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r3399;Tasty Lion Steak;185;Cooking;3728;1;3713:1,3731:2;;0
+C;r3400;Soothing Turtle Bisque;185;Cooking;3729;1;3712:1,3713:1;0:trivial,200:optimal,284:trivial,285:trivial,286:trivial,287:trivial,288:trivial,289:trivial,290:trivial,291:trivial,292:trivial,293:trivial,294:trivial,295:trivial,296:trivial,297:trivial,298:trivial,299:trivial,300:trivial;1
+C;r4094;Barbecued Buzzard Wing;185;Cooking;4457;1;2692:1,3404:1;0:trivial,300:trivial;1
+```
+
+### Notes (optional) / Anmerkungen (optional)
+
+_No response_

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.9
+
+### Data
+- More data from players' WoW Forever clients: 8 profession trainers with 23 trainer recipes (e.g. Thunder Bluff) and 3,398 skill-up colour observations. All of them agree with RecipeManager's Forever skill-up data. Thanks again to eniac1986!
+
 ## 1.5.8
 
 ### Fixed
