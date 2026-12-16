@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.10
+
+### New
+- **Profession Copilot on or off:** a new option in the settings (bottom right, "Profession Copilot") switches the Copilot off completely – no button and no panel in the profession window. Switched on, the "RecipeManager Copilot" button shows or hides the panel as before, and your choice is remembered.
+
 ## 1.5.9
 
 ### Changed

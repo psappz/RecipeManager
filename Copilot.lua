@@ -618,6 +618,13 @@ end
 function CP:Refresh()
     local host = profFrame()
     if not host then return end
+    -- switched off in the settings: no button, no panel
+    if RM.settings.copilotEnabled == false then
+        if host.rmCopilotButton then host.rmCopilotButton:Hide() end
+        if host.rmCopilot then host.rmCopilot:Hide() end
+        return
+    end
+    if host.rmCopilotButton then host.rmCopilotButton:Show() end
     if not host.rmCopilotButton then
         local b = RM.W:Button(host, L["RecipeManager Copilot"], 160, function()
             RM.settings.copilot = not RM.settings.copilot
@@ -684,3 +691,4 @@ RM:On("TRADE_SKILL_LIST_UPDATE", soon)
 RM:On("CRAFT_SHOW", soon)
 RM:On("SKILL_LINES_CHANGED", soon)
 RM:Listen("COLLECT_CHANGED", soon)
+RM:Listen("SETTINGS_CHANGED", soon)
