@@ -467,6 +467,12 @@ function CP:Build(host)
     p.showLearned = W:Check(p, L["show learned"], function() return RM.settings.copilotLearned end,
         function(v) RM.settings.copilotLearned = v CP:Refresh() end)
     p.showLearned:SetPoint("TOPRIGHT", -110, -8)
+    -- "x": hide the panel for good (remembered); the "RecipeManager Copilot" button brings it back
+    p.close = W:Close(p, function()
+        RM.settings.copilot = false
+        CP:Refresh()
+        print("|cffffd200RecipeManager|r: " .. L["COPILOT_HIDDEN"])
+    end)
 
     -- colour legend at the bottom: a click hides or shows the recipes of that colour
     p.legend = {}
@@ -632,6 +638,13 @@ function CP:Refresh()
         end)
         b:SetFrameStrata("HIGH")
         b:SetPoint("BOTTOMRIGHT", host, "TOPRIGHT", 0, 2)
+        b:HookScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_TOPLEFT")
+            GameTooltip:AddLine(L["RecipeManager Copilot"], 1, 0.82, 0)
+            GameTooltip:AddLine(L["TIP_COPILOT_BUTTON"], 1, 1, 1, true)
+            GameTooltip:Show()
+        end)
+        b:HookScript("OnLeave", function() GameTooltip:Hide() end)
         host.rmCopilotButton = b
     end
     if not RM.settings.copilot then

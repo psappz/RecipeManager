@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.11
+
+### Improved
+- **Copilot panel: "x" to close it.** The panel beside the profession window now has its own close button. Closing it is remembered for all professions and characters (also after a reload); the "RecipeManager Copilot" button above the profession window brings it back. Before, the only way to hide it was that button, so closing the profession window (e.g. with Escape) brought the panel back next time.
+- The "RecipeManager Copilot" button has a tooltip explaining what it does.
+
 ## 1.5.10
 
 ### New

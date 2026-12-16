@@ -19,6 +19,11 @@ local function newmock(name)
     if k=="Hide" then return function(self) rawset(self,"_hidden",true) end end
     if k=="Show" then return function(self) rawset(self,"_hidden",false) end end
     if k=="SetShown" then return function(self,v) rawset(self,"_hidden",not v) end end
+    if k=="SetScript" or k=="HookScript" then return function(self, ev, fn)
+      local sc = rawget(self, "_scripts") or {} rawset(self, "_scripts", sc)
+      if k=="HookScript" and sc[ev] then local old = sc[ev] sc[ev] = function(...) old(...) fn(...) end else sc[ev] = fn end
+    end end
+    if k=="GetScript" then return function(self, ev) local sc = rawget(self, "_scripts") return sc and sc[ev] end end
     if k=="GetChildren" then return function() return end end
     if k=="GetParent" then return function() return nil end end
     if k=="GetChecked" then return function() return false end end
