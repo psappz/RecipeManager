@@ -1,9 +1,9 @@
-## RecipeManager 1.5.10
+## RecipeManager 1.5.11
 
-### Profession Copilot on or off
-- New option in the settings (bottom right, "Profession Copilot"): switched off, neither the Copilot button nor the Copilot panel appears beside the profession window. Everything else in RecipeManager keeps working.
-- Switched on, the "RecipeManager Copilot" button shows or hides the panel as before, and your choice is remembered.
-
-Thanks for the suggestion on CurseForge!
+### Copilot panel: close it with "x"
+- The Copilot panel beside the profession window now has its own "x" button. Closing it is remembered for all professions and characters, also after a reload. The "RecipeManager Copilot" button above the profession window brings it back.
+- Closing the whole profession window (e.g. with Escape) doesn't hide the Copilot – that's why it seemed to come back every time.
+- The "RecipeManager Copilot" button now has a tooltip explaining what it does.
+- Reminder from 1.5.10: the setting "Profession Copilot" (bottom right in the settings) switches the Copilot off completely.
 
 Full history: [CHANGELOG.md](https://github.com/psappz/RecipeManager/blob/main/CHANGELOG.md)
