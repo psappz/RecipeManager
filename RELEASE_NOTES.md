@@ -1,13 +1,9 @@
-## RecipeManager 1.5.9
+## RecipeManager 1.5.10
 
-### Ready for the next QuestieDB
-- RecipeManager now asks QuestieDB for its data the new way (`GetLibQuestieDB`, QuestieDB 1.1.12 or newer), instead of the old global that QuestieDB is phasing out. Older QuestieDB versions still work.
-- When Questie corrects items or vendors after you log in (QuestieDB 1.1.15 or newer), RecipeManager updates its recipe and vendor list once, so corrected vendors and recipes are no longer missed.
+### Profession Copilot on or off
+- New option in the settings (bottom right, "Profession Copilot"): switched off, neither the Copilot button nor the Copilot panel appears beside the profession window. Everything else in RecipeManager keeps working.
+- Switched on, the "RecipeManager Copilot" button shows or hides the panel as before, and your choice is remembered.
 
-### More WoW Forever data from players
-- 8 profession trainers with 23 trainer recipes (e.g. Thunder Bluff, Undercity, Moonglade).
-- 3,398 skill-up colours seen in players' Forever clients – every single one matches RecipeManager's Forever skill-up data.
-
-Thanks to eniac1986 for sending the data!
+Thanks for the suggestion on CurseForge!
 
 Full history: [CHANGELOG.md](https://github.com/psappz/RecipeManager/blob/main/CHANGELOG.md)
