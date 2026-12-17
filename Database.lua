@@ -182,10 +182,19 @@ function DB:Build(onDone)
                 local sub = Q.Item.subClass(id)
                 local skill = self.SKILL_BY_SUBCLASS[sub]
                 if skill then
+                    local vendors = Q.Item.vendors(id)
+                    local change = ns.ForeverChanges and ns.ForeverChanges[id]
+                    if change and vendors then   -- copy: the list belongs to QuestieDB
+                        local kept = {}
+                        for _, npc in ipairs(vendors) do
+                            if not change.noVendor[npc] then table.insert(kept, npc) end
+                        end
+                        vendors = #kept > 0 and kept or nil
+                    end
                     local rec = {
                         id = id,
                         skillLine = skill,
-                        vendors = Q.Item.vendors(id),
+                        vendors = vendors,
                         quests = Q.Item.questRewards(id),
                         drops = Q.Item.npcDrops(id),
                         limited = ns.LimitedSupply[id],

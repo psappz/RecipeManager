@@ -581,7 +581,8 @@ local function renderDetail(page)
         if l and l.c and l.c[1] and shown < 3 then
             table.insert(c2, L["Container"] .. ": " .. (itemName(l.c[1][1]) or "?") .. "  " .. GREY .. pct(l.c[1][2]) .. "|r")
         end
-        if l then table.insert(c2, GREY .. L["Drop chances: Classic values, Forever may differ."] .. "|r")
+        if l and l.forever then table.insert(c2, GREY .. L["Loot: creature"] .. "|r")
+        elseif l then table.insert(c2, GREY .. L["Drop chances: Classic values, Forever may differ."] .. "|r")
         elseif rec.drops then table.insert(c2, GREY .. L["Loot: creature"] .. "|r")
         elseif not rec.quests then table.insert(c2, GREY .. "-|r") end
     end

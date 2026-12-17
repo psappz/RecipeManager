@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.13 (not released yet)
+
+### Fixed
+- **Recipe: Dragonbreath Chili** is no longer sold by Super-Seller 680 in WoW Forever; it drops from Searing Hatchlings in Dustwallow Marsh now. RecipeManager no longer sends you to the vendor for it, no longer treats it as Limited Supply and lists the Searing Hatchlings as its source. Thanks to eniac1986 for farming it! (GitHub #6)
+- New data file for recipes that WoW Forever moved compared to Classic, so further reports like this one are a one-line fix.
+
 ## 1.5.12
 
 ### New
