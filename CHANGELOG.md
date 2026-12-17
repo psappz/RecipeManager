@@ -1,6 +1,9 @@
 # Changelog
 
-## 1.5.13 (not released yet)
+## 1.5.13
+
+### New
+- **Stock log** (new tab in the main window): every time you, one of your characters or your guild (with guild sharing on) sees a Limited Supply recipe at a vendor, RecipeManager notes when, how many, and how it ended – bought, bought automatically, missed (gone before you bought it, with how many minutes it lasted) or sold out. Filter by vendor, period, watchlist and guild, or search. Click a sighting for that recipe's week: a timeline of sightings, the measured restock time, when it should be back, and how often it was bought or missed. "Copy as text" gives the list for a spreadsheet. Kept for 30 days. Thanks to devinvisible for the idea!
 
 ### Fixed
 - **Recipe: Dragonbreath Chili** is no longer sold by Super-Seller 680 in WoW Forever; it drops from Searing Hatchlings in Dustwallow Marsh now. RecipeManager no longer sends you to the vendor for it, no longer treats it as Limited Supply and lists the Searing Hatchlings as its source. Thanks to eniac1986 for farming it! (GitHub #6)

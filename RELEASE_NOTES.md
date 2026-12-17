@@ -1,10 +1,14 @@
-## RecipeManager 1.5.12
+## RecipeManager 1.5.13
 
-### No warning for recipes you already know
-- New option in the settings (Warnings and prices): **"No warning for recipes this character already knows"**. Ticked, recipes your current character has already learned never trigger a warning or the arrow – not for alts who could learn them, not for resale, not even on the watchlist. Off by default, so nothing changes unless you tick it.
-- Without it, a learned recipe still triggers the arrow when one of your alts could learn it (bind on equip), when it is worth reselling (hot), or when it is on your watchlist.
-- Tooltips for this option and for "No warning for recipes you already own (Syndicator)", which is about recipe items in bags, bank or mail, not learned recipes.
+### Stock log
+- New tab **Stock log** in the main window: every sighting of a Limited Supply recipe at a vendor – by you, your other characters, or your guild if guild sharing is on – with time, stock and how it ended: **bought**, **bought (auto-buy)**, **missed** (gone before you bought it, and after how many minutes) or **sold out**.
+- Filters for vendor, period (24 hours, 7 days, 30 days), watchlist and guild sightings, plus a search.
+- Click a sighting: the recipe's last 7 days as a timeline, the measured restock time, when it should be back, and how often it was bought or missed. If it keeps disappearing within minutes, RecipeManager tells you that other players watch this vendor.
+- "Copy as text" for a spreadsheet. The log keeps 30 days.
 
-Thanks for the suggestion on CurseForge!
+Thanks to devinvisible for the idea!
+
+### Fixed
+- **Recipe: Dragonbreath Chili** is no longer sold by Super-Seller 680 in WoW Forever – it drops from Searing Hatchlings in Dustwallow Marsh. RecipeManager no longer sends you to the vendor for it and lists the Hatchlings as its source. Thanks to eniac1986! (GitHub #6)
 
 Full history: [CHANGELOG.md](https://github.com/psappz/RecipeManager/blob/main/CHANGELOG.md)
