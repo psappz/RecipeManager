@@ -1,9 +1,10 @@
-## RecipeManager 1.5.11
+## RecipeManager 1.5.12
 
-### Copilot panel: close it with "x"
-- The Copilot panel beside the profession window now has its own "x" button. Closing it is remembered for all professions and characters, also after a reload. The "RecipeManager Copilot" button above the profession window brings it back.
-- Closing the whole profession window (e.g. with Escape) doesn't hide the Copilot – that's why it seemed to come back every time.
-- The "RecipeManager Copilot" button now has a tooltip explaining what it does.
-- Reminder from 1.5.10: the setting "Profession Copilot" (bottom right in the settings) switches the Copilot off completely.
+### No warning for recipes you already know
+- New option in the settings (Warnings and prices): **"No warning for recipes this character already knows"**. Ticked, recipes your current character has already learned never trigger a warning or the arrow – not for alts who could learn them, not for resale, not even on the watchlist. Off by default, so nothing changes unless you tick it.
+- Without it, a learned recipe still triggers the arrow when one of your alts could learn it (bind on equip), when it is worth reselling (hot), or when it is on your watchlist.
+- Tooltips for this option and for "No warning for recipes you already own (Syndicator)", which is about recipe items in bags, bank or mail, not learned recipes.
+
+Thanks for the suggestion on CurseForge!
 
 Full history: [CHANGELOG.md](https://github.com/psappz/RecipeManager/blob/main/CHANGELOG.md)
