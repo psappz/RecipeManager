@@ -116,7 +116,10 @@ RM:On("CHAT_MSG_ADDON", function(_, prefix, msg, channel, sender)
             npc, id, avail, t = tonumber(npc), tonumber(id), tonumber(avail), tonumber(t)
             local st = RM.realm.guildStock[npc] or {}
             RM.realm.guildStock[npc] = st
-            if not st[id] or st[id].t < t then st[id] = { avail = avail, t = t, who = who } end
+            if not st[id] or st[id].t < t then
+                st[id] = { avail = avail, t = t, who = who }
+                if RM.StockLog then RM.StockLog:Sight(npc, id, avail, t, who, true) end
+            end
         end
         RM:Fire("PRICES_CHANGED")
     elseif kind == "S" and body then

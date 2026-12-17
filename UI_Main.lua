@@ -1,4 +1,4 @@
--- RecipeManager - main dialog: tabs Hot and Vendor recipes (settings in UI_Settings.lua)
+-- RecipeManager - main dialog: tabs Hot, Vendor recipes, Transactions, Stock log (settings in UI_Settings.lua)
 -- Copyright (C) 2026 psappz - GPL-3.0-or-later
 local _, ns = ...
 -- QuestieDB entities (resolved in Database.lua; the ItemDB/NpcDB globals can be taken by other addons)
@@ -234,6 +234,7 @@ local function create()
 
     local defs = { { "hot", L["Hot"], buildHotPage }, { "recipes", L["Recipes"], function(page) UI:BuildRecipePage(page) end },
         { "tx", L["Transactions"], function(page) UI:BuildTxPage(page) end },
+        { "stock", L["Stock log"], function(page) UI:BuildStockLogPage(page) end },
         { "settings", L["Focus / Settings"], RM.Settings.Build } }
     local prevTab
     for _, def in ipairs(defs) do
@@ -301,6 +302,8 @@ function UI:Refresh()
         UI:RefreshRecipes(pages.recipes)
     elseif self.tab == "tx" then
         UI:RefreshTx(pages.tx)
+    elseif self.tab == "stock" then
+        UI:RefreshStockLog(pages.stock)
     elseif self.tab == "settings" then
         RM.Settings:Refresh(pages.settings)
     end

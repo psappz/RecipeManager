@@ -91,7 +91,10 @@ function M:Scan()
                 o.limited = avail ~= nil and avail >= 0
                 o.avail = avail
                 o.last = now
-                if o.limited then limitedState(o, avail, now, prevAvail, prevLast) end
+                if o.limited then
+                    limitedState(o, avail, now, prevAvail, prevLast)
+                    if RM.StockLog then RM.StockLog:Sight(npc, id, math.max(0, avail or 0), now) end
+                end
                 obs[id] = o
                 -- bind on pickup and this character does not have the profession: useless to buy here
                 local info = RM.Data:RecipeInfo(id)
@@ -130,6 +133,7 @@ function M:Scan()
             o.skillLine = o.skillLine or (rec and rec.skillLine)
             o.limited, o.avail, o.last = true, 0, now
             limitedState(o, 0, now, prevAvail, prevLast)
+            if RM.StockLog then RM.StockLog:Sight(npc, id, 0, now) end
             obs[id] = o
             foundRecipe = true
         end
@@ -289,7 +293,9 @@ function M:AutoBuy()
             n = math.min(n, afford)
         end
         if n > 0 and rawBuy then
+            M.autoBuying = true
             for _ = 1, n do M.NoteBuy(i, 1) rawBuy(i, 1) end
+            M.autoBuying = nil
             money = money - n * price
             autoBought[id] = (autoBought[id] or 0) + n
             if target then target.bought = (target.bought or 0) + n end
@@ -431,6 +437,9 @@ local function noteBuy(index, quantity)
         local id = C_Item.GetItemInfoInstant(GetMerchantItemLink(index) or "")
         local _, price, stack = itemInfo(index)
         if id then RM.Tx:NoteBuy(id, quantity or 1, stack and stack > 0 and price and math.floor(price / stack) or price, M.lastNpc, M.lastNpcName) end
+        -- stock log: only Limited Supply recipes are logged
+        local o = id and M.lastNpc and RM.realm.observations[M.lastNpc] and RM.realm.observations[M.lastNpc][id]
+        if o and o.limited and RM.StockLog then RM.StockLog:Bought(M.lastNpc, id, M.autoBuying) end
     end)
 end
 M.NoteBuy = noteBuy
