@@ -37,4 +37,17 @@ expect(R:ShouldWarn(s), "watched BoE recipe known by all: no warning/arrow")
 bind = "BoP" s = status()
 expect(not R:ShouldWarn(s), "watched BoP recipe already known: warned")
 RM.db.watch = nil
+-- 1.5.12: "no warning for recipes this character already knows" switches all of that off
+RM.settings.skipKnown = true
+RM.realm.chars["Monaco Bank"].known["smoked sagefish"] = nil
+bind = "BoE" hot = true s = status()
+expect(s.known and not R:ShouldWarn(s), "skipKnown: known BoE (twink/hot) still warned")
+RM.db.watch = { [21099] = true } s = status()
+expect(not R:ShouldWarn(s), "skipKnown: watched known recipe still warned")
+RM.db.watch = nil
+RM.Data.KnownByPlayer = function() return false end
+RM.realm.chars["Monaco Stenz"].known = {}
+hot = false s = status()
+expect(not s.known and R:ShouldWarn(s), "skipKnown: unknown learnable recipe no longer warned")
+RM.settings.skipKnown = nil
 return Done("known/twink/hot/watch ok")

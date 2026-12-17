@@ -125,6 +125,8 @@ end
 function R:ShouldWarn(s)
     local set = RM.settings
     if s.offSeason then return false end
+    -- "never for recipes I already know": no exceptions (twinks, resale, watchlist, Limited Supply)
+    if set.skipKnown and (s.known or s.state == "known") then return false end
     -- on my watchlist (and so for automatic purchase): always, as long as it is of use. A BoP recipe
     -- only if this character can learn it; a known BoE recipe can still go to a twink or be resold.
     if RM.db and RM.db.watch and RM.db.watch[s.id] then

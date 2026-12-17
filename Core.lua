@@ -87,6 +87,7 @@ local GLOBAL_DEFAULTS = {
     arrow = { point = "CENTER", x = 0, y = 180 },
     tooltip = true,           -- recipe info in item tooltips
     useTomTom = false,        -- TomTom arrow instead of the own arrow
+    skipKnown = false,        -- never warn for recipes this character already knows (also no twink/resale/watchlist)
     skipOwned = true,         -- no warning for BoE recipes one of my characters already owns (Syndicator)
     shareGuild = false,       -- share own sales counts (Journalator) with RecipeManager users in the guild
 }

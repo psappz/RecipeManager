@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.12
+
+### New
+- **No warning for recipes this character already knows:** new option in the settings (Warnings and prices). Switched on, recipes your current character has already learned never trigger a warning or the arrow – not for alts who could learn them, not for resale, not even on the watchlist. Off by default, so nothing changes unless you tick it.
+- Tooltips for this option and for "No warning for recipes you already own (Syndicator)", which is about recipe items in bags, bank or mail, not learned recipes.
+
 ## 1.5.11
 
 ### Improved
